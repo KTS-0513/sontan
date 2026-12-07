@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Klee+One:wght@600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=ac_unit,agriculture,assignment,auto_awesome,backpack,bakery_dining,bar_chart,bento,book,bookmark,campaign,celebration,chat_bubble,check,checklist,checkroom,compare_arrows,counter_7,description,directions_railway,directions_run,door_front,draft,edit_note,emoji_events,emoji_flags,escalator,event,event_seat,explore,favorite,festival,flag,flare,format_list_numbered,gavel,handshake,hiking,history_edu,home,hourglass_top,how_to_vote,icecream,ink_eraser,ink_pen,inventory_2,landscape,lightbulb,local_florist,local_library,lock,luggage,lunch_dining,mail,menu_book,mic,music_note,newspaper,nights_stay,palette,park,pedal_bike,pets,phishing,photo_album,photo_camera,piano,public,radio,rainy,record_voice_over,recycling,redeem,replay,schedule,school,send,smartphone,snowing,soup_kitchen,sports_soccer,sports_tennis,sprint,stairs,stars,steps,sticky_note_2,theater_comedy,theaters,train,translate,trending_up,umbrella,videocam,volume_up,water_drop,wb_sunny,wb_twilight,weekend,window,workspace_premium" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=ac_unit,agriculture,arrow_upward,assignment,auto_awesome,backpack,bakery_dining,bar_chart,bedtime,bento,book,bookmark,bridge,brush,campaign,card_giftcard,celebration,chat_bubble,check,checklist,checkroom,compare_arrows,cottage,counter_7,description,directions_railway,directions_run,door_front,draft,edit_note,emoji_events,emoji_flags,escalator,event,event_seat,explore,favorite,festival,flag,flare,footprint,forest,format_list_numbered,gavel,handshake,hiking,history_edu,home,hourglass_top,how_to_vote,icecream,ink_eraser,ink_pen,interpreter_mode,inventory_2,landscape,lightbulb,lightbulb_circle,local_florist,local_library,lock,luggage,lunch_dining,mail,menu_book,mic,music_note,newspaper,nights_stay,palette,park,pedal_bike,pets,phishing,photo_album,photo_camera,piano,public,radio,rainy,record_voice_over,recycling,redeem,replay,rocket_launch,schedule,school,send,severe_cold,shopping_bag,smartphone,snowing,soup_kitchen,sports_soccer,sports_tennis,sprint,stairs,stars,steps,sticky_note_2,theater_comedy,theaters,train,translate,trending_up,umbrella,videocam,volume_up,volunteer_activism,water_drop,wb_sunny,wb_twilight,weekend,window,workspace_premium" rel="stylesheet">
 <style>
 /* =========================================================
    見た目：ノベルゲーム（v0.3・本人が案Bを選んだ）
@@ -613,8 +613,8 @@ const CAST = {
   leo: { short: 'レオ', name: 'レオ（透の幼なじみ）' },   // 第6章から。ロンドン育ち・ギター。味方（見守る人がもう一人）
 };
 /* ---- 版と公開の設定（tools/build_public.mjs が公開版を作るときに BUILD と FEEDBACK_FORM を書き換える） ---- */
-const APP_VERSION = 'v0.14';
-const BUILD = '2026-11-30 22:38';
+const APP_VERSION = 'v0.15';
+const BUILD = '2026-12-07 19:56';
 /** 気づいたことを送る Google フォームの「事前入力した URL」。値が WHERE / DEVICE / AUDIO / VERSION の欄を、その場の情報に置きかえて開く */
 const FEEDBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfI5iIsAUPtzHno8PDTKSUTl5X9gB5AbGxWDWe3zrfrN5w2UQ/viewform?usp=pp_url&entry.925617537=WHERE&entry.1949203390=DEVICE&entry.339169821=AUDIO&entry.1757535120=VERSION";
 /** 体験版（note を読んだ方向け・GitHub Pages の sontan-demo）。tools/build_public.mjs demo が true にする。
@@ -1455,6 +1455,126 @@ const WORDS = [
   W('7-12', 'powerful', '形', '力強い', 'Your words are [powerful] now.', '君の言葉は、もう{力強い}。', '七百六十語ぶん。'),
   W('7-12', 'flag', '名', '旗', 'One [flag] is one word.', '{旗}ひとつで、一語。', '小さな付箋の旗。'),
   W('7-12', 'building', '名', '建物、校舎', 'Everyone in the [building] has seen it.', '{校舎}じゅうのみんなが、それを見た。', '恥ずかしい、と陽太くん。'),
+  W('8-1', 'confidence', '名', '自信', 'He is a boy who has [confidence] now.', '彼はもう{自信}のある男の子だ。', 'D一つで、背中がのびる。'),
+  W('8-1', 'challenge', '名・動', '挑戦（する）', 'The next [challenge] is the exam in January.', '次の{挑戦}は、一月の模試だ。', '三回目。'),
+  W('8-1', 'successful', '形', '成功した、うまくいった', 'The plan that we made was [successful].', '私たちが立てた計画は{うまくいった}。', '交換授業、効いた。'),
+  W('8-1', 'serious', '形', '真剣な、深刻な', 'The boy looking at the paper is [serious].', '紙を見ている男の子は{真剣}だ。', '真剣な顔は、照れの裏返し。'),
+  W('8-1', 'simple', '形', '簡単な、単純な', 'The reason is [simple]. You worked hard.', '理由は{簡単}。君ががんばった。', '透くん、ときどき言い切る。'),
+  W('8-1', 'math', '名', '数学', 'The [math] problem I solved was hard.', '解いた{数学}の問題は難しかった。', '名詞のあとに文が続く形。'),
+  W('8-1', 'textbook', '名', '教科書', 'This is the [textbook] that I use every day.', 'これは毎日使っている{教科書}だ。', '角が丸くなった。'),
+  W('8-1', 'prepare', '動', '準備する', "Let's [prepare] for the next exam together.", '次の模試の{準備}を、いっしょにしよう。', '「いっしょに」が付く。'),
+  W('8-1', 'beginning', '名', '始まり', 'D is the [beginning], not the end.', 'Dは終わりじゃなく、{始まり}だ。', '透くんの名言帳、三ページ目。'),
+  W('8-1', 'mind', '名・動', '心／気にする（I don\'t mind.＝かまわない）', "I don't [mind]. I'll wait.", '{気にしない}よ。待つから。', '待つ、また出た。'),
+  W('8-2', 'dictionary', '名', '辞書', 'The [dictionary] that I borrowed is heavy.', '借りた{辞書}は重い。', '紙の辞書派。'),
+  W('8-2', 'borrow', '動', '借りる', 'Can I [borrow] your eraser?', '消しゴム、{借りて}いい？', '第7章の新品とは別の一個。'),
+  W('8-2', 'writer', '名', '作家、書く人', 'He wants to be a [writer] who makes English books.', '彼は英語の本を作る{作家}になりたい。', '子ども向けの。'),
+  W('8-2', 'research', '名・動', '研究（する）', 'She does [research] on stars.', '彼女は星の{研究}をしている。', 'ローズ先生の友だち、また出た。'),
+  W('8-2', 'university', '名', '大学', 'The [university] he wants to go to is in Sapporo.', '彼が行きたい{大学}は札幌にある。', '名詞のあとに文が続く形。'),
+  W('8-2', 'scientist', '名', '科学者', 'A [scientist] working in space is my hero.', '宇宙で働く{科学者}は、ぼくのヒーローだ。', 'ing で後ろから説明。'),
+  W('8-2', 'astronaut', '名', '宇宙飛行士', 'An [astronaut] has to swim well.', '{宇宙飛行士}は、泳ぎがうまくないといけない。', '透くん、ここで夢をあきらめた。'),
+  W('8-2', 'skill', '名', '技能、技', 'Every dream needs a [skill].', 'どの夢にも{技}がいる。', '君は脚。'),
+  W('8-2', 'able', '形', '（be able to で）〜できる', 'I am not [able] to swim well.', 'ぼくは上手に泳ぐことが{できない}。', 'be able to＝can。'),
+  W('8-2', 'note', '名', 'メモ、ノート', 'This is a [note] written for you.', 'これは君のために書かれた{メモ}だ。', '過去分詞で後ろから説明。'),
+  W('8-3', 'invite', '動', '招待する、誘う', 'Himari [invited] Toru to her school.', 'ひまりは透を学校に{招待した}。', '手作りの招待状。'),
+  W('8-3', 'gift', '名', '贈り物', 'This card is a [gift] made by Himari.', 'このカードは、ひまりが作った{贈り物}だ。', '過去分詞で後ろから説明。'),
+  W('8-3', 'cousin', '名', 'いとこ', 'My [cousin] living in the next town will come, too.', 'となり町に住んでいる{いとこ}も来る。', '大きい。'),
+  W('8-3', 'rabbit', '名', 'ウサギ', 'The [rabbit] named Kagawa is white.', 'カガワという名前の{ウサギ}は白い。', '名前はサッカー。'),
+  W('8-3', 'feed', '動', 'えさをやる、食べさせる', 'I [feed] the rabbit every morning.', '毎朝、ウサギに{えさをあげる}。', '飼育係、ひまり。'),
+  W('8-3', 'kindergarten', '名', '幼稚園', 'This photo was taken in [kindergarten].', 'この写真は{幼稚園}でとった。', 'このころから歌っていた。'),
+  W('8-3', 'cheer', '動・名', '応援する／声援', 'I will come and [cheer] for you.', '{応援し}に行くね。', '透くん、ひまりに弱い。'),
+  W('8-3', 'photo', '名', '写真', 'The [photo] on the wall is from summer.', '壁の{写真}は夏のだ。', '花火の日。'),
+  W('8-3', 'fan', '名', 'ファン', 'He is a big [fan] of soccer.', '彼はサッカーの大{ファン}だ。', 'いとこ、陽太の。'),
+  W('8-3', 'cup', '名', 'カップ、茶わん', 'Have a [cup] of cocoa.', 'ココアを一{杯}どうぞ。', 'a cup of で一杯。'),
+  W('8-4', 'waste', '名・動', 'ごみ、むだ／むだにする', 'Food [waste] is a big problem.', '食べ物の{ごみ}は大きな問題だ。', '給食、残さない。'),
+  W('8-4', 'recycle', '動', 'リサイクルする', 'People who [recycle] are increasing.', '{リサイクルする}人が増えている。', 'who で後ろから説明。'),
+  W('8-4', 'reuse', '動', '再利用する、使い回す', 'We can [reuse] this bag.', 'このかばんは{使い回せる}。', '中一から。'),
+  W('8-4', 'trash', '名', 'ごみ', 'Pick up the [trash] on the street.', '道の{ごみ}を拾おう。', 'waste と仲間。'),
+  W('8-4', 'decrease', '動', '減る、減らす', "The trash didn't [decrease].", 'ごみは{減ら}なかった。', 'increase の反対。'),
+  W('8-4', 'percentage', '名', '割合、百分率', 'The [percentage] of students who walk to school is high.', '歩いて通う生徒の{割合}は高い。', '雪の日は、もっと高い。'),
+  W('8-4', 'survey', '名', 'アンケート、調査', 'This is a [survey] done in our town.', 'これは町で行われた{アンケート}だ。', '過去分詞で後ろから説明。'),
+  W('8-4', 'generation', '名', '世代', 'Our [generation] can change things.', '私たちの{世代}は、物事を変えられる。', '透くん、大きく出た。'),
+  W('8-4', 'solution', '名', '解決策', 'Do you have a [solution]?', '{解決策}はある？', 'オレンジのかばん。'),
+  W('8-4', 'community', '名', '地域、地域社会', 'Our [community] is small but kind.', '私たちの{地域}は、小さいけれどやさしい。', '第6章の「小さな町」。'),
+  W('8-5', 'light', '名・形', '光、明かり／明るい、軽い', 'The [lights] shining on the river are beautiful.', '川に光る{明かり}がきれいだ。', 'ing で後ろから説明。'),
+  W('8-5', 'bright', '形', '明るい、輝いた', 'The main street is very [bright] tonight.', '今夜のメイン通りは、とても{明るい}。', 'まぶしい。'),
+  W('8-5', 'sign', '名・動', '看板、合図／署名する', 'The [sign] says, "Lights on at five."', '{看板}に「五時点灯」とある。', 'say で「書いてある」。'),
+  W('8-5', 'bridge', '名', '橋', "Let's meet on the [bridge].", '{橋}の上で会おう。', '二十四日。'),
+  W('8-5', 'main', '形', 'おもな、いちばん大きな', 'The [main] street is full of people.', '{メイン}通りは人でいっぱいだ。', '点灯式。'),
+  W('8-5', 'lead', '動', '導く、案内する、続く', 'The lights [lead] us to the river.', '光が私たちを川へ{導く}。', '光の道。'),
+  W('8-5', 'cafe', '名', 'カフェ、喫茶店', 'The [cafe] that has a red door is near the bridge.', '赤い扉の{カフェ}は、橋の近くだ。', '待ち合わせの店。'),
+  W('8-5', 'blue', '形・名', '青い／青', 'I like the [blue] lights the best.', '{青い}光がいちばん好きだ。', '橋の光。'),
+  W('8-5', 'board', '名', '板、掲示板', 'Look at the [board] at the station.', '駅の{掲示板}を見て。', '二十五日まで。'),
+  W('8-5', 'design', '動・名', 'デザインする／デザイン', 'These lights were [designed] by students.', 'この光は、生徒たちが{デザインした}。', '高校生の作品。'),
+  W('8-6', 'wind', '名', '風', 'The [wind] is very strong tonight.', '今夜は{風}がとても強い。', '吹雪。'),
+  W('8-6', 'temperature', '名', '気温、温度', 'The [temperature] is minus ten.', '{気温}はマイナス十度だ。', '北海道の十二月。'),
+  W('8-6', 'dark', '形', '暗い', 'It is [dark] outside.', '外は{暗い}。', 'だから、帰りな。'),
+  W('8-6', 'accident', '名', '事故', 'There was an [accident] on the road.', '道で{事故}があった。', 'バスが止まった。'),
+  W('8-6', 'taxi', '名', 'タクシー', 'No [taxi] is coming.', '{タクシー}は来ない。', 'みんな待っている。'),
+  W('8-6', 'low', '形', '低い', 'The [low] light over there is his house.', 'あそこの{低い}明かりが、彼の家だ。', '五分先。'),
+  W('8-6', 'north', '名・形', '北（の）', 'The wind is coming from the [north].', '風は{北}から吹いている。', '北風。'),
+  W('8-6', 'cover', '動・名', 'おおう、かくす／カバー', '[Cover] your ears.', '耳を{かくして}。', 'マフラーを耳まで。'),
+  W('8-6', 'seem', '動', '〜のように見える、〜らしい', 'He [seems] tired.', '彼は疲れている{ようだ}。', '疲れているのは、どっち。'),
+  W('8-6', 'terrible', '形', 'ひどい、恐ろしい', 'The snow is [terrible] tonight.', '今夜の雪は{ひどい}。', 'バス、来ない。'),
+  W('8-7', 'kilometer', '名', 'キロメートル', 'It is two [kilometers] to my house.', '家まで二{キロ}だ。', '三十分。'),
+  W('8-7', 'meter', '名', 'メートル', 'There is a light every hundred [meters].', '百{メートル}ごとに明かりがある。', '数えて歩いた。'),
+  W('8-7', 'straight', '副・形', 'まっすぐに／まっすぐな', 'Walk [straight] along the river.', '川沿いを{まっすぐ}歩いて。', '振り返らない。'),
+  W('8-7', 'across', '前・副', '〜を横切って、〜の向こうに', 'We walked [across] the bridge.', '私たちは橋を{渡った}。', '二十四日の橋とは別の橋。'),
+  W('8-7', 'left', '名・形', '左（の）（leave の過去形とは別）', 'Turn [left] at the hill.', '坂のところで{左}に曲がって。', '右は陽太くんの家のほう。'),
+  W('8-7', 'reach', '動', '着く、届く', 'We [reached] his building at eight.', '八時に、彼の建物に{着いた}。', '二キロ、三十分。'),
+  W('8-7', 'inside', '副・前', '中に、内側に', 'Go [inside]. It is cold.', '{中に}入って。寒いから。', '自分は外にいるのに。'),
+  W('8-7', 'key', '名', '鍵', 'He took out his [key].', '彼は{鍵}を取り出した。', 'それ以上は書かない。'),
+  W('8-7', 'entrance', '名', '入口', 'This is the [entrance] of my building.', 'ここが僕の建物の{入口}だ。', 'おやすみ。'),
+  W('8-7', 'hill', '名', '丘、坂', 'The [hill] covered with snow is white.', '雪におおわれた{坂}は白い。', '過去分詞で後ろから説明。'),
+  W('8-8', 'gate', '名', '門', 'He stood at the [gate].', '彼は{門}のところに立っていた。', '入らない。'),
+  W('8-8', 'enter', '動', '入る', "I won't [enter] today.", '今日は{入ら}ない。', '入れない、に近い。'),
+  W('8-8', 'meat', '名', '肉', 'The [meat] came from a farm.', 'その{肉}は牧場から来た。', 'お隣さんの。'),
+  W('8-8', 'beef', '名', '牛肉', 'Mom made [beef] hamburgers.', 'お母さんが{牛肉}のハンバーグを作った。', '九個。'),
+  W('8-8', 'cow', '名', '牛（めす牛）', 'Our neighbor has many [cows].', 'お隣さんは{牛}をたくさん飼っている。', '北海道。'),
+  W('8-8', 'neighbor', '名', '隣の人、近所の人', 'Our [neighbor] has a farm.', 'うちの{お隣さん}は牧場を持っている。', 'ひまり情報。'),
+  W('8-8', 'twice', '副', '二回、二倍', 'I looked out the window [twice].', '窓の外を{二回}見た。', '……十回。'),
+  W('8-8', 'nine', '数', '9', 'She made [nine] hamburgers.', '彼女はハンバーグを{九}個作った。', '大きいの。'),
+  W('8-8', 'forty', '数', '40', 'I counted to [forty].', '{四十}まで数えた。', '待ちながら。'),
+  W('8-8', 'fine', '形', '元気な、大丈夫な、晴れた', "I'm [fine]. Don't worry.", '{大丈夫}。心配しないで。', '大丈夫じゃない人の言い方。'),
+  W('8-9', 'helpful', '形', '役に立つ、助かる', 'Your advice was [helpful].', '君のアドバイスは{役に立った}。', 'useful と仲間。'),
+  W('8-9', 'yourself', '代', 'あなた自身', 'Take care of [yourself].', '{自分}を大事にね。', 'ローズ先生の口ぐせ。'),
+  W('8-9', 'anyone', '代', '（否定・疑問で）誰も、誰か', "I didn't want [anyone] to wait for me.", '{誰にも}待っていてほしくなかった。', '本当は。'),
+  W('8-9', 'communication', '名', '伝え合うこと、コミュニケーション', '[Communication] is hard, even in English.', '{気持ちを伝えること}は、英語でも難しい。', '透くんでも。'),
+  W('8-9', 'case', '名', '場合、事例、ケース', 'In my [case], I always say "no" first.', '僕の{場合}、いつも先に「いい」と言ってしまう。', '理由は言わない。'),
+  W('8-9', 'shape', '名', '形', "I didn't know the [shape] of that feeling.", 'その気持ちの{形}を知らなかった。', '詩になる。'),
+  W('8-9', 'build', '動', '建てる、組み立てる', "I can't [build] a good sentence today.", '今日は、いい文が{組み立て}られない。', '英語の達人が。'),
+  W('8-9', 'meeting', '名', '会議、会', "The teachers' [meeting] is over.", '職員{会議}が終わった。', 'ローズ先生、来る。'),
+  W('8-9', 'million', '名・形', '百万（の）', 'I have read a [million] words.', '百{万}語は読んできた。', 'たぶん本当。'),
+  W('8-9', 'land', '名・動', '土地、陸／着陸する', 'This [land] is cold, but his house is warm.', 'この{土地}は寒い。でも、彼の家はあたたかい。', '北の土地。'),
+  W('8-10', 'hall', '名', 'ホール、会場', 'The [hall] was full of families.', '{会場}は家族でいっぱいだった。', '体育館。'),
+  W('8-10', 'concert', '名', 'コンサート、演奏会', 'The [concert] starts at ten.', '{演奏会}は十時に始まる。', '合唱会。'),
+  W('8-10', 'chorus', '名', '合唱、合唱団', 'Her class sang in the [chorus].', '彼女のクラスは{合唱}で歌った。', 'ソロはひまり。'),
+  W('8-10', 'artist', '名', '芸術家、アーティスト', 'Himari is a real [artist].', 'ひまりは本物の{アーティスト}だ。', '歌詞を変えて歌う。'),
+  W('8-10', 'catch', '動', 'とる、つかまえる', '[Catch] this!', 'これ、{とって}！', '透くん、とれた。'),
+  W('8-10', 'bike', '名', '自転車', 'His [bike] sleeps in the snow until spring.', '彼の{自転車}は、春まで雪の中で眠っている。', '北海道の冬。'),
+  W('8-10', 'rugby', '名', 'ラグビー', 'His cousin plays [rugby].', '彼のいとこは{ラグビー}をしている。', 'だから大きい。'),
+  W('8-10', 'election', '名', '選挙', 'She won the class [election].', '彼女はクラスの{選挙}で勝った。', 'ソロの座。'),
+  W('8-10', 'bookstore', '名', '本屋', 'The [bookstore] near the station is big.', '駅の近くの{本屋}は大きい。', '絵本を一冊。'),
+  W('8-10', 'supermarket', '名', 'スーパーマーケット', "Let's stop by the [supermarket].", '{スーパー}に寄ろう。', 'ケーキを一つ。'),
+  W('8-11', 'lake', '名', '湖', 'There are many [lakes] in Hokkaido.', '北海道には{湖}がたくさんある。', '長文の一行目。'),
+  W('8-11', 'forest', '名', '森', 'The [forest] covered with snow is quiet.', '雪におおわれた{森}は静かだ。', '過去分詞で後ろから説明。'),
+  W('8-11', 'wild', '形', '野生の', '[Wild] animals living in the forest need water.', '森にすむ{野生の}動物には、水が必要だ。', 'ing で後ろから説明。'),
+  W('8-11', 'turtle', '名', 'カメ（ウミガメ）', 'A sea [turtle] was found near Hokkaido.', '北海道の近くで、ウミ{ガメ}が見つかった。', '北の海にも。'),
+  W('8-11', 'ocean', '名', '大洋、海', 'The rivers go to the [ocean].', '川は{海}へ行く。', 'sea と仲間。'),
+  W('8-11', 'rainfall', '名', '降水量、雨', 'The summer [rainfall] goes to the rivers.', '夏の{雨}は川へ流れる。', '森の力のもと。'),
+  W('8-11', 'prefecture', '名', '県', 'Hokkaido is not called a [prefecture].', '北海道は{県}とは呼ばれない。', 'ローズ先生の毎年のネタ。'),
+  W('8-11', 'government', '名', '政府、国', 'The [government] supports the project.', '{国}がその計画を支えている。', '長文の言葉。'),
+  W('8-11', 'organization', '名', '団体、組織', 'An [organization] protects the lakes.', 'ある{団体}が湖を守っている。', '長文の言葉。'),
+  W('8-11', 'power', '名', '力、電力', 'Water is the [power] of the forest.', '水は森の{力}だ。', '陽太くんの答え。'),
+  W('8-12', 'airport', '名', '空港', 'The plane is going to the [airport].', '飛行機は{空港}へ向かっている。', 'レオはロンドン。'),
+  W('8-12', 'fly', '動', '飛ぶ、飛行機で行く', 'Leo will [fly] to London.', 'レオはロンドンへ{飛ぶ}。', 'クリスマスは家族と。'),
+  W('8-12', 'international', '形', '国際的な', 'There is an [international] Christmas market.', '{国際}クリスマスマーケットがある。', '駅前の広場。'),
+  W('8-12', 'fashion', '名', 'ファッション、流行', 'The [fashion] stores are bright.', '{服}の店が明るい。', 'マフラー、古い。'),
+  W('8-12', 'sales', '名', '販売、セール（sale の複数形）', 'The winter [sales] start today.', '冬の{セール}が今日から始まる。', '新しいマフラー、まだ。'),
+  W('8-12', 'technology', '名', '科学技術', 'These lights use new [technology].', 'この光は新しい{技術}を使っている。', '透くんの豆知識。'),
+  W('8-12', 'system', '名', '仕組み、システム', 'The lights use a new [system].', '光は新しい{仕組み}で光っている。', 'サイトで読んだ。'),
+  W('8-12', 'service', '名', '運行、サービス、奉仕', 'The bus [service] is running tonight.', '今夜は、バスが{運行}している。', '雪もない。'),
+  W('8-12', 'site', '名', '（ウェブ）サイト、場所', 'The [site] says the market is open until ten.', '{サイト}には、マーケットは十時までとある。', '下調べ、完ぺき。'),
+  W('8-12', 'office', '名', '会社、事務所', 'Even the [office] windows are bright.', '{会社}の窓まで明るい。', 'イブの夜。'),
 ];
 const WMAP = Object.fromEntries(WORDS.map(w => [w.id, w]));
 /** 意味が近くて、選択肢に並べると答えが2つになる組（並べない） */
@@ -3439,7 +3559,256 @@ const CHAPTERS = [
       N('陽太は答案を四つにたたんで――今度は、かばんの底ではなく、単語帳にはさんだ。'),
     ] },
   },
-  { id: 'c8', no: 8, month: '12月', title: '冬期講習とイルミネーション', grammar: '分詞・関係代名詞', plan: 120 },
+  { id: 'c8', no: 8, month: '12月', title: '冬期講習とイルミネーション', grammar: '分詞・関係代名詞', test: true,
+    eps: [
+      { id: '8-1', title: '判定はD', at: '十二月二日（水）・帰りの会、三年の教室',
+        sum: '第2回の模試。陽太の判定は、EからDへ。一つだけ上がった。透は、陽太より先に笑った。',
+        lines: [
+        N('十二月二日。帰りの会。窓の外は、もう根雪。'),
+        E('Here are the results of the second practice exam. Many of you were [successful].', '二回目の模試の結果よ。{successful|うまくいった}人がたくさんいるわ。', 'alt'),
+        E('Yota! Your [math] score went up, too. The [textbook] you used is working!', '陽太くん！ {math|数学}も上がってる。使ってた{textbook|教科書}、効いてるわね！', 'alt'),
+        GATE,
+        N('陽太は紙を開いて、しばらく動かなかった。'),
+        P(N('Eの下に、小さくD。……一つだけ。でも陽太は、紙を四つにたたまなかった。')),
+        Y('……D。一個、上がった。'),
+        E('D is the [beginning]. ...It is not the end.', 'Dは{beginning|始まり}。……終わりじゃない。'),
+        E('You look [serious]. ...Are you OK?', '{serious|真剣な}顔してる。……大丈夫？'),
+        Y('うれしいんだよ。わかれよ。'),
+        E('The answer is [simple]. You worked hard. That is all.', '答えは{simple|簡単}。君ががんばった。それだけ。'),
+        E('Now you have [confidence]. ...I like that.', '{confidence|自信}がついたね。……そういうの、好き。'),
+        E("The next [challenge] is the third exam in January. Let's [prepare] together.", '次の{challenge|挑戦}は、一月の三回目。いっしょに{prepare|準備}しよう。'),
+        Y('……顔、見んな。'),
+        K(E("OK. I don't [mind]. I'll look at your back.", 'いいよ。{mind|気にしない}。背中を見てるから。'), 2),
+        V('Dの字が、今日は大きく見える。'),
+      ] },
+      { id: '8-2', title: '放課後講習', at: '十二月四日（金）・放課後講習のあとの図書室',
+        sum: '三年生の放課後講習が始まった。講習のあとの図書室で、透は大学の話をした。少し先の話。',
+        lines: [
+        N('十二月四日。三年生の放課後講習のあと。図書室の窓際。'),
+        E('Can I [borrow] your [dictionary]? I forgot mine.', '{dictionary|辞書}、{borrow|借りて}いい？ 忘れた。'),
+        E('This is a [note] that I wrote for you. Fifty words you need.', 'これ、君のために書いた{note|メモ}。君に要る五十語。'),
+        GATE,
+        N('返却本を戻しに来たローズ先生が、二人の机の前で足を止めた。'),
+        E('Toru, what [university] do you want to go to?', '透くんは、どこの{university|大学}に行きたいの？', 'alt'),
+        E('A university that has a good English course. ...I want to be a [writer]. A writer who makes English books for kids.', '英語の学科がいい大学。……{writer|作家}になりたいんです。子ども向けの英語の本を作る作家。'),
+        E('A [scientist] doing [research] in space is a cool dream, too.', '宇宙で{research|研究}する{scientist|科学者}も、すてきな夢よ。', 'alt'),
+        Y('宇宙飛行士とか言っとけよ。でかく。'),
+        E("An [astronaut]? I'm not [able] to swim well. ...Astronauts swim in training.", '{astronaut|宇宙飛行士}？ 僕、あんまり泳げ{able|ない}。……訓練で泳ぐんだよ。'),
+        V('宇宙飛行士の訓練には、水泳がある。透くん、ここで初めて夢をあきらめた。'),
+        E('Every dream needs a [skill]. Mine is English. Yours is your legs.', '夢には、それぞれ{skill|技}がいる。僕は英語。君は脚。'),
+        P(Y('……大学のころも、いっしょにいんのかな、俺ら。')),
+        N('透は、ページをめくる手を止めた。'),
+        K(E('...I hope so.', '……そうだといいな。'), 2),
+        V('図書室の暖房が、ごうん、と鳴った。二人とも、それ以上は言わなかった。'),
+      ] },
+      { id: '8-3', title: 'ひまりの招待状', at: '十二月五日（土）・陽太の家（交換授業）',
+        sum: '土曜の交換授業。ひまりが、手作りの招待状を透に渡した。十二月二十日、小学校の合唱会。',
+        lines: [
+        N('十二月五日、土曜日。陽太の家の居間で、交換授業。'),
+        N('ひまりに呼ばれて、あなたもこたつの端にいる。'),
+        E('Toru-kun! I [invite] you to my school! December 20!', 'トオルくん！ ひまりの学校に{invite|招待}します！ 十二月二十日！', 'alt', 'ひまり'),
+        E('This card is a [gift] from you? ...Thank you, Himari.', 'このカード、ひまりからの{gift|プレゼント}？ ……ありがとう。'),
+        GATE,
+        P(N('招待状の裏に、色鉛筆で大きく「トオルくんとおにいちゃんへ」。')),
+        E('I [feed] the [rabbit] at school every morning. Its name is Kagawa!', '毎朝、学校の{rabbit|ウサギ}に{feed|えさをあげてる}の。名前はカガワ！', 'alt', 'ひまり'),
+        V('ウサギの名前がカガワ。日向家の名前のつけ方、ぶれない。'),
+        E("My [cousin] will come, too. He is a big [fan] of Onii-chan's soccer!", '{cousin|いとこ}も来るよ。おにいちゃんのサッカーの大{fan|ファン}なの！', 'alt', 'ひまり'),
+        E('Look! This is a [photo] taken in [kindergarten]. I was singing, too!', '見て！ {kindergarten|幼稚園}でとった{photo|写真}。このときも歌ってたの！', 'alt', 'ひまり'),
+        E('I will come and [cheer] for you.', '{cheer|応援し}に行くね。'),
+        N('台所から、陽太のお母さんがココアを運んできた。後ろ姿だけが、また台所に戻っていく。'),
+        E('This [cup] of cocoa is so warm.', 'このココア、{cup|一杯}で、すごくあったまる。'),
+        Y('……二十日、俺も行くし。'),
+        K(E('Then I have two reasons to go.', 'じゃあ、行く理由が二つある。'), 2),
+        V('透くん、ひまりちゃんにも、陽太くんにも弱い。'),
+      ] },
+      { id: '8-4', title: 'ごみの英語', at: '十二月八日（火）・英語の時間、三年の教室',
+        sum: '英語の時間。町のごみの話を、ペアで話す。陽太の相手は、透。',
+        lines: [
+        N('十二月八日。英語の時間。'),
+        E('Today\'s topic is [waste]. Food waste, plastic waste...', '今日のテーマは{waste|ごみ}。食べ物のごみ、プラスチックのごみ……', 'alt'),
+        E('This is a [survey] which was done in our town.', 'これは、この町でとった{survey|アンケート}。', 'alt'),
+        GATE,
+        E('The [percentage] of people who [recycle] is going up.', '{recycle|リサイクルする}人の{percentage|割合}は、上がっているの。', 'alt'),
+        E("But the [trash] on the streets didn't [decrease].", 'でも、道ばたの{trash|ごみ}は{decrease|減ら}なかった。', 'alt'),
+        E('Talk with your partner. What is your [solution]?', 'ペアで話して。あなたたちの{solution|解決策}は？', 'alt'),
+        V('ペアワーク。……ペアなのに、片方しか照れていない。'),
+        K(E('We can [reuse] bags. ...Like the orange bag that you always carry.', '袋は{reuse|使い回せる}。……君がいつも持ってる、あのオレンジのかばんみたいに。'), 2),
+        P(Y('……あれ、中一から使ってるだけ。')),
+        E('Our [generation] can change the [community]. ...Starting from one orange bag.', '僕たちの{generation|世代}は、{community|地域}を変えられる。……オレンジのかばん一つから。'),
+        N('陽太は「リユース……バッグ」とだけ言って、ローズ先生に親指を立てられた。'),
+        V('オレンジのかばん、三年目。すみっこが少しほつれている。透くんは、それも知っていた。'),
+      ] },
+      { id: '8-5', title: '点灯式', at: '十二月十一日（金）・夕方、駅前のメイン通り',
+        sum: '駅前のイルミネーションの点灯式。光がいっせいについた。陽太が、二十四日の約束を口にした。',
+        lines: [
+        N('十二月十一日、金曜日。夕方五時。駅前のメイン通り。'),
+        N('講習の帰り、点灯式の人の輪のうしろに、二人がいた。あなたも、たまたま。'),
+        E('The [main] street is so [bright]! The [lights|light] were [designed|design] by high school students.', '{main|メイン}通り、{bright|まぶしい}！ この{light|光}は、高校生が{design|デザイン}したのよ。', 'alt'),
+        E('Look at that [sign]. The lights [lead] to the river.', 'あの{sign|看板}を見て。光が川のほうへ{lead|続いてる}。'),
+        GATE,
+        V('点灯の瞬間、二人とも光ではなく、一瞬おたがいを見た。私は見のがさなかった。'),
+        E('The [blue] lights on the [bridge] are the best, I think.', '{bridge|橋}の{blue|青い}光が、いちばんきれいだと思う。'),
+        P(Y('……二十四日、あれ、見に行かね？')),
+        E('Yes.', 'うん。'),
+        V('即答。0.2秒。'),
+        E("Let's meet at the [cafe] near the bridge. The one that has a red door.", '橋の近くの{cafe|カフェ}で待ち合わせよう。赤い扉の店。'),
+        E('The [board] at the station says the lights stay on until the 25th.', '駅の{board|掲示板}に、光は二十五日までって書いてある。'),
+        K(E("The boy standing next to me asked me first. ...I'll remember that.", '隣に立ってる子が、先に誘ってくれた。……覚えておく。'), 2),
+        Y('……覚えとくな、そんなの。'),
+        V('二十四日。私は、その日の予定を空けておくことにした。……べつに、見に行くわけではない。'),
+      ] },
+      { id: '8-6', title: '吹雪の夜', at: '十二月十五日（火）・夜、講習の帰りのバス停',
+        sum: '講習の帰り、吹雪でバスが止まった。陽太の家は、ここから五分。陽太が言った。「うち泊まる？」',
+        lines: [
+        N('十二月十五日。夜七時。講習の帰りのバス停。'),
+        N('横なぐりの雪。あなたも、同じバスを待っていた。'),
+        E('The [wind] is [terrible]. ...The [temperature] is minus ten.', '{wind|風}が{terrible|ひどい}。……{temperature|気温}、マイナス十度。'),
+        E("There was an [accident] on the [north] road. The buses aren't coming.", '{north|北}の道で{accident|事故}があったって。バスは来ない。'),
+        GATE,
+        E('No [taxi], either. It [seems|seem] everyone is waiting for one.', '{taxi|タクシー}もない。みんな待ってる{seem|みたい}。'),
+        P(Y('……うち、泊まる？ 五分だし。母さん、いいって言うよ。')),
+        N('透は、少しだけ黙った。'),
+        E("...No, thank you. I'm OK.", '……ううん、いい。平気。'),
+        P(N('それから透は、日本語で、もう一言だけ足した。「……迷惑、だから」')),
+        V('英語なら「I\'m OK」で終われたのに。透くんは、日本語で足した。'),
+        N('透が、陽太のマフラーを、耳の上まで引き上げた。'),
+        K(E("[Cover] your ears. ...Go home, Yota. It's [dark].", '耳、{cover|かくして}。……帰りな、陽太。{dark|暗い}から。'), 2),
+        E('The [low] light over there is your house, right? ...Good night.', 'あそこの{low|低い}明かりが、君の家だよね。……おやすみ。'),
+        N('陽太は、何か言いかけて、やめた。雪の向こうの低い明かりへ、走っていった。'),
+        V('五分先の明かりと、二キロ先の雪道。透くんは、雪道のほうを選んだ。'),
+      ] },
+      { id: '8-7', title: '二キロの雪道', at: '同じ夜・川沿いの雪道',
+        sum: '透は二キロの雪道を、まっすぐ歩いて帰った。帰り道が同じ私は、少し後ろを歩いていた。',
+        lines: [
+        N('同じ夜。川沿いの雪道。'),
+        N('帰り道が同じあなたは、透の少し後ろを歩いていた。透が、振り返った。'),
+        E("...Oh. You live this way, too? It's two [kilometers|kilometer] to my place.", '……あ。君もこっち？ 僕の家まで、二{kilometer|キロ}。'),
+        E("Let's walk [straight] along the river. There is a light every hundred [meters|meter].", '川沿いを{straight|まっすぐ}行こう。百{meter|メートル}ごとに明かりがある。'),
+        GATE,
+        V('透くんと二人で話すのは、たぶん初めて。英語なのに、ちゃんと分かる。'),
+        E('We go [across] the bridge, and turn [left] at the [hill].', '橋を{across|渡って}、{hill|坂}のところで{left|左}。'),
+        N('坂の上で、透が一度だけ足を止めた。右の、ずっと向こう。低い明かりのある家のほう。'),
+        K(E('The house that has the warm light... I said no to it.', 'あったかい明かりのある家に……僕は「いい」って言った。'), 2),
+        P(N('透は、それきり、陽太の家のほうを振り返らなかった。')),
+        E('We [reached|reach] my building. ...Thank you for walking with me.', '{reach|着いた}。……いっしょに歩いてくれて、ありがとう。'),
+        E('This is the [entrance]. You should go home, too. Go [inside] quickly.', 'ここが{entrance|入口}。君も帰って。早く{inside|中に}入って。'),
+        N('透は手袋をはずして、ポケットを三つさがした。'),
+        E('Good night. ...Here is my [key]. I always lose it.', 'おやすみ。……ほら、{key|鍵}。いつもなくすんだ。'),
+        V('二キロ。三十分。……ずっと、陽太くんの話だった。陽太くんの名前は、一回も出なかったのに。'),
+      ] },
+      { id: '8-8', title: '布団、出してたのに', at: '十二月十六日（水）・夕方、陽太の家の門',
+        sum: '次の日、陽太に借りた手袋を返しに行った門の前で、ひまりが言った。「トオルくんの布団、出してたのに」',
+        lines: [
+        N('十二月十六日。夕方。陽太の家の門の前。'),
+        N('ひまりに頼まれた絵本を届けに来たあなたと、手袋を返しに来た透が、同じ時間に着いた。'),
+        E("Hi, Himari. I came to return Yota's glove. I'll just stay at the [gate].", 'やあ、ひまり。陽太の手袋を返しに来た。{gate|門}のところでいいよ。'),
+        P(N('ひまりは、透の顔を見上げて言った。「……トオルくんの布団、出してたのに」')),
+        GATE,
+        E('Mom made [beef] hamburgers. [Forty|forty]! ...No, [nine]. But big ones!', 'お母さん、{beef|牛肉}のハンバーグ作ってたの。{forty|四十}個！ ……ううん、{nine|九}個。でも大きいの！', 'alt', 'ひまり'),
+        V('布団。ハンバーグ九個。ひまりちゃんの報告は、具体的で、容赦がない。'),
+        E('The [meat] came from the [cow] farm of our [neighbor].', 'お{meat|肉}は、{neighbor|お隣さん}の{cow|牛}の牧場のなんだよ。', 'alt', 'ひまり'),
+        E('I looked out the window [twice]... No, ten times.', '窓の外、{twice|二回}見たの……ううん、十回。', 'alt', 'ひまり'),
+        N('透は、しばらく何も言わなかった。'),
+        K(E('...Someone was waiting for me.', '……誰かが、僕を待ってたんだ。'), 2),
+        N('玄関が開いて、陽太が出てきた。'),
+        Y('いいって。……入れよ。'),
+        E("...I'm [fine] here. I won't [enter] today.", '……ここで{fine|いい}。今日は、{enter|入ら}ない。'),
+        V('入らない、ではなく、入れない。……英語だと、その差が見えない。'),
+      ] },
+      { id: '8-9', title: '待たれる気持ちの形', at: '十二月十七日（木）・放課後の図書室',
+        sum: '図書室。透は単語帳を開いたまま、一ページもめくらなかった。陽太は「いいって」としか言わない。',
+        lines: [
+        N('十二月十七日。放課後の図書室。'),
+        E("I have read a [million] English words. ...But I can't [build] one good sentence today.", '英語なら百{million|万}語は読んできた。……でも今日は、いい文が一つも{build|組み立て}られない。'),
+        Y('いいって。気にすんな。'),
+        GATE,
+        E('In my [case], I always say "no" first. Before I think.', '僕の{case|場合}、いつも先に「いい」って言っちゃうんだ。考える前に。'),
+        P(N('透は、理由までは言わなかった。陽太も、聞かなかった。')),
+        E("Be angry at me. That's more [helpful].", '怒ってよ。そのほうが{helpful|助かる}。'),
+        Y('怒るかよ。'),
+        K(E("I didn't want [anyone] to wait for me. ...I didn't know the [shape] of that feeling.", '{anyone|誰にも}待っててほしくなかった。……待たれる気持ちの{shape|形}を、知らなかったから。'), 2),
+        V('「待たれる気持ちの形」。透くんの英語は、ときどき詩になる。'),
+        E('[Communication] is hard. ...Even in English.', '{communication|気持ちを伝えるの}は難しい。……英語でも。'),
+        E("Toru, the teachers' [meeting] is over. ...You look tired. Take care of [yourself].", '透くん、職員{meeting|会議}、終わったわよ。……疲れた顔してる。{yourself|自分}を大事にね。', 'alt'),
+        E('This [land] is cold. ...But your house was warm.', 'この{land|土地}は寒い。……でも、君の家はあったかかった。'),
+        Y('……また来りゃいいだけだろ。'),
+        V('「いいって」以外の言葉が、やっと一つ出た。'),
+      ] },
+      { id: '8-10', title: 'ひまりの合唱会', at: '十二月二十日（日）・小学校の体育館',
+        sum: 'ひまりの学校の合唱会。透も来た。帰りぎわ、陽太のお母さんが言った。「次は、泊まっていきなさいね」',
+        lines: [
+        N('十二月二十日、日曜日。小学校の体育館。'),
+        E('The [hall] is full of families.', '{hall|会場}、家族でいっぱい。'),
+        E('I won the class [election]! I sing the solo!', 'クラスの{election|選挙}で勝ったの！ ソロを歌うの！', 'alt', 'ひまり'),
+        GATE,
+        V('ソロのひまりちゃん、三番の歌詞を全部「トオルくん」にかえて歌った。'),
+        E('The [chorus] was beautiful. Himari is a real [artist].', '{chorus|合唱}、すてきだった。ひまりは本物の{artist|アーティスト}だね。'),
+        E('Your cousin plays [rugby]? He is so big.', 'いとこ、{rugby|ラグビー}やってるの？ 大きいね。'),
+        E('Toru-kun, [catch]!', 'トオルくん、{catch|とって}！', 'alt', 'ひまり'),
+        N('透は、リボンのついたお菓子の袋を、両手でちゃんと受けとった。'),
+        P(N('帰りぎわ、陽太のお母さんの声がした。後ろ姿のまま、ひまりのコートのボタンをとめながら。「透くん、次は泊まっていきなさいね。布団、まだ出してあるから」')),
+        K(E('...Thank you.', '……ありがとうございます。'), 2),
+        V('「はい」とも「いいえ」とも言わなかった。代わりに、ありがとう。'),
+        E("Onii-chan's [bike] sleeps in the snow until spring.", 'おにいちゃんの{bike|自転車}、春まで雪の中で寝てるの。', 'alt', 'ひまり'),
+        E("After the [concert], let's stop by the [supermarket] and the [bookstore]. I want to buy a gift for Himari.", '{concert|合唱会}のあと、{supermarket|スーパー}と{bookstore|本屋}に寄ろう。ひまりにプレゼントを買いたい。'),
+        Y('……甘やかしすぎ。'),
+      ] },
+      { id: '8-11', title: '冬休みの講習', at: '十二月二十二日（火）・冬期講習、三年の教室',
+        sum: '冬休みの講習の長文は、北海道の自然の話。湖、森、海。陽太が、透より先に答えた。',
+        lines: [
+        N('十二月二十二日。冬休みの講習、一日目。'),
+        E('Hokkaido is the only "do" in Japan. It is not called a [prefecture]!', '北海道は、日本でただ一つの「道」。{prefecture|県}とは呼ばないのよ！', 'alt'),
+        V('北海道は県じゃない。ローズ先生、毎年このネタで笑いをとる。'),
+        E('"There are many [lakes|lake] and [forests|forest] in Hokkaido."', '「北海道には{lake|湖}と{forest|森}がたくさんあります」', 'alt'),
+        GATE,
+        E('"[Wild] animals living in the forest need clean water."', '「森にすむ{wild|野生の}動物には、きれいな水が必要です」', 'alt'),
+        E('"The summer [rainfall] goes to the [ocean] through the rivers."', '「夏の{rainfall|雨}は、川を通って{ocean|海}へ行きます」', 'alt'),
+        E('"A sea [turtle] was found near Hokkaido last year."', '「去年、北海道の近くでウミ{turtle|ガメ}が見つかりました」', 'alt'),
+        E('"An [organization] supported by the [government] protects the lakes."', '「{government|国}が支える{organization|団体}が、湖を守っています」', 'alt'),
+        E('Question: what gives the forest its [power]? ...Yota?', '問題。森の{power|力}のもとは何？ ……陽太くん？', 'alt'),
+        P(Y('……水。雨と、川。')),
+        E('Correct!', '正解！', 'alt'),
+        K(E("You answered before me. ...I'm proud.", '僕より先に答えた。……誇らしい。'), 2),
+        Y('たまたまだし。'),
+        V('「たまたま」は、四月の陽太くんは言わなかった。四月の陽太くんは、そもそも答えなかった。'),
+      ] },
+      { id: '8-12', title: '橋の光', at: '十二月二十四日（木）・クリスマスイブ、駅前の広場と橋',
+        sum: 'クリスマスイブ。駅前の広場から、二人で橋へ歩いた。橋の上で、透が言った。',
+        lines: [
+        N('十二月二十四日。クリスマスイブ。駅前の広場。'),
+        N('ひまりのおつかいの帰りのあなたは、赤い扉のカフェの前で、二人を見つけた。'),
+        E('The bus [service] is running tonight. ...No snow.', '今夜はバスが{service|動いて}る。……雪もない。'),
+        E('The [site] said the [international] Christmas market is open until ten.', '{site|サイト}に、{international|国際}クリスマスマーケットは十時までって書いてあった。'),
+        GATE,
+        E('A plane [flying|fly] to the [airport]. ...Leo is in London now.', '{airport|空港}に向かって{fly|飛んでる}飛行機。……レオは今、ロンドンにいる。'),
+        E('The [fashion] stores have winter [sales]. ...Yota, your scarf is old.', '{fashion|服}の店、冬の{sales|セール}やってる。……陽太、そのマフラー古いよ。'),
+        Y('うっせ。……中二からだし。'),
+        E('Even the [office] windows are bright tonight. The lights use a new [system] and new [technology].', '今夜は{office|会社}の窓まで明るい。新しい{system|仕組み}と{technology|技術}の光だって。'),
+        N('二人は、光の続くほうへ歩いた。川の上の、青い橋。'),
+        N('橋のまんなかで、透が立ち止まった。'),
+        P(E('Yota. ...You are the first person who asked me to stay.', '陽太。……泊まっていけって言ってくれたのは、君が初めてだった。')),
+        Y('……次は、来いよ。'),
+        K(E('...Next time, I will.', '……次は、行く。'), 2),
+        V('「次は」。……次は、来年。'),
+        N('夜。クラスに、ローズ先生からのメッセージが届いた。'),
+        E('Happy New Year soon! The third practice exam is in January.', 'もうすぐ新年！ 三回目の模試は一月よ。', 'alt', 'ローズ先生（メッセージ）'),
+        V('第8章、完。……の前に、章末テスト。'),
+        N('――第8章 おわり。'),
+      ] },
+    ],
+    bonus: { title: 'おまけ：ひまりの絵日記', at: '十二月二十五日・陽太の家（冬休みの宿題の英語の絵日記）', lines: [
+      N('十二月二十五日。ひまりが、冬休みの宿題の英語の絵日記を持ってきた。'),
+      E('Can you check it? Is it OK?', '合ってるか、見て！', 'alt', 'ひまり'),
+      V('第6章、第7章のおまけと同じ頼み方。三人目。'),
+      E("December 15. It was snowy. I made Toru-kun's futon.", '十二月十五日。雪。トオルくんのふとんを出しました。', 'alt', 'ひまりの絵日記'),
+      E('He did not come. I was sad.', '来ませんでした。かなしかったです。', 'alt', 'ひまりの絵日記'),
+      E('December 24. Onii-chan came home with a red nose.', '十二月二十四日。おにいちゃんが、鼻を赤くして帰ってきました。', 'alt', 'ひまりの絵日記'),
+      K(E('He was smiling. The boy who made him smile is Toru-kun, I think.', '笑っていました。笑わせたのは、トオルくんだと思います。', 'alt', 'ひまりの絵日記'), 2),
+      K(N('絵には、ふとんが二つ、並んで描いてあった。')),
+      Y('ひまり、それ、先生に出すなよ。'),
+      V('出します。ひまりちゃんは、出す子です。'),
+    ] },
+  },
   { id: 'c9', no: 9, month: '1月', title: '初詣と合格祈願', grammar: '間接疑問・いろいろな文型', plan: 120 },
   { id: 'c10', no: 10, month: '2月', title: '入試前夜', grammar: '入試に出る熟語・会話の表現', plan: 120 },
   { id: 'c11', no: 11, month: '3月', title: '合格発表', grammar: '総復習（仮定法を含む）', plan: 120 },
@@ -3459,7 +3828,9 @@ const EP_BG = { '1-1': 'eve', '1-2': 'day', '1-3': 'dusk', '1-4': 'eve', '2-1': 
   '6-1': 'day', '6-2': 'eve', '6-3': 'eve', '6-4': 'day', '6-5': 'rain', '6-6': 'day', '6-7': 'eve', '6-8': 'day',
   '6-9': 'day', '6-10': 'dusk', '6-11': 'day', '6-12': 'eve',
   '7-1': 'day', '7-2': 'eve', '7-3': 'eve', '7-4': 'eve', '7-5': 'dusk', '7-6': 'day', '7-7': 'eve', '7-8': 'night',
-  '7-9': 'day', '7-10': 'day', '7-11': 'day', '7-12': 'eve' };
+  '7-9': 'day', '7-10': 'day', '7-11': 'day', '7-12': 'eve',
+  '8-1': 'eve', '8-2': 'eve', '8-3': 'day', '8-4': 'day', '8-5': 'dusk', '8-6': 'night', '8-7': 'night', '8-8': 'dusk',
+  '8-9': 'eve', '8-10': 'day', '8-11': 'day', '8-12': 'night' };
 EPS.forEach(ep => { ep.bg = EP_BG[ep.id] || 'eve'; });
 
 /* ---- 場面カード（トレカ・v0.9）。がんばりで必ず手に入る（くじ引きにしない。中学生向けなので運まかせの仕組みは入れない）
@@ -3558,6 +3929,20 @@ const CARDS = [
   { id: 'k7-11', ep: '7-11', t: 'やったね', w: 'toru', q: '……やったね。', en: '...You did it.', cap: '英語の時間。ゆっくり上がった手。', bg: 'day', mo: 'newspaper', img: 1, foil: '机の下の親指は、陽太にしか見えない高さだった。' },
   { id: 'k7-12', ep: '7-12', t: '誇りに思う', w: 'toru', q: '君を誇りに思う。……君の言葉は、もう強いよ。', en: "I'm proud of you. ...Your words are powerful now.", cap: '図書室の壁。七百六十本の旗。', bg: 'eve', mo: 'emoji_flags', img: 1, foil: '七百六十一本目の旗は、透のかばんの中。まだ、何も書いていない。' },
   { id: 'kc-c7', ch: 'c7', t: '七百六十語', w: 'toru', q: '君は四月から、七百六十語を覚えてきた。', en: 'You have learned seven hundred and sixty words since April.', cap: '十一月の終わり。数えていた人。', bg: 'dusk', mo: 'counter_7', img: 1, foil: '数えていたのは、語の数だけではない。いっしょに帰った日の数も。' },
+  { id: 'k8-1', ep: '8-1', t: '背中を見てる', w: 'toru', q: 'いいよ。気にしない。背中を見てるから。', en: "OK. I don't mind. I'll look at your back.", cap: '帰りの会。たたまれなかった紙。', bg: 'eve', mo: 'arrow_upward', img: 1, foil: '背中を見ていた人は、前に回って顔を見たいのを、ずっとがまんしていた。' },
+  { id: 'k8-2', ep: '8-2', t: 'そうだといいな', w: 'toru', q: '……そうだといいな。', en: '...I hope so.', cap: '講習のあとの図書室。大学の話。', bg: 'eve', mo: 'rocket_launch', img: 1, foil: '「そうだといいな」の英語を、透はノートの端に三回書いた。' },
+  { id: 'k8-3', ep: '8-3', t: '行く理由が二つ', w: 'toru', q: 'じゃあ、行く理由が二つある。', en: 'Then I have two reasons to go.', cap: '土曜の居間。手作りの招待状。', bg: 'day', mo: 'card_giftcard', img: 1, foil: '招待状は、透の英語の辞書のいちばん前のページに、はさんである。' },
+  { id: 'k8-4', ep: '8-4', t: 'オレンジのかばん', w: 'toru', q: '君がいつも持ってる、あのオレンジのかばんみたいに。', en: 'Like the orange bag that you always carry.', cap: '英語の時間。ペアの片方だけ照れている。', bg: 'day', mo: 'shopping_bag', img: 1, foil: 'ほつれた角を、透はたぶん四月から知っていた。' },
+  { id: 'k8-5', ep: '8-5', t: '先に誘ってくれた', w: 'toru', q: '隣に立ってる子が、先に誘ってくれた。……覚えておく。', en: "The boy standing next to me asked me first. ...I'll remember that.", cap: '点灯式。0.2秒の Yes。', bg: 'dusk', mo: 'lightbulb_circle', img: 1, foil: '先に誘われなかったら、自分から誘うつもりだった。……たぶん、二十三日の夜に。' },
+  { id: 'k8-6', ep: '8-6', t: '耳、かくして', w: 'toru', q: '耳、かくして。……帰りな、陽太。暗いから。', en: "Cover your ears. ...Go home, Yota. It's dark.", cap: '吹雪のバス停。五分先の、低い明かり。', bg: 'night', mo: 'severe_cold', img: 1, foil: '引き上げたマフラーの端に、透の指の跡が、しばらく残っていた。' },
+  { id: 'k8-7', ep: '8-7', t: 'あったかい明かり', w: 'toru', q: 'あったかい明かりのある家に……僕は「いい」って言った。', en: 'The house that has the warm light... I said no to it.', cap: '二キロの雪道。一度も振り返らない背中。', bg: 'night', mo: 'footprint', img: 1, foil: '振り返らなかったのは、振り返ったら、戻ってしまいそうだったから。' },
+  { id: 'k8-8', ep: '8-8', t: '待ってた', w: 'toru', q: '……誰かが、僕を待ってたんだ。', en: '...Someone was waiting for me.', cap: '門の前。出してあった布団。', bg: 'dusk', mo: 'bedtime', img: 1, foil: '布団は、その日もまだ、居間のすみにたたんで置いてあった。' },
+  { id: 'k8-9', ep: '8-9', t: '気持ちの形', w: 'toru', q: '待たれる気持ちの形を、知らなかったから。', en: "I didn't know the shape of that feeling.", cap: '放課後の図書室。めくられない単語帳。', bg: 'eve', mo: 'interpreter_mode', img: 1, foil: '形は、そのあと少しずつ分かった。あったかくて、少し重い。' },
+  { id: 'k8-10', ep: '8-10', t: 'ありがとう', w: 'toru', q: '……ありがとうございます。', en: '...Thank you.', cap: '合唱会の帰り。「はい」でも「いいえ」でもない返事。', bg: 'day', mo: 'volunteer_activism', img: 1, foil: 'お菓子の袋のリボンは、透の筆箱の中で、まだほどかれていない。' },
+  { id: 'k8-11', ep: '8-11', t: '誇らしい', w: 'toru', q: '僕より先に答えた。……誇らしい。', en: "You answered before me. ...I'm proud.", cap: '冬休みの講習。湖と森の長文。', bg: 'day', mo: 'forest', img: 1, foil: '本当は、透も答えが分かっていた。手を挙げるのを、半拍だけ待った。' },
+  { id: 'k8-12', ep: '8-12', t: '君が初めて', w: 'toru', q: '泊まっていけって言ってくれたのは、君が初めてだった。', en: 'You are the first person who asked me to stay.', cap: 'イブの橋。青い光の上。', bg: 'night', mo: 'bridge', img: 1, foil: '「初めて」の英語を、透は四月から、言う日のためにとっておいた。' },
+  { id: 'kc-c8', ch: 'c8', t: '次は、行く', w: 'toru', q: '……次は、行く。', en: '...Next time, I will.', cap: '十二月の終わり。約束がひとつ増えた。', bg: 'night', mo: 'cottage', img: 1, foil: '「次」は、思っていたより早く来る。……大みそかの夜に。' },
+  { id: 'kb-c8', bonus: 'c8', t: 'ふとんが二つ', w: 'note', q: '笑わせたのは、トオルくんだと思います。', en: 'The boy who made him smile is Toru-kun, I think.', cap: 'ひまりの絵日記。並んだふとんの絵。', bg: 'day', mo: 'brush', img: 1, foil: '先生の赤ペン：「すてきな文です。お兄さんの友だちに、よろしく」' },
   { id: 'kb-c7', bonus: 'c7', t: '同じ学校へ', w: 'yota', q: '（答案）同じ学校に行きたいです。', en: 'I want to go to the same school.', cap: '模試の答案の英語のページ。赤ペンの +3。', bg: 'day', mo: 'assignment', img: 1, foil: '答案の端に、消しゴムで消した跡。消したのは、透の名前のつづり。' },
   { id: 'ks-3', streak: 3, t: '三日目の朝', w: 'toru', q: '……今日も、来たんだ。', en: '', cap: '六時の川沿い。足音が、ふたつになった。', bg: 'day', mo: 'directions_run', img: 1, foil: '三日目から、少しだけ遠回りして走っている。' },
   { id: 'ks-7', streak: 7, t: '七日目の窓', w: 'toru', q: '七日続いたら、言おうと思ってた。……やっぱり、明日。', en: '', cap: '言いかけた言葉は、窓の外の夕焼けへ。', bg: 'eve', mo: 'window', img: 1, foil: '「明日」は、今日もまた明日にのびた。' },
@@ -3603,7 +3988,7 @@ const YOTA_NOTE = {
     { id: 'n4-2', ja: 'お前の誕生日を、特別な日にしたかった。', yv: '（十六日。カレンダーの丸。）', en: 'I wanted to make your birthday special.', extra: ['wants', 'making'], react: ['陽太「……できたかな。できてたら、いいな。」', '図書委員のあなた：花火の夜のあと、カレンダーの丸の横に小さな星が増えていた。'] },
     { id: 'n4-3', ja: '来年の夏も、またここに来たい。', yv: '（最後の大玉の音で、消えたひと言。）', en: 'I want to come here again next summer.', extra: ['came', 'last'], react: ['陽太「……今度は、英語で。たぶん、もうすぐ。」', '図書委員のあなた：聞こえなかったひと言は、ノートにだけ残っていた。'] },
     { id: 'n4-4', ja: 'お前と旅がしたい。雪を見に。', yv: '（あのはがきの返事。……まだ出してない。）', en: 'I want to travel with you to see the snow.', extra: ['traveling', 'saw'], react: ['陽太「to see で、何のためにか言える。……便利だな、不定詞。」', '図書委員のあなた：返事のはがきは、まだ書きかけのまま机にあるらしい。'] },
-    { id: 'n4-5', ja: 'お前に会うのが、朝いちばんの楽しみだ。', yv: '（六時の川沿い。帽子が見えたら、走り出す。）', en: 'Meeting you is my favorite part of the morning.', extra: ['Meet', 'are'], react: ['陽太「ing で始めたら、主語になる。……俺の朝の、主語。」', '図書委員のあなた：夏のあいだ、朝の土手の足あとは一日も途切れなかった。'] },
+    { id: 'n4-5', ja: 'お前に会うのが、朝いちばんの楽しみだ。', yv: '（六時の川沿い。帽子が見えたら、走り出す。）', en: 'Seeing you is my favorite part of the morning.', extra: ['See', 'are'], react: ['陽太「ing で始めたら、主語になる。……俺の朝の、主語。」', '図書委員のあなた：夏のあいだ、朝の土手の足あとは一日も途切れなかった。'] },
   ],
   c5: [
     { id: 'n5-1', ja: 'お前の英語は、俺のよりいい。', yv: '（……今は。たぶん、ずっと。）', en: 'Your English is better than mine.', extra: ['best', 'more'], react: ['陽太「better のあとに than。……比べるときの形。」', '図書委員のあなた：「mine」の字だけ、少し小さかった。'] },
@@ -3625,6 +4010,13 @@ const YOTA_NOTE = {
     { id: 'n7-3', ja: 'ずっと、お前の高校に行きたかった。', yv: '（先生には言えなかった。ノートには書ける。）', en: 'I have wanted to go to your school for a long time.', extra: ['want', 'wants'], react: ['陽太「for a long time。……ずっと、は長い。」', '図書委員のあなた：your school の your に、丸がついていた。'] },
     { id: 'n7-4', ja: '何回も、いっしょに歩いて帰った。', yv: '（初雪の日は、手袋が片方ずつ。）', en: 'We have walked home together many times.', extra: ['walk', 'walks'], react: ['陽太「We。……俺たち、のほうの主語。」', '図書委員のあなた：many times の横に、正の字が書きかけてあった。'] },
     { id: 'n7-5', ja: 'もう、七百語覚えた。', yv: '（数えてたのは、俺じゃなくて、あいつ。）', en: 'I have already learned seven hundred words.', extra: ['learn', 'learns'], react: ['陽太「already で、もう。……もう、怖くない。」', '図書委員のあなた：seven hundred の上に、付箋の旗が一本。'] },
+  ],
+  c8: [
+    { id: 'n8-1', ja: 'お前は、俺に英語を教えてくれた人だ。', yv: '（先生よりも、たぶん、たくさん。）', en: 'You are the person who taught me English.', extra: ['which', 'teach'], react: ['陽太「人のあとは who。……物なら which。」', '図書委員のあなた：the person の下に、波線が引いてあった。'] },
+    { id: 'n8-2', ja: 'これは、お前がくれた帽子だ。', yv: '（小さすぎて、耳が出る。でも、返さない。）', en: 'This is the hat that you gave me.', extra: ['give', 'who'], react: ['陽太「that のあとに文。……くれた、の帽子。」', '図書委員のあなた：hat のところに、紺色の帽子の小さな絵。'] },
+    { id: 'n8-3', ja: '雪の中に立ってた男の子は、お前だった。', yv: '（五分先の明かりを、俺だけが見てた。）', en: 'The boy standing in the snow was you.', extra: ['stand', 'stood'], react: ['陽太「ing で、後ろから説明する。……立ってる男の子。」', '図書委員のあなた：standing の ing が、二回なぞってあった。'] },
+    { id: 'n8-4', ja: '母さんが作ったご飯は、まだそこにある。', yv: '（九個のハンバーグ。いつでも、そこにある。）', en: 'The food made by my mom is still there.', extra: ['make', 'makes'], react: ['陽太「made by で、作られた。……後ろから説明。」', '図書委員のあなた：still の横に、小さく「次は」。'] },
+    { id: 'n8-5', ja: 'ひまりは、眼鏡のやつが好きらしい。', yv: '（……ひまり「は」。）', en: 'Himari likes the boy who wears glasses.', extra: ['wear', 'which'], react: ['陽太「who のあとの wears。……三人称の s、忘れない。」', '図書委員のあなた：Himari の前に、消しゴムで消した字の跡があった。'] },
   ],
 };
 Object.entries(YOTA_NOTE).forEach(([cid, list]) => list.forEach(it => { it.ch = CHAPTERS.find(c => c.id === cid); }));
@@ -3662,6 +4054,9 @@ const LEO_LETTER = ['Dear Yota,', 'Thank you for the curry. It was made with lov
 const POSTCARD = ['Dear Yota,', "When I lived abroad, I didn't like summer. Now I do.", 'I run by the river every morning, but it is quiet without you.', 'Someday, I want to travel with you. To see the snow in winter, and the flowers in spring.', 'P.S. I drew a map. Where should we watch the fireworks?', 'Toru'];
 const DOC_MOSHI = '<table class="dt"><tr><th colspan="3">第2回 模試の結果（日向 陽太）</th></tr><tr><th>教科</th><th>点数</th><th>前回から</th></tr><tr><td>英語</td><td>72</td><td>＋20％</td></tr><tr><td>数学</td><td>48</td><td>−5</td></tr><tr><td>国語</td><td>61</td><td>＋2</td></tr><tr><th>第一志望</th><td colspan="2">星陵高校　判定 E</td></tr></table>';
 const NEWS_ARTICLE = ['This area has reduced its garbage by ten tons.', 'People have stopped buying new clothes every season.', 'A store in the station sells old clothes.', 'Many people have visited the store since April.'];
+const DOC_TOKI = '<table class="dt"><tr><th colspan="2">三年 冬期講習（12月22日〜25日）</th></tr><tr><th>9:00</th><td>数学</td></tr><tr><th>10:00</th><td>英語（長文）</td></tr><tr><th>11:00</th><td>国語</td></tr><tr><th>持ち物</th><td>辞書・教科書・筆記用具</td></tr></table>';
+const DOC_TENTO = '<table class="dt"><tr><th colspan="2">駅前イルミネーション 点灯式のお知らせ</th></tr><tr><th>点灯</th><td>12月11日（金）17:00</td></tr><tr><th>場所</th><td>駅前のメイン通りから、川の橋まで</td></tr><tr><th>期間</th><td>12月25日（金）まで　毎日17:00〜22:00</td></tr></table>';
+const NATURE_TEXT = ['There are many lakes and forests in Hokkaido.', 'Wild animals living in the forest need clean water.', 'The summer rainfall goes to the ocean through the rivers.', 'An organization supported by the government protects the lakes.'];
 const NYUSHI = {
   c1: [
     { t: 'gform', w: 'speak', q: 'Toru [speaks] English when he is nervous.', g: ['speak', 'speaks', 'spoke', 'speaking'], ja: '透は緊張すると英語を話す。（he・いまのこと → speaks）' },
@@ -3768,6 +4163,21 @@ const NYUSHI = {
     { t: 'resp', w: 'nervous', who: 'toru', scene: '［模試の朝、市民センターで］', audio: 'Are you nervous, Yota?', choices: ['Yes. My hands are cold.', 'No, I have a goldfish.', 'It is a pink apron.', 'The baseball team went home.'], ans: 0, ja: '透「陽太、緊張してる？」→「うん。手が冷たい」' },
     { t: 'resp', w: 'hat', who: 'toru', scene: '［初雪の帰り道で］', audio: 'Do you want my hat?', choices: ['Thanks. My ears are cold.', 'I have never been to Tokyo.', 'It is national news.', 'Yes, I like pie.'], ans: 0, ja: '透「僕の帽子、いる？」→「ありがと。耳が冷たい」' },
   ],
+  c8: [
+    { t: 'gform', w: 'design', q: 'These lights were [designed] by students.', g: ['design', 'designs', 'designed', 'designing'], ja: 'この光は、生徒たちがデザインした。（were のあと・受け身 → 過去分詞）' },
+    { t: 'gform', w: 'cover', q: 'The hill [covered] with snow is white.', g: ['cover', 'covers', 'covered', 'covering'], ja: '雪におおわれた坂は白い。（名詞のうしろで「〜された」→ 過去分詞）' },
+    { t: 'gform', w: 'lead', q: 'Look at the lights [leading] to the river.', g: ['lead', 'leads', 'led', 'leading'], ja: '川へ続く光を見て。（名詞のうしろで「〜している」→ -ing）' },
+    { t: 'gform', w: 'reach', q: 'We [reached] his building at eight.', g: ['reach', 'reaches', 'reached', 'reaching'], ja: '八時に、彼の建物に着いた。（過去のこと → reached）' },
+    { t: 'shiryo', w: 'math', title: '冬期講習の時間割', html: DOC_TOKI, q: 'The first class is [math].', ja: '最初の授業は数学だ。' },
+    { t: 'shiryo', w: 'dictionary', title: '冬期講習の時間割', html: DOC_TOKI, q: 'Bring a [dictionary] and your textbook.', ja: '辞書と教科書を持ってくること。' },
+    { t: 'shiryo', w: 'bridge', title: '点灯式のお知らせ', html: DOC_TENTO, q: 'The lights go from the main street to the [bridge].', ja: '光は、メイン通りから橋まで続く。' },
+    { t: 'read', w: 'forest', title: 'Nature in Hokkaido', passage: NATURE_TEXT, q: 'Wild animals living in the [forest] need clean water.', ja: '森にすむ野生の動物には、きれいな水が必要だ。' },
+    { t: 'read', w: 'organization', title: 'Nature in Hokkaido', passage: NATURE_TEXT, q: 'An [organization] protects the lakes.', ja: 'ある団体が、湖を守っている。' },
+    { t: 'lmemo', w: 'cafe', who: 'toru', scene: '［二十四日の前の夜、透から陽太への留守番電話］', audio: "Hi Yota, it's Toru. Let's meet at the cafe near the bridge at six. It's the one that has a red door. Don't forget the gift for Himari. See you.", q: 'Meet at the [cafe] near the bridge.', ja: 'やあ陽太、透だ。六時に、橋の近くのカフェで会おう。赤い扉の店。ひまりへのプレゼント、忘れないで。じゃあね。' },
+    { t: 'lmemo', w: 'gift', who: 'toru', scene: '［二十四日の前の夜、透から陽太への留守番電話］', audio: "Hi Yota, it's Toru. Let's meet at the cafe near the bridge at six. It's the one that has a red door. Don't forget the gift for Himari. See you.", q: 'Bring: the [gift] for Himari', ja: 'やあ陽太、透だ。六時に、橋の近くのカフェで会おう。赤い扉の店。ひまりへのプレゼント、忘れないで。じゃあね。' },
+    { t: 'resp', w: 'dark', who: 'toru', scene: '［吹雪のバス停で］', audio: 'Are you cold, Yota?', choices: ['Yes. My ears are cold.', 'No, it is a supermarket.', 'I invited Himari.', 'The bridge is blue.'], ans: 0, ja: '透「陽太、寒い？」→「うん。耳が冷たい」' },
+    { t: 'resp', w: 'concert', who: 'toru', scene: '［合唱会のあとで］', audio: 'How was the concert, Himari?', choices: ['It was fun! I sang the solo!', 'It is two kilometers.', 'I have a taxi.', 'Turn left at the hill.'], ans: 0, ja: '透「ひまり、合唱会どうだった？」→「楽しかった！ ソロを歌ったの！」' },
+  ],
 };
 
 /* =========================================================
@@ -3866,7 +4276,17 @@ const GOOD_VOICE = /^(Samantha|Alex|Daniel|Karen|Moira|Tessa|Serena|Allison|Ava|
 const TTS = {
   ok: typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined',
   voices: [],
-  init() { if (!this.ok) return; const load = () => { this.voices = speechSynthesis.getVoices() || []; }; load(); speechSynthesis.onvoiceschanged = load; },
+  init() {
+    if (!this.ok) return; const load = () => { this.voices = speechSynthesis.getVoices() || []; }; load(); speechSynthesis.onvoiceschanged = load;
+    // iPhone・iPad の Safari は、画面に触った瞬間に一度話させておかないと、そのあとの読み上げ（自動で流す問題など）が鳴らない（2026-12-07）
+    const unlock = () => { this.unlock(); if (this.unlocked) ['pointerdown', 'touchend', 'keydown'].forEach(t => document.removeEventListener(t, unlock, true)); };
+    ['pointerdown', 'touchend', 'keydown'].forEach(t => document.addEventListener(t, unlock, true));
+  },
+  unlock() {
+    if (this.unlocked || !this.ok || this.files()) return;
+    this.unlocked = true;
+    try { if (speechSynthesis.speaking || speechSynthesis.pending) return; const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { /* なにもしない */ }
+  },
   files() { return window.AUDIO_INDEX || null; },
   available() { return !!this.files() || this.ok; },
   can() { return !!S.set.tts && this.available(); },
@@ -3877,27 +4297,28 @@ const TTS = {
     const same = en.filter(v => v.lang.replace('_', '-') === lang);
     return same.find(v => GOOD_VOICE.test(v.name)) || en.find(v => GOOD_VOICE.test(v.name)) || same[0] || en[0] || null;
   },
-  say(text, who) {
+  /** onFail：鳴らせなかったときに呼ぶ（回数の決まった放送で、鳴らなかった1回を数えないため） */
+  say(text, who, onFail) {
     if (!S.set.tts || !text) return;
     const f = this.files() && this.files()[`${this.tag(who)}|${text}`];
-    if (f) return this.play('audio/' + f);
-    this.speak(text, who);
+    if (f) return this.play('audio/' + f, null, onFail);
+    this.speak(text, who, null, onFail);
   },
   /** 音声ファイルを鳴らす（1つの audio を使い回す。iPhone でも最初に押したときから鳴るように） */
-  play(src, report) {
+  play(src, report, onFail) {
     this.stop();
     const a = this.el || (this.el = new Audio());
     a.src = src;
     a.playbackRate = (Number(S.set.rate) || 0.9) / 0.9;
     a.onplaying = () => report && report('鳴った');
     a.onended = () => report && report(`鳴った（${a.duration.toFixed(1)}秒）`);
-    a.onerror = () => { console.warn('音声ファイルを読めない', src); report ? report('ファイルを読めなかった') : this.speakFallback(src); };
+    a.onerror = () => { console.warn('音声ファイルを読めない', src); if (onFail) onFail(); report ? report('ファイルを読めなかった') : this.speakFallback(src); };
     const p = a.play();
-    if (p && p.catch) p.catch(e => { console.warn('音声ファイルを鳴らせない', src, e && e.name); if (report) report(`鳴らせなかった（${e && e.name}）`); else this.warnOnce('音声を鳴らせなかった。端末の音量と消音のスイッチを確かめてね'); });
+    if (p && p.catch) p.catch(e => { console.warn('音声ファイルを鳴らせない', src, e && e.name); if (onFail) onFail(); if (report) report(`鳴らせなかった（${e && e.name}）`); else this.warnOnce('音声を鳴らせなかった。端末の音量と消音のスイッチを確かめてね'); });
   },
   speakFallback() { this.warnOnce('音声ファイルが見つからない。端末の読み上げに切り替える'); },
   /** ブラウザの読み上げ。始まらなければ3秒で止めて知らせる */
-  speak(text, who, report) {
+  speak(text, who, report, onFail) {
     if (!this.ok) { if (report) report('この端末には読み上げの機能がない'); else this.warnOnce('この端末では読み上げが使えない'); return; }
     try {
       const busy = speechSynthesis.speaking || speechSynthesis.pending;
@@ -3909,14 +4330,19 @@ const TTS = {
       let started = false;
       u.onstart = () => { started = true; if (report) report(`始まった（声：${v ? v.name : '端末の標準'}）`); else if (!S.audioTest || /^自動/.test(S.audioTest)) { S.audioTest = `自動：読み上げできた（声：${v ? v.name : '端末の標準'}・声の数 ${this.voices.length}）`; save(); } };
       u.onend = () => { if (report && started) report(`読み終わった（声：${v ? v.name : '端末の標準'}）`); };
-      u.onerror = e => { if (e.error === 'canceled' || e.error === 'interrupted') return; console.warn('読み上げのエラー', e.error); if (report) report(`エラー（${e.error}）`); };   // 自分で止めたときの合図は無視する
+      u.onerror = e => { if (e.error === 'canceled' || e.error === 'interrupted') return; console.warn('読み上げのエラー', e.error); if (onFail) onFail(); if (report) report(`エラー（${e.error}）`); };   // 自分で止めたときの合図は無視する
       this.u = u;               // Chrome で途中で消えないように持っておく
       const go = () => { try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { console.warn('読み上げできない', e); } };
-      if (busy) setTimeout(go, 80); else go();   // 止めた直後に話させると、Chrome では落ちることがある
+      // 押したその場で話させる。iPhone・iPad の Safari は押した瞬間の中でしか読み上げを許さず、あとに回すと鳴らない
+      // （前は、前の読み上げが残っているときだけ 0.08秒あとに回していた。復習の「聞く」問題で鳴らなかった・2026-12-07）
+      go();
+      // 止めた直後に話させると Chrome では落ちることがある → 少し待って、始まっていなければ一度だけ言い直す
+      if (busy) setTimeout(() => { if (!started && this.u === u && !speechSynthesis.speaking && !speechSynthesis.pending) go(); }, 250);
       clearTimeout(this.wd);
       this.wd = setTimeout(() => {
-        if (started || this.u !== u) return;
+        if (started || this.u !== u || speechSynthesis.speaking) return;   // 始まりの合図が来ない端末でも、鳴っていれば止めない
         speechSynthesis.cancel();
+        if (onFail) onFail();
         console.warn('読み上げが3秒たっても始まらなかった', text);
         if (!report) { S.audioTest = `自動：読み上げが3秒たっても始まらない（声の数 ${this.voices.length}）`; save(); }
         if (report) report('3秒たっても始まらない（この画面では端末の読み上げが動いていない）');
@@ -4629,9 +5055,10 @@ VIEWS.quiz = Q => {
     const it = cur(), sp = qSpec(it, Q);
     if (!sp.audio || it.plays >= sp.plays) return;
     it.plays++;
-    TTS.say(sp.audio, sp.who);
-    const b = $('#playBtn');
-    if (b) { const left = sp.plays - it.plays; b.disabled = left <= 0; b.lastChild.textContent = sp.plays > 2 ? ' もう一度聞く' : left > 0 ? ` 放送を聞く（あと${left}回）` : ' 聞き終わった'; }
+    const upd = () => { const b = $('#playBtn'); if (b) { const left = sp.plays - it.plays; b.disabled = left <= 0; b.lastChild.textContent = sp.plays > 2 ? ' もう一度聞く' : left > 0 ? ` 放送を聞く（あと${left}回）` : ' 聞き終わった'; } };
+    // 鳴らなかった1回は数えない（回数の決まった放送で、聞けないまま「聞き終わった」にならないように）
+    TTS.say(sp.audio, sp.who, () => { if (cur() === it && it.plays > 0) { it.plays--; upd(); } });
+    upd();
   }
   const v = {
     focus: true, Q, scene: 'day',
