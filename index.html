@@ -615,7 +615,7 @@ const CAST = {
 };
 /* ---- 版と公開の設定（tools/build_public.mjs が公開版を作るときに BUILD と FEEDBACK_FORM を書き換える） ---- */
 const APP_VERSION = 'v0.16';
-const BUILD = '2026-12-08 11:36';
+const BUILD = '2026-12-09 10:38';
 /** 気づいたことを送る Google フォームの「事前入力した URL」。値が WHERE / DEVICE / AUDIO / VERSION の欄を、その場の情報に置きかえて開く */
 const FEEDBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfI5iIsAUPtzHno8PDTKSUTl5X9gB5AbGxWDWe3zrfrN5w2UQ/viewform?usp=pp_url&entry.925617537=WHERE&entry.1949203390=DEVICE&entry.339169821=AUDIO&entry.1757535120=VERSION";
 /** 体験版（note を読んだ方向け・GitHub Pages の sontan-demo）。tools/build_public.mjs demo が true にする。
@@ -4331,20 +4331,20 @@ const CARDS = [
   { id: 'k8-12', ep: '8-12', t: '君が初めて', w: 'toru', q: '泊まっていけって言ってくれたのは、君が初めてだった。', en: 'You are the first person who asked me to stay.', cap: 'イブの橋。青い光の上。', bg: 'night', mo: 'bridge', img: 1, foil: '「初めて」の英語を、透は四月から、言う日のためにとっておいた。' },
   { id: 'kc-c8', ch: 'c8', t: '次は、行く', w: 'toru', q: '……次は、行く。', en: '...Next time, I will.', cap: '十二月の終わり。約束がひとつ増えた。', bg: 'night', mo: 'cottage', img: 1, foil: '「次」は、思っていたより早く来る。……大みそかの夜に。' },
   { id: 'kb-c8', bonus: 'c8', t: 'ふとんが二つ', w: 'note', q: '笑わせたのは、トオルくんだと思います。', en: 'The boy who made him smile is Toru-kun, I think.', cap: 'ひまりの絵日記。並んだふとんの絵。', bg: 'day', mo: 'brush', img: 1, foil: '先生の赤ペン：「すてきな文です。お兄さんの友だちに、よろしく」' },
-  { id: 'k9-1', ep: '9-1', t: 'だから来た', w: 'toru', q: '「次は、行く」って言ったでしょ。……だから、来た。', en: 'I said, "Next time, I will." ...So I came.', cap: '大みそかの玄関。十二足の靴。', bg: 'eve', mo: 'sensor_door', foil: 'チャイムを押す前に、透は玄関の前で三回、深呼吸をした。三回目で、ドアが先に開いた。' },
-  { id: 'k9-2', ep: '9-2', t: 'この席は僕の', w: 'toru', q: '……うん。この席、僕のだから。', en: '...OK. This seat is mine.', cap: '年取りの膳。隣の席。', bg: 'night', mo: 'rice_bowl', foil: '席の前の箸袋には、お母さんの字で「とおるくん」。' },
-  { id: 'k9-3', ep: '9-3', t: 'こたつじゃない', w: 'toru', q: '……ちがうよ。こたつじゃない。', en: "...No. It's not the kotatsu.", cap: '十二時のこたつ。真ん中で眠るひまり。', bg: 'night', mo: 'bed', foil: '毛布は三枚。かけたのは、お母さん。いちばん最後に眠ったのは、透。' },
-  { id: 'k9-4', ep: '9-4', t: '初日の出の気持ち', w: 'toru', q: 'この気持ちってなんて言うのか、教えてくれる？', en: 'Can you tell me what this feeling is called?', cap: '元日の丘。金色の町。', bg: 'dusk', mo: 'light_mode', foil: '本当は、透は答えを知っていた。英語でも、日本語でも。' },
-  { id: 'k9-5', ep: '9-5', t: '誰のことか', w: 'toru', q: '誰のことか、僕は知ってるよ。', en: 'I know who it is.', cap: 'おみくじ。待人、来る。', bg: 'day', mo: 'receipt_long', foil: '大吉は結ばずに、生徒手帳にはさんである。' },
-  { id: 'k9-6', ep: '9-6', t: '言わない', w: 'toru', q: '何て書いたかは、言わないよ。', en: "I won't tell you what I wrote.", cap: '絵馬掛け。大きい字と、小さい英語。', bg: 'day', mo: 'draw', foil: '英語の絵馬は、陽太の絵馬のうしろ。いちばん風の当たらない場所。' },
-  { id: 'k9-7', ep: '9-7', t: '春が待ちきれない', w: 'toru', q: '今年は、早く春が来てほしい。', en: "This year, I can't wait for spring.", cap: '書き初め。新聞紙の上の「春」。', bg: 'day', mo: 'format_ink_highlighter', foil: '「春」は三枚書いた。出したのは二枚目。一枚目は、陽太の家のこたつの下。' },
-  { id: 'k9-8', ep: '9-8', t: 'キリンとガチョウ', w: 'toru', q: '……いいね、それ。チームっぽい。', en: '...I like it. We sound like a team.', cap: '冬の動物園。真ん中のひまり。', bg: 'day', mo: 'emoji_nature', foil: '帰りのお土産屋で、ひまりはキリンとガチョウのキーホルダーを、二人に一つずつ選んだ。' },
-  { id: 'k9-9', ep: '9-9', t: '先に見つける', w: 'toru', q: '危ないときは、僕が先に君を見つけるから。', en: "In danger, I'll find you first.", cap: '三学期の英語。防災のペアワーク。', bg: 'day', mo: 'shield', foil: 'ペアワークのプリントの答えらんは、二人とも「家族の場所」。陽太の家の住所が二つ。' },
-  { id: 'k9-10', ep: '9-10', t: '読める人', w: 'toru', q: '半分で十分だよ。……君、もう読める人になったね。', en: "Half is enough. ...You've become a reader.", cap: '第3回模試。たたまれない C。', bg: 'eve', mo: 'battery_charging_full', foil: '長文の余白に、陽太の字で「エネルギー＝元気」。半分は、合っている。' },
-  { id: 'k9-11', ep: '9-11', t: '今は分かる', w: 'toru', q: '自分の場所がどこなのか、分かりませんでした。……今は、分かります。', en: "I didn't know where my place was. ...Now I know.", cap: 'スピーチ。一度も見なかった先。', bg: 'day', mo: 'podium', foil: '原稿には「Now I know.」のあとに、消した一文がある。それは、三月に言う。' },
-  { id: 'k9-12', ep: '9-12', t: '試験のあとで', w: 'toru', q: '試験が終わったら、このメダル返すね。……そのとき、何て書いたかも教える。', en: "I'll return this medal after the exam. ...And I'll tell you what I wrote.", cap: '図書室のストーブ。サッカーの銀メダル。', bg: 'eve', mo: 'military_tech', foil: '銀メダルは、透の筆箱の中。単語帳の一枚目の下。' },
-  { id: 'kc-c9', ch: 'c9', t: '受かんなきゃな', w: 'yota', q: '……じゃあ、受かんなきゃな。', en: '', cap: '一月の終わり。言わずにとっておく言葉。', bg: 'eve', mo: 'hourglass_bottom', foil: '受かったら聞ける。……受かったら、言える。' },
-  { id: 'kb-c9', bonus: 'c9', t: 'あたたかいお正月', w: 'note', q: 'みなさんが、ぼくのお正月をあたたかくしてくれました。', en: 'You made my New Year warm.', cap: '透の年賀状。こたつと三つの頭。', bg: 'day', mo: 'contact_mail', foil: '年賀状は、陽太の家の冷蔵庫に、ひまりの絵日記の隣で貼ってある。' },
+  { id: 'k9-1', ep: '9-1', t: 'だから来た', w: 'toru', q: '「次は、行く」って言ったでしょ。……だから、来た。', en: 'I said, "Next time, I will." ...So I came.', cap: '大みそかの玄関。十二足の靴。', bg: 'eve', mo: 'sensor_door', img: 1, foil: 'チャイムを押す前に、透は玄関の前で三回、深呼吸をした。三回目で、ドアが先に開いた。' },
+  { id: 'k9-2', ep: '9-2', t: 'この席は僕の', w: 'toru', q: '……うん。この席、僕のだから。', en: '...OK. This seat is mine.', cap: '年取りの膳。隣の席。', bg: 'night', mo: 'rice_bowl', img: 1, foil: '席の前の箸袋には、お母さんの字で「とおるくん」。' },
+  { id: 'k9-3', ep: '9-3', t: 'こたつじゃない', w: 'toru', q: '……ちがうよ。こたつじゃない。', en: "...No. It's not the kotatsu.", cap: '十二時のこたつ。真ん中で眠るひまり。', bg: 'night', mo: 'bed', img: 1, foil: '毛布は三枚。かけたのは、お母さん。いちばん最後に眠ったのは、透。' },
+  { id: 'k9-4', ep: '9-4', t: '初日の出の気持ち', w: 'toru', q: 'この気持ちってなんて言うのか、教えてくれる？', en: 'Can you tell me what this feeling is called?', cap: '元日の丘。金色の町。', bg: 'dusk', mo: 'light_mode', img: 1, foil: '本当は、透は答えを知っていた。英語でも、日本語でも。' },
+  { id: 'k9-5', ep: '9-5', t: '誰のことか', w: 'toru', q: '誰のことか、僕は知ってるよ。', en: 'I know who it is.', cap: 'おみくじ。待人、来る。', bg: 'day', mo: 'receipt_long', img: 1, foil: '大吉は結ばずに、生徒手帳にはさんである。' },
+  { id: 'k9-6', ep: '9-6', t: '言わない', w: 'toru', q: '何て書いたかは、言わないよ。', en: "I won't tell you what I wrote.", cap: '絵馬掛け。大きい字と、小さい英語。', bg: 'day', mo: 'draw', img: 1, foil: '英語の絵馬は、陽太の絵馬のうしろ。いちばん風の当たらない場所。' },
+  { id: 'k9-7', ep: '9-7', t: '春が待ちきれない', w: 'toru', q: '今年は、早く春が来てほしい。', en: "This year, I can't wait for spring.", cap: '書き初め。新聞紙の上の「春」。', bg: 'day', mo: 'format_ink_highlighter', img: 1, foil: '「春」は三枚書いた。出したのは二枚目。一枚目は、陽太の家のこたつの下。' },
+  { id: 'k9-8', ep: '9-8', t: 'キリンとガチョウ', w: 'toru', q: '……いいね、それ。チームっぽい。', en: '...I like it. We sound like a team.', cap: '冬の動物園。真ん中のひまり。', bg: 'day', mo: 'emoji_nature', img: 1, foil: '帰りのお土産屋で、ひまりはキリンとガチョウのキーホルダーを、二人に一つずつ選んだ。' },
+  { id: 'k9-9', ep: '9-9', t: '先に見つける', w: 'toru', q: '危ないときは、僕が先に君を見つけるから。', en: "In danger, I'll find you first.", cap: '三学期の英語。防災のペアワーク。', bg: 'day', mo: 'shield', img: 1, foil: 'ペアワークのプリントの答えらんは、二人とも「家族の場所」。陽太の家の住所が二つ。' },
+  { id: 'k9-10', ep: '9-10', t: '読める人', w: 'toru', q: '半分で十分だよ。……君、もう読める人になったね。', en: "Half is enough. ...You've become a reader.", cap: '第3回模試。たたまれない C。', bg: 'eve', mo: 'battery_charging_full', img: 1, foil: '長文の余白に、陽太の字で「エネルギー＝元気」。半分は、合っている。' },
+  { id: 'k9-11', ep: '9-11', t: '今は分かる', w: 'toru', q: '自分の場所がどこなのか、分かりませんでした。……今は、分かります。', en: "I didn't know where my place was. ...Now I know.", cap: 'スピーチ。一度も見なかった先。', bg: 'day', mo: 'podium', img: 1, foil: '原稿には「Now I know.」のあとに、消した一文がある。それは、三月に言う。' },
+  { id: 'k9-12', ep: '9-12', t: '試験のあとで', w: 'toru', q: '試験が終わったら、このメダル返すね。……そのとき、何て書いたかも教える。', en: "I'll return this medal after the exam. ...And I'll tell you what I wrote.", cap: '図書室のストーブ。サッカーの銀メダル。', bg: 'eve', mo: 'military_tech', img: 1, foil: '銀メダルは、透の筆箱の中。単語帳の一枚目の下。' },
+  { id: 'kc-c9', ch: 'c9', t: '受かんなきゃな', w: 'yota', q: '……じゃあ、受かんなきゃな。', en: '', cap: '一月の終わり。言わずにとっておく言葉。', bg: 'eve', mo: 'hourglass_bottom', img: 1, foil: '受かったら聞ける。……受かったら、言える。' },
+  { id: 'kb-c9', bonus: 'c9', t: 'あたたかいお正月', w: 'note', q: 'みなさんが、ぼくのお正月をあたたかくしてくれました。', en: 'You made my New Year warm.', cap: '透の年賀状。こたつと三つの頭。', bg: 'day', mo: 'contact_mail', img: 1, foil: '年賀状は、陽太の家の冷蔵庫に、ひまりの絵日記の隣で貼ってある。' },
   { id: 'kb-c7', bonus: 'c7', t: '同じ学校へ', w: 'yota', q: '（答案）同じ学校に行きたいです。', en: 'I want to go to the same school.', cap: '模試の答案の英語のページ。赤ペンの +3。', bg: 'day', mo: 'assignment', img: 1, foil: '答案の端に、消しゴムで消した跡。消したのは、透の名前のつづり。' },
   { id: 'ks-3', streak: 3, t: '三日目の朝', w: 'toru', q: '……今日も、来たんだ。', en: '', cap: '六時の川沿い。足音が、ふたつになった。', bg: 'day', mo: 'directions_run', img: 1, foil: '三日目から、少しだけ遠回りして走っている。' },
   { id: 'ks-7', streak: 7, t: '七日目の窓', w: 'toru', q: '七日続いたら、言おうと思ってた。……やっぱり、明日。', en: '', cap: '言いかけた言葉は、窓の外の夕焼けへ。', bg: 'eve', mo: 'window', img: 1, foil: '「明日」は、今日もまた明日にのびた。' },
@@ -4355,7 +4355,7 @@ const CARDS = [
   { id: 'kw-300', words: 300, t: '三百語の夏', w: 'yota', q: '三百個！ ……なあ、トオル。あと何個覚えたら、お前の英語、全部読める？', en: '', cap: '夏期講習の帰り道。オレンジの帽子が、少し先を歩く。', bg: 'dusk', mo: 'trending_up', img: 1, foil: '三百のうち、いちばん好きな単語は内緒。' },
   { id: 'kw-500', words: 500, t: '五百語の秋', w: 'yota', q: '五百個！ ……なあ、トオル。お前の英語、半分くらいは読める気がする。', en: '', cap: '文化祭の帰り道。黒いシャツを、紙袋に入れて。', bg: 'dusk', mo: 'workspace_premium', img: 1, foil: '五百のうち、いちばん言いにくい言葉は、たぶんまだ覚えていない。' },
   { id: 'kw-700', words: 700, t: '七百語の冬', w: 'yota', q: '七百個！ ……なあ、トオル。お前の英語、もう怖くねえよ。', en: '', cap: '初雪の帰り道。片方だけの手袋。', bg: 'night', mo: 'snowing', img: 1, foil: '七百のうち、いちばん使いたい言葉は、まだ使っていない。' },
-  { id: 'kw-900', words: 900, t: '九百語の年越し', w: 'yota', q: '九百個！ ……なあ、トオル。来年も、この席な。', en: '', cap: '年取りの膳。隣の席。', bg: 'night', mo: 'ramen_dining', foil: '九百のうち、いちばん言いたい言葉は、絵馬と同じく、まだしまってある。' },
+  { id: 'kw-900', words: 900, t: '九百語の年越し', w: 'yota', q: '九百個！ ……なあ、トオル。来年も、この席な。', en: '', cap: '年取りの膳。隣の席。', bg: 'night', mo: 'ramen_dining', img: 1, foil: '九百のうち、いちばん言いたい言葉は、絵馬と同じく、まだしまってある。' },
 ];
 const epWords = ep => WORDS.filter(w => w.ep === ep.id);
 const chWords = c => WORDS.filter(w => c.eps.some(ep => ep.id === w.ep));
