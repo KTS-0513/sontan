@@ -640,8 +640,8 @@ const CAST = {
   oji: { short: 'おじさん', name: 'おじさん（陽太のおじ）' },   // 第9章から。お母さんの弟・札幌で外国のスキー客の案内。英語を話す（声は Rocko）
 };
 /* ---- 版と公開の設定（tools/build_public.mjs が公開版を作るときに BUILD と FEEDBACK_FORM を書き換える） ---- */
-const APP_VERSION = 'v0.21';
-const BUILD = '2026-12-23 12:35';
+const APP_VERSION = 'v0.21.1';
+const BUILD = '2026-12-23 16:17';
 /** 気づいたことを送る Google フォームの「事前入力した URL」。値が WHERE / DEVICE / AUDIO / VERSION の欄を、その場の情報に置きかえて開く */
 const FEEDBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfI5iIsAUPtzHno8PDTKSUTl5X9gB5AbGxWDWe3zrfrN5w2UQ/viewform?usp=pp_url&entry.925617537=WHERE&entry.1949203390=DEVICE&entry.339169821=AUDIO&entry.1757535120=VERSION";
 /** 体験版（note を読んだ方向け・GitHub Pages の sontan-demo）。tools/build_public.mjs demo が true にする。
@@ -7676,11 +7676,15 @@ const stageOf = id => (S.words[id] || {}).s || 0;
 /** 英文を語に分ける（. , ! ? を外す）。答え合わせは、この語の文字の並びで比べる */
 const noteToks = en => String(en).replace(/[.,!?]/g, '').split(' ').filter(Boolean);
 /** 語形を見出し語に戻す（wanted → want・shoes → shoe・saw → see）。単語帳に無い語（I・the・with など）は null */
+let lemmaMap = null;
 function lemmaOf(tok) {
   const t = String(tok).toLowerCase();
   if (WMAP[t]) return WMAP[t];
-  for (const w of WORDS) { const b = w.en.toLowerCase(); if (inflect(b, 's') === t || inflect(b, 'ed') === t || inflect(b, 'ing') === t) return w; }
-  return null;
+  if (!lemmaMap) {   // 形が変わった語 → もとの語 の早引き表（1回だけ作る。前は1語ごとに全1,350語の形を作り直していて、とても遅かった）
+    lemmaMap = new Map();
+    WORDS.forEach(w => { const b = w.en.toLowerCase(); ['s', 'ed', 'ing'].forEach(f => { const x = inflect(b, f); if (!lemmaMap.has(x)) lemmaMap.set(x, w); }); });   // 同じ形が2つあるときは、単語帳で先に出るほう
+  }
+  return lemmaMap.get(t) || null;
 }
 /** その文を書くのに要る単語帳の語（重ならないように） */
 function noteWords(it) {
@@ -8122,8 +8126,8 @@ try {
   load();
   TTS.init();
   go('home');
-  const bad = lint();
-  if (bad.length) console.warn('データの点検で見つかったこと', bad);
+  // データの点検は手元（BUILD が dev）だけ。生徒の版で走らせると、終わるまで画面が固まる（v0.21 まで、起動に11秒かかっていた）
+  if (BUILD === 'dev') setTimeout(() => { const bad = lint(); if (bad.length) console.warn('データの点検で見つかったこと', bad); }, 300);
 } catch (e) {
   console.error(e);
   app.innerHTML = `<section class="box"><h2>起動できなかった</h2><p class="note">設定のデバッグログ、またはこの文を先生に送る：${esc(e.message)}</p></section>`;
