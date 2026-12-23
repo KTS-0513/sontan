@@ -492,7 +492,11 @@ details pre{white-space:pre-wrap;font:11px/1.5 ui-monospace,Menlo,monospace;max-
 @keyframes ynRise{from{opacity:0;transform:translateY(10px);letter-spacing:.12em}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.tc.foil .tc-q,.tc.foil .tc-t{animation:none;background-position:50% 0}.tc.foil-new .tc-in,.yn-said.yn-in .yn-en-big,.yn-shake{animation:none}}
 
+.quit-b{display:flex;gap:10px;margin-top:10px}
+.quit-b .btn{flex:1}
 @media (max-width:560px){
+  nav.tabs{padding:0 4px;gap:0}
+  nav.tabs button{flex:1 1 auto;padding:10px 2px;font-size:14px;letter-spacing:0}
   .c-en{font-size:34px}
   .q-word{font-size:36px}
   .title h1{font-size:54px}
@@ -616,8 +620,8 @@ const CAST = {
   oji: { short: 'おじさん', name: 'おじさん（陽太のおじ）' },   // 第9章から。お母さんの弟・札幌で外国のスキー客の案内。英語を話す（声は Rocko）
 };
 /* ---- 版と公開の設定（tools/build_public.mjs が公開版を作るときに BUILD と FEEDBACK_FORM を書き換える） ---- */
-const APP_VERSION = 'v0.19';
-const BUILD = '2026-12-23 10:31';
+const APP_VERSION = 'v0.20';
+const BUILD = '2026-12-23 11:59';
 /** 気づいたことを送る Google フォームの「事前入力した URL」。値が WHERE / DEVICE / AUDIO / VERSION の欄を、その場の情報に置きかえて開く */
 const FEEDBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfI5iIsAUPtzHno8PDTKSUTl5X9gB5AbGxWDWe3zrfrN5w2UQ/viewform?usp=pp_url&entry.925617537=WHERE&entry.1949203390=DEVICE&entry.339169821=AUDIO&entry.1757535120=VERSION";
 /** 体験版（note を読んだ方向け・GitHub Pages の sontan-demo）。tools/build_public.mjs demo が true にする。
@@ -1390,13 +1394,13 @@ const WORDS = [
   W('7-5', 'convenient', '形', '便利な', 'The bus stop is very [convenient].', 'バス停が、すごく{便利}だ。', '最終バスは八時。'),
   W('7-6', 'engineer', '名', '技術者、エンジニア', 'My friend has been an [engineer] for ten years.', '私の友だちは、十年{エンジニア}をしている。', 'ローズ先生の友だち、多い。'),
   W('7-6', 'researcher', '名', '研究者', 'She works as a [researcher] at a university.', '彼女は大学で{研究者}として働いている。', '白衣、たぶん。'),
-  W('7-6', 'farmer', '名', '農家、農場主', 'Many [farmers|farmer] in Hokkaido grow rice.', '北海道の多くの{農家}が、米を作っている。', '新米の季節。'),
+  W('7-6', 'farmer', '名', '農家、農場主', 'Many [farmers] in Hokkaido grow rice.', '北海道の多くの{農家}が、米を作っている。', '新米の季節。'),
   W('7-6', 'imagine', '動', '想像する', '[Imagine] your life in ten years.', '十年後の自分を{想像して}。', '余白、たっぷり。'),
   W('7-6', 'real', '形', '本当の、本物の', "That's a [real] dream.", 'それは{本物の}夢だ。', '透くんの判定、A。'),
   W('7-6', 'space', '名', '宇宙／空間、余白', 'There is a lot of white [space] on his paper.', '彼の紙には、白い{余白}がたくさんある。', '白紙ではない。余白。'),
   W('7-6', 'computer', '名', 'コンピューター', 'She has used a [computer] all day.', '彼女は一日じゅう{コンピューター}を使っている。', '目が疲れる仕事。'),
   W('7-6', 'product', '名', '製品、産物', 'Milk is a famous [product] of Hokkaido.', '牛乳は北海道の有名な{産物}だ。', '給食の牛乳も。'),
-  W('7-6', 'produce', '動', '生産する、作り出す', 'Hokkaido [produces|produce] a lot of food.', '北海道は、たくさんの食べ物を{生産している}。', '食べ物の島。'),
+  W('7-6', 'produce', '動', '生産する、作り出す', 'Hokkaido [produces] a lot of food.', '北海道は、たくさんの食べ物を{生産している}。', '食べ物の島。'),
   W('7-6', 'hospital', '名', '病院', 'Have you ever been to this [hospital]?', 'この{病院}に来たこと、ある？', '中一の冬に、一度。'),
   W('7-7', 'staff', '名', '職員、スタッフ', 'The [staff] room is on the second floor.', '{職員}室は二階だ。', 'ドアの前、五分。'),
   W('7-7', 'happen', '動', '起こる', 'What has [happened] to you?', '君に何が{あった}の？', '顔が、真っ白。'),
@@ -1409,7 +1413,7 @@ const WORDS = [
   W('7-7', 'while', '接', '〜している間に', "Don't decide [while] you are sad.", '落ちこんでいる{とき}に決めないで。', '決めるのは、あした。'),
   W('7-7', 'committee', '名', '委員会', 'The library [committee] has finished its meeting.', '図書{委員会}の会議が終わった。', '私も委員。'),
   W('7-8', 'snowy', '形', '雪の多い、雪の降る', "It's a [snowy] night.", '{雪の}夜だ。', '初雪。'),
-  W('7-8', 'ski', '動・名', 'スキーをする／スキー', 'Have you ever [skied|ski] on this hill?', 'この坂で、{スキーした}ことある？', '北海道民なめんな。'),
+  W('7-8', 'ski', '動・名', 'スキーをする／スキー', 'Have you ever [skied] on this hill?', 'この坂で、{スキーした}ことある？', '北海道民なめんな。'),
   W('7-8', 'tire', '動', '疲れさせる（tired＝疲れた）', "You look [tired]. Let's walk slowly.", '{疲れた}顔してる。ゆっくり歩こう。', 'パンクした自転車も、疲れている。'),
   W('7-8', 'along', '前', '〜に沿って', 'We have walked [along] this river many times.', 'この川{沿いを}、何度も歩いてきた。', '今日は、雪。'),
   W('7-8', 'soft', '形', 'やわらかい', 'The first snow is [soft].', '初雪は{やわらかい}。', '足あとが、二列。'),
@@ -1424,7 +1428,7 @@ const WORDS = [
   W('7-9', 'ball', '名', 'ボール', 'Kick the [ball] to me!', '{ボール}、こっちにけって！', '空ぶりした。'),
   W('7-9', 'train', '動・名', '練習する、訓練する／電車', 'He has [trained] here for nine years.', '彼は九年間、ここで{練習して}きた。', '雪の日も。'),
   W('7-9', 'move', '動', '動く、動かす、引っ越す', "The ball didn't [move].", 'ボールは{動かなかった}。', '動かなかったのは、透くん。'),
-  W('7-9', 'action', '名', '行動', 'Small [actions|action] every day make a big change.', '毎日の小さな{行動}が、大きな変化になる。', '毎日ちょっとずつ。'),
+  W('7-9', 'action', '名', '行動', 'Small [actions] every day make a big change.', '毎日の小さな{行動}が、大きな変化になる。', '毎日ちょっとずつ。'),
   W('7-9', 'fast', '形・副', '速い、速く', 'The kids run so [fast].', '子どもたち、すごく{速く}走る。', '雪の上でも。'),
   W('7-9', 'strong', '形', '強い', 'Your kick is [strong].', '君のキック、{強い}ね。', '透くんの感想、そのまま。'),
   W('7-9', 'baseball', '名', '野球', 'The [baseball] team has already gone home.', '{野球}部は、もう帰った。', 'グラウンド、半分空いた。'),
@@ -1442,7 +1446,7 @@ const WORDS = [
   W('7-11', 'news', '名', 'ニュース、知らせ', "It's good [news]!", 'いい{知らせ}だ！', '陽太くんの手、上がった。'),
   W('7-11', 'national', '形', '国の、全国的な', 'This is [national] news.', 'これは{全国}ニュースだ。', '大きな話。'),
   W('7-11', 'garbage', '名', 'ごみ', 'Our town has reduced its [garbage].', '私たちの町は、{ごみ}を減らしてきた。', '分別、きびしい。'),
-  W('7-11', 'ton', '名', 'トン（重さ）', 'They have reduced garbage by ten [tons|ton].', 'ごみを10{トン}減らした。', '象、二頭分くらい。'),
+  W('7-11', 'ton', '名', 'トン（重さ）', 'They have reduced garbage by ten [tons].', 'ごみを10{トン}減らした。', '象、二頭分くらい。'),
   W('7-11', 'reduce', '動', '減らす', 'We should [reduce] plastic bags.', 'レジ袋を{減らす}べきだ。', 'エコバッグ、オレンジ。'),
   W('7-11', 'area', '名', '地域', 'This [area] has become very clean.', 'この{地域}は、とてもきれいになった。', '記事の町、ちょっと遠い。'),
   W('7-11', 'store', '名', '店', 'The [store] sells old clothes.', 'その{店}は古着を売っている。', '駅の中。'),
@@ -2362,7 +2366,7 @@ const CHAPTERS = [
         N('陽太は、パンケーキを二つ頼んだ。'),
         E('Two? Do you want to [eat] [more]?', '二つ？ {more|もっと}{eat|食べ}たいの？'),
         K(Y('違うって。一個はお前の。半分こしようぜ。')),
-        V('半分こ。相合傘、片耳イヤホン、半分こ。「分け合う」の三段活用。'),
+        V('半分こ。傘の次は、パンケーキ。「分け合う」が、ふたりの当たり前になっていく。'),
         E('...Did you [make] this plan?', '……この計画、君が{make|立てた}の？'),
         Y('おう。昨日の夜、「雨でも楽しめる場所」って調べた。'),
         K(E("I [enjoyed|enjoy] today. Let's [go] somewhere again.", '今日、{enjoy|楽しかった}。また、どこか{go|行こう}ね。')),
@@ -5995,28 +5999,71 @@ const NYUSHI = {
    [S3] Store：記録はこの端末の localStorage だけ（個人情報は持たない）
    ========================================================= */
 const KEY = 'sontan.v1';
-const DEFAULT = () => ({ v: 1, words: {}, eps: {}, chs: {}, log: {}, fs: {}, ky: {}, cards: {}, cardNew: [], cardSeen: {}, bonusDone: {}, bestStreak: 0, noteDone: {}, foil: {}, foilNew: [], set: { exam: '2027-03-03', tts: true, rate: 0.9, tk: true, voice: false } });
+const DEFAULT = () => ({ v: 1, words: {}, eps: {}, chs: {}, log: {}, fs: {}, ky: {}, cards: {}, cardNew: [], cardSeen: {}, bonusDone: {}, bestStreak: 0, noteDone: {}, foil: {}, foilNew: [], set: { exam: Date.now() < new Date(2027, 2, 4).getTime() ? '2027-03-03' : '', tts: true, rate: 0.9, tk: true, voice: false } });
 let S = DEFAULT();
 let canSave = true;
+let lastRaw = null;        // この画面が最後に読んだ・書いた記録の文字。保存の前に今の中身と比べ、別のタブの変更に気づく
+let recBroken = false;     // こわれた記録を見つけて、別の名前で残した（ホームで知らせる）
+const KEY_BAD = KEY + '.broken';
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+/** 記録の形をそろえる：前の版に無い項目は足す。形のちがう項目は空にして、bad で知らせる */
+function fitRec(d) {
+  const def = DEFAULT(), s = Object.assign(DEFAULT(), isObj(d) ? d : {});
+  let bad = !isObj(d);
+  Object.keys(def).forEach(k => { if (s[k] === null || typeof s[k] !== typeof def[k] || Array.isArray(s[k]) !== Array.isArray(def[k])) { s[k] = def[k]; bad = true; } });
+  ['words', 'eps', 'chs', 'log', 'fs'].forEach(k => Object.keys(s[k]).forEach(id => { if (!isObj(s[k][id])) { delete s[k][id]; bad = true; } }));
+  s.set = Object.assign(def.set, s.set);
+  return { s, bad };
+}
 function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { console.warn('記録を読めなかった', e); return; }
+  if (!raw) return;
+  let d = null;
+  try { d = JSON.parse(raw); } catch (e) { console.warn('記録がこわれている', e); }
+  const r = fitRec(d);
+  S = r.s; lastRaw = raw;
+  // こわれた記録は、上書きする前に別の名前で残す（前は、だまって最初からになって元の記録も消えた）
+  if (r.bad) { recBroken = true; try { localStorage.setItem(KEY_BAD, raw); } catch (e) { console.warn('こわれた記録を残せない', e); } }
+}
+/** 2つの記録を合わせる（別のタブが先に保存していたとき）。進んでいるほう・多いほうを取る。a＝この画面 */
+function mergeRec(a, b) {
+  const s = Object.assign({}, b, a);
+  const each = (k, f) => { const o = {}; new Set([...Object.keys(a[k]), ...Object.keys(b[k])]).forEach(id => { const x = a[k][id], y = b[k][id]; o[id] = x && y ? f(x, y) : x || y; }); s[k] = o; };
+  const max = (x, y) => { const o = Object.assign({}, y, x); Object.keys(o).forEach(k => { if (typeof x[k] === 'number' && typeof y[k] === 'number') o[k] = Math.max(x[k], y[k]); if (x[k] === true || y[k] === true) o[k] = true; }); return o; };
+  each('words', (x, y) => { const w = (x.last || 0) >= (y.last || 0) ? x : y; return Object.assign({}, w, { ok: Math.max(x.ok || 0, y.ok || 0), ng: Math.max(x.ng || 0, y.ng || 0) }); });
+  ['eps', 'chs', 'log', 'fs'].forEach(k => each(k, max));
+  each('ky', (x, y) => [...new Set([...x, ...y])]);
+  ['cards', 'cardSeen', 'bonusDone', 'noteDone', 'foil'].forEach(k => { s[k] = Object.assign({}, a[k], b[k]); });
+  s.cardNew = [...new Set([...a.cardNew, ...b.cardNew])].filter(id => !s.cardSeen[id]);
+  s.foilNew = [...new Set([...a.foilNew, ...b.foilNew])];
+  s.bestStreak = Math.max(a.bestStreak || 0, b.bestStreak || 0);
+  return s;
+}
+/** 別のタブで進めた記録を取りこむ。ふつうは、向こうが保存した瞬間と、この画面に戻ったときに追いつく */
+function syncRec() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return;
-    const d = JSON.parse(raw);
-    S = Object.assign(DEFAULT(), d);
-    S.set = Object.assign(DEFAULT().set, d.set || {});
-    tidy();
-  } catch (e) { console.warn('記録を読めなかった', e); }
+    if (!raw || raw === lastRaw) return;
+    const r = fitRec(JSON.parse(raw)); if (r.bad) return;
+    S = r.s; lastRaw = raw;
+    if (VIEW && ['home', 'story', 'record'].includes(VIEW.name) && !$('#tcm')) render();
+  } catch (e) { console.warn('別のタブの記録を読めない', e); }
 }
-/** 前の版の記録に無い項目・形のちがう項目を、空にそろえる（v0.11 で noteDone・foil・foilNew を足した） */
-function tidy() {
-  ['noteDone', 'foil'].forEach(k => { if (!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {}; });
-  if (!Array.isArray(S.foilNew)) S.foilNew = [];
-}
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+window.addEventListener('storage', e => { if (e.key === KEY && e.newValue) syncRec(); });
+window.addEventListener('focus', () => syncRec());
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncRec(); });
+/** force＝合わせずに上書きする（記録の読みこみ・最初から） */
+function save(force) {
+  try {
+    const cur = localStorage.getItem(KEY);
+    if (force !== true && cur && cur !== lastRaw) { try { const r = fitRec(JSON.parse(cur)); if (!r.bad) S = mergeRec(S, r.s); } catch (e) { /* 読めない記録とは合わせない */ } }
+    const out = JSON.stringify(S);
+    localStorage.setItem(KEY, out); lastRaw = out;
+  }
   catch (e) { if (canSave) { canSave = false; toast('この端末では記録が残せない設定になっている'); console.warn('保存できない', e); } }
 }
+const badRec = () => { try { return localStorage.getItem(KEY_BAD) || ''; } catch (e) { return ''; } };
 /** 単語ごとの記録（s=段階 0未習/1うろ覚え/2〜7, due=次の復習, ok/ng=はじめの答えの正誤） */
 const ws = id => S.words[id] || (S.words[id] = { s: 0, due: 0, ok: 0, ng: 0, last: 0 });
 const epSt = ep => S.eps[ep.id] || { pos: 0, learned: false, done: false };
@@ -6034,7 +6081,8 @@ const epNo = ep => ep.ch.eps.indexOf(ep) + 1;
    ---------------------------------------------------------
    段階 2 → 1日後、3 → 3日後、4 → 7日後、5 → 14日後、6 → 30日後、7（殿堂入り）→ 60日後
    はじめの答えが正解 → 段階が1つ上がる（復習の日が来ている語だけ）
-   まちがい → 段階1（うろ覚え）に戻り、物語の訳がまた ■■ になる。同じ回で直せたら段階2
+   まちがい → 段階が2つ下がる（v0.20。前は段階1まで戻った）。段階1まで下がると、物語の訳がまた ■■ になる。
+   同じ回で直せたら、次の日にもう一度（段階1だった語は段階2）。「入試の形で練習」でまちがえても、段階は下げない
    訳の見え方：段階2以上で日が来ていない＝読める／日が来た＝霞む／段階1以下＝読めない
    ========================================================= */
 const IVL = { 2: 1, 3: 3, 4: 7, 5: 14, 6: 30, 7: 60 };
@@ -6045,8 +6093,8 @@ function tally(id, ok) { const st = ws(id); const t = today(); if (ok) { st.ok++
 const SRS = {
   learned(id) { setStage(id, 2); },
   ok(id) { tally(id, true); const st = ws(id); if (st.s <= 1) setStage(id, 2); else if (isDue(st)) setStage(id, Math.min(7, st.s + 1)); },
-  ng(id) { tally(id, false); setStage(id, 1); },
-  relearn(id) { if (ws(id).s <= 1) setStage(id, 2); },
+  ng(id) { tally(id, false); setStage(id, Math.max(1, ws(id).s - 2)); ws(id).due = now(); },
+  relearn(id) { const st = ws(id); if (st.s <= 1) setStage(id, 2); else if (isDue(st)) { st.due = dueAt(2); st.last = now(); } },
   vis(id) { if (DEV) return 'ok'; const st = S.words[id]; if (!st || st.s < 2) return 'unk'; return isDue(st) ? 'fade' : 'ok'; },
   due() { return WORDS.filter(w => S.words[w.id] && isDue(S.words[w.id])).sort((a, b) => S.words[a.id].due - S.words[b.id].due); },
 };
@@ -6064,7 +6112,7 @@ function stageTag(id) {
   return '<span class="tag ok">殿堂入り</span>';
 }
 function streak() {
-  const active = k => { const l = S.log[k]; return !!l && (l.n + l.r) > 0; };
+  const active = k => { const l = S.log[k]; return !!l && (l.n + l.r + l.ok + l.ng + (l.t || 0)) > 0; };   // 章末テストや練習だけの日も、学んだ日（v0.20）
   let d = dayStart(now()); if (!active(ymd(d))) d -= DAY;
   let n = 0; while (active(ymd(d))) { n++; d -= DAY; }
   return n;
@@ -6109,27 +6157,27 @@ const TTS = {
     return same.find(v => GOOD_VOICE.test(v.name)) || en.find(v => GOOD_VOICE.test(v.name)) || same[0] || en[0] || null;
   },
   /** onFail：鳴らせなかったときに呼ぶ（回数の決まった放送で、鳴らなかった1回を数えないため） */
-  say(text, who, onFail) {
+  say(text, who, onFail, onEnd) {
     if (!S.set.tts || !text) return;
     const f = this.files() && this.files()[`${this.tag(who)}|${text}`];
-    if (f) return this.play('audio/' + f, null, onFail);
-    this.speak(text, who, null, onFail);
+    if (f) return this.play('audio/' + f, null, onFail, onEnd);
+    this.speak(text, who, null, onFail, onEnd);
   },
   /** 音声ファイルを鳴らす（1つの audio を使い回す。iPhone でも最初に押したときから鳴るように） */
-  play(src, report, onFail) {
+  play(src, report, onFail, onEnd) {
     this.stop();
     const a = this.el || (this.el = new Audio());
     a.src = src;
     a.playbackRate = (Number(S.set.rate) || 0.9) / 0.9;
     a.onplaying = () => report && report('鳴った');
-    a.onended = () => report && report(`鳴った（${a.duration.toFixed(1)}秒）`);
+    a.onended = () => { if (report) report(`鳴った（${a.duration.toFixed(1)}秒）`); if (onEnd) onEnd(); };
     a.onerror = () => { console.warn('音声ファイルを読めない', src); if (onFail) onFail(); report ? report('ファイルを読めなかった') : this.speakFallback(src); };
     const p = a.play();
     if (p && p.catch) p.catch(e => { console.warn('音声ファイルを鳴らせない', src, e && e.name); if (onFail) onFail(); if (report) report(`鳴らせなかった（${e && e.name}）`); else this.warnOnce('音声を鳴らせなかった。端末の音量と消音のスイッチを確かめてね'); });
   },
   speakFallback() { this.warnOnce('音声ファイルが見つからない。端末の読み上げに切り替える'); },
   /** ブラウザの読み上げ。始まらなければ3秒で止めて知らせる */
-  speak(text, who, report, onFail) {
+  speak(text, who, report, onFail, onEnd) {
     if (!this.ok) { if (report) report('この端末には読み上げの機能がない'); else this.warnOnce('この端末では読み上げが使えない'); return; }
     try {
       const busy = speechSynthesis.speaking || speechSynthesis.pending;
@@ -6140,7 +6188,7 @@ const TTS = {
       u.rate = Number(S.set.rate) || 0.9;
       let started = false;
       u.onstart = () => { started = true; if (report) report(`始まった（声：${v ? v.name : '端末の標準'}）`); else if (!S.audioTest || /^自動/.test(S.audioTest)) { S.audioTest = `自動：読み上げできた（声：${v ? v.name : '端末の標準'}・声の数 ${this.voices.length}）`; save(); } };
-      u.onend = () => { if (report && started) report(`読み終わった（声：${v ? v.name : '端末の標準'}）`); };
+      u.onend = () => { if (report && started) report(`読み終わった（声：${v ? v.name : '端末の標準'}）`); if (onEnd) onEnd(); };
       u.onerror = e => { if (e.error === 'canceled' || e.error === 'interrupted') return; console.warn('読み上げのエラー', e.error); if (onFail) onFail(); if (report) report(`エラー（${e.error}）`); };   // 自分で止めたときの合図は無視する
       this.u = u;               // Chrome で途中で消えないように持っておく
       const go = () => { try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { console.warn('読み上げできない', e); } };
@@ -6163,6 +6211,7 @@ const TTS = {
   },
   warnOnce(msg) { if (this.warned) return; this.warned = true; toast(msg); },
   stop() {
+    clearTimeout(this.wd); this.u = null;   // 画面を変えたあとに、前の画面の英語が鳴ったり「動いていない」と出たりしないように
     if (this.el) try { this.el.pause(); } catch (e) { /* なにもしない */ }
     if (this.ok) try { speechSynthesis.cancel(); } catch (e) { /* なにもしない */ }
   },
@@ -6210,6 +6259,7 @@ const VIEWS = {};
 let VIEW = null;
 function go(name, arg) {
   TTS.stop();
+  clearTimeout(rvTimer);   // 前の画面で予約したカードの窓を、次の画面に出さない
   VIEW = VIEWS[name](arg || {});
   VIEW.name = name;
   document.body.classList.toggle('focus', !!VIEW.focus);
@@ -6227,7 +6277,7 @@ function render() {
 function updateHeader() {
   const n = daysLeft();
   $('#examLeft').innerHTML = n >= 0 ? `入試まで あと <b>${n}</b> 日` : '';
-  $('#buildTag').textContent = `${DEMO ? '体験版' : 'テスト版'} ${APP_VERSION}${DEV ? '・確認モード' : ''}`;
+  $('#buildTag').textContent = `${DEMO ? '体験版 ' : ''}${APP_VERSION}${DEV ? '・確認モード' : ''}`;
 }
 const ACT = {
   home: () => go('home'),
@@ -6256,7 +6306,7 @@ app.addEventListener('input', e => { if (VIEW.input) VIEW.input(e); });
 app.addEventListener('change', e => { if (VIEW.change) VIEW.change(e); });
 app.addEventListener('submit', e => { e.preventDefault(); if (VIEW.submit) VIEW.submit(e); });
 document.addEventListener('keydown', e => {
-  const m = $('#tcm'); if (m) { if (e.key === 'Escape') { m.remove(); render(); } return; }
+  const m = $('#tcm'); if (m) { if (e.key === 'Escape') { const b = m.querySelector('[data-tcm="close"]'); if (b) b.click(); } return; }
   if (VIEW && VIEW.key && !e.metaKey && !e.ctrlKey && !e.altKey) VIEW.key(e);
 });
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (b) go(b.dataset.view); });
@@ -6303,14 +6353,18 @@ VIEWS.home = () => ({
     } else {
       const last = CHAPTERS[CHAPTERS.length - 1], unread = last.bonus && !S.bonusDone[last.id];   // 全部の章を読み終えて、最後の章末テストにも合格した
       main = `<div class="win"><span class="name voice">心の声</span><p class="v">物語は、最後まで読めた。……でも、単語は放っておくと霞む。ふたりの距離は、復習で守る。</p></div>
-        <div class="menu">${unread ? `<button class="btn vn main" data-act="bonus" data-arg="${last.id}">${esc(last.bonus.title)}</button>` : ''}${due ? `<button class="btn vn${unread ? '' : ' main'}" data-act="review">復習する（${due}語）</button>` : ''}</div>`;
+        <div class="menu">${unread ? `<button class="btn vn main" data-act="bonus" data-arg="${last.id}">${esc(last.bonus.title)}</button>` : ''}${due ? `<button class="btn vn${unread ? '' : ' main'}" data-act="review">復習する（${due}語）</button>` : ''}
+          <button class="btn vn${unread || due ? '' : ' main'}" data-act="note">陽太のノート（${NOTE_ALL.filter(it => S.noteDone[it.id]).length} / ${NOTE_ALL.length}）</button>
+          <button class="btn vn" data-act="cards">カードを箔押しにする（${CARDS.filter(c => S.foil[c.id]).length} / ${CARDS.length}）</button>
+          ${WORDS.some(w => (S.words[w.id] || {}).ng > 0) ? '<button class="btn vn" data-act="practice">苦手な単語を練習する</button>' : ''}</div>`;
     }
     const t = S.log[ymd(now())] || { n: 0, r: 0 };
     const left = daysLeft();
     const pace = left > 0 ? Math.ceil(Math.max(0, PLANNED_TOTAL - learnedCount()) / left) : 0;
     return `<div class="title"><h1>尊単</h1><p>君の英語が、読めるまで</p></div>
+      ${recBroken ? '<div class="win"><span class="name voice">お知らせ</span><p class="v">前の記録が、うまく読めなかった。読めた分から続けている。元の記録は消していない（「設定」の「記録の引っ越し」にある）。先生に知らせてね。</p></div>' : ''}
       ${gaugeHTML()}${main}
-      ${DEMO ? '' : '<div class="menu"><button class="btn vn" data-act="fb">テスト版：気づいたことを送る</button></div>'}
+      ${DEMO ? '' : '<div class="menu"><button class="btn vn" data-act="fb">気づいたことを送る</button></div>'}
       <section class="panel"><div class="stats"><div><span class="k">今日 覚えた</span><b>${t.n}</b>語</div><div><span class="k">今日 復習</span><b>${t.r}</b>語</div><div><span class="k">連続</span><b>${streak()}</b>日</div><div><button class="home-cards" data-act="cards"><span class="k">カード</span><b>${CARDS.filter(c => cardHas(c.id)).length}</b>/${CARDS.length}</button></div></div>
       <p class="plan">${left > 0 && learnedCount() >= PLANNED_TOTAL ? `入試まで${left}日。全${PLANNED_TOTAL.toLocaleString()}語、覚えた。あとは復習で守る。` : left > 0 ? `入試まで${left}日。全${PLANNED_TOTAL.toLocaleString()}語を覚えるなら、1日${pace}語（${(pace / 10).toFixed(1)}話）のペース。` : '入試の日を「設定」で入れると、1日のペースが出る。'}</p></section>`;
   },
@@ -6512,14 +6566,20 @@ VIEWS.reader = ({ ep, bonus, fresh }) => {
     if (!all.length) return '';
     return `<p class="ky-row">この話のキュン　${all.map(L => kyHeart(kyGot(kkey, L))).join('')}　${kyCount(kkey, lines)}/${all.length}</p>`;
   }
+  /** 話（おまけ）を読み終えた：手に入れたカードを記録する。窓は自分からは出さず、おわりの画面のボタンで受け取る（v0.19 までは次の話に重なった） */
+  function finish() {
+    if (bonus && !S.bonusDone[bonus.ch.id]) { S.bonusDone[bonus.ch.id] = true; save(); }
+    cardCheck();
+  }
+  const getBtn = () => { const n = (S.cardNew || []).length; return n ? `<button class="btn wide" data-act="getcard">カードを受け取る（${n}枚）</button>` : ''; };
   function endHTML() {
-    if (bonus) return `<section class="panel end"><p class="lbl">おまけ おわり</p>${kyRow()}<button class="btn wide" data-act="home">ホームへ</button></section>`;
+    if (bonus) return `<section class="panel end"><p class="lbl">おまけ おわり</p>${kyRow()}${getBtn()}<button class="btn wide" data-act="home">ホームへ</button></section>`;
     const c = ep.ch, i = c.eps.indexOf(ep), nx = c.eps[i + 1];
     let btn = '';
     if (nx) btn = `<button class="btn wide" data-act="openEp" data-arg="${nx.id}">次の話へ</button>`;
     else if (c.test && !chCleared(c)) btn = `<button class="btn wide" data-act="test" data-arg="${c.id}">章末テストへ</button>`;
     else { const nc = CHAPTERS[CHAPTERS.indexOf(c) + 1]; if (nc && nc.eps) btn = `<button class="btn wide" data-act="openEp" data-arg="${nc.eps[0].id}">${chName(nc)}へ</button>`; }
-    return `<section class="panel end"><p class="lbl">第${i + 1}話 おわり</p>${kyRow()}${btn}<button class="btn ghost wide" data-act="log">LOG で読み返す</button><button class="btn ghost wide" data-act="home">ホームへ</button></section>`;
+    return `<section class="panel end"><p class="lbl">第${i + 1}話 おわり</p>${kyRow()}${getBtn()}${btn}<button class="btn ghost wide" data-act="log">LOG で読み返す</button><button class="btn ghost wide" data-act="home">ホームへ</button></section>`;
   }
   function logHTML() {
     const upto = done0 ? lines.length : pos;
@@ -6536,7 +6596,7 @@ VIEWS.reader = ({ ep, bonus, fresh }) => {
       let center = '';
       if (recall !== null) center = '<p class="recall-k">― 回想 ―</p>' + kyCenter;
       else if (atGate()) center = gateHTML();
-      else if (atEnd()) center = endHTML();
+      else if (atEnd()) { finish(); center = endHTML(); }
       else if (pos === 1) center = openingHTML();
       else if (hidden()) center = `<div class="kyA"><p class="who">${esc(L.lb || CAST[L.w].short)}</p><p class="big-ja en">${esc(plain(L.en))}</p></div>`;
       else center = kyCenter;
@@ -6563,11 +6623,6 @@ VIEWS.reader = ({ ep, bonus, fresh }) => {
         if (kyTake(kkey, L)) kyPop(kyCount(kkey, lines), kyLines(lines).length);
         hearts(L.ky === 2 ? 14 : 7);
       }
-      // 話（おまけ）を読み終えたら、場面カード
-      if (!showLog && atEnd()) {
-        if (bonus && !S.bonusDone[bonus.ch.id]) { S.bonusDone[bonus.ch.id] = true; save(); }
-        cardCheck(); cardRevealSoon(1100);
-      }
       if (!showLog) window.scrollTo(0, document.body.scrollHeight);
     },
     act: {
@@ -6576,6 +6631,7 @@ VIEWS.reader = ({ ep, bonus, fresh }) => {
       // LOG で読み返したキュンも受け取れる（この版より前に読んだ話のぶん）
       log() { lines.slice(0, done0 ? lines.length : pos).forEach(L => { if (L.ky && kyReadable(L)) kyTake(kkey, L); }); showLog = true; render(); },
       closelog() { showLog = false; render(); },
+      getcard() { cardReveal(); },
     },
     tap(e) { if (!showLog && e.target.closest('.rd-stage, .rd-msg') && !e.target.closest('.gate, .end')) adv(); },
     key(e) {
@@ -6653,9 +6709,13 @@ function startLessonQuiz(ep, list) {
    書く問題は頭文字なし・綴りの完全一致（北海道の公立入試に合わせる）。ヒントは本人が押したときだけ出す。
    まちがいは赤や×にしない。本人の答えを残したまま、合っている文字に線を引く（memory: learner-self-correction）
    ========================================================= */
-const IRREG = { eat: 'ate', choose: 'chose', read: 'read', meet: 'met', speak: 'spoke', understand: 'understood', teach: 'taught', forget: 'forgot', stand: 'stood', write: 'wrote', send: 'sent', make: 'made', come: 'came', go: 'went', have: 'had', see: 'saw', get: 'got', take: 'took', give: 'gave', say: 'said', tell: 'told', think: 'thought', know: 'knew', leave: 'left', find: 'found', feel: 'felt', keep: 'kept', sit: 'sat', run: 'ran', begin: 'began', bring: 'brought', buy: 'bought', catch: 'caught', lose: 'lost', hear: 'heard', win: 'won', become: 'became', wear: 'wore', put: 'put', sleep: 'slept', drink: 'drank', pay: 'paid', grow: 'grew', throw: 'threw', hold: 'held', spend: 'spent', sell: 'sold', sing: 'sang', mean: 'meant', stop: 'stopped', forgive: 'forgave', fight: 'fought', hit: 'hit', spread: 'spread' };
-const S_IRREG = { life: 'lives', child: 'children', man: 'men', woman: 'women', person: 'people', foot: 'feet', tooth: 'teeth', leaf: 'leaves', knife: 'knives', wife: 'wives', shelf: 'shelves', zoo: 'zoos', radio: 'radios', piano: 'pianos', fish: 'fish', video: 'videos' };
-const ING_IRREG = { forget: 'forgetting', sit: 'sitting', run: 'running', begin: 'beginning', get: 'getting', stop: 'stopping', swim: 'swimming', put: 'putting', plan: 'planning', die: 'dying', lie: 'lying', win: 'winning', hit: 'hitting', continue: 'continuing' };
+const IRREG = { eat: 'ate', choose: 'chose', read: 'read', meet: 'met', speak: 'spoke', understand: 'understood', teach: 'taught', forget: 'forgot', stand: 'stood', write: 'wrote', send: 'sent', make: 'made', come: 'came', go: 'went', have: 'had', see: 'saw', get: 'got', take: 'took', give: 'gave', say: 'said', tell: 'told', think: 'thought', know: 'knew', leave: 'left', find: 'found', feel: 'felt', keep: 'kept', sit: 'sat', run: 'ran', begin: 'began', bring: 'brought', buy: 'bought', catch: 'caught', lose: 'lost', hear: 'heard', win: 'won', become: 'became', wear: 'wore', put: 'put', sleep: 'slept', drink: 'drank', pay: 'paid', grow: 'grew', throw: 'threw', hold: 'held', spend: 'spent', sell: 'sold', sing: 'sang', mean: 'meant', stop: 'stopped', forgive: 'forgave', fight: 'fought', hit: 'hit', spread: 'spread',
+  let: 'let', ride: 'rode', wake: 'woke', fall: 'fell', drive: 'drove', break: 'broke', feed: 'fed', lead: 'led', build: 'built', fly: 'flew', cut: 'cut', rise: 'rose', draw: 'drew', hurt: 'hurt', cost: 'cost', slide: 'slid', ring: 'rang', rid: 'rid', bear: 'bore', misunderstand: 'misunderstood', swim: 'swam',
+  scan: 'scanned', step: 'stepped', control: 'controlled', ship: 'shipped' };
+const S_IRREG = { life: 'lives', child: 'children', man: 'men', woman: 'women', person: 'people', foot: 'feet', tooth: 'teeth', leaf: 'leaves', knife: 'knives', wife: 'wives', shelf: 'shelves', zoo: 'zoos', radio: 'radios', piano: 'pianos', fish: 'fish', video: 'videos',
+  goldfish: 'goldfish', mouse: 'mice', goose: 'geese', half: 'halves', self: 'selves', quiz: 'quizzes', photo: 'photos', memo: 'memos', stomach: 'stomachs' };
+const ING_IRREG = { forget: 'forgetting', sit: 'sitting', run: 'running', begin: 'beginning', get: 'getting', stop: 'stopping', swim: 'swimming', put: 'putting', plan: 'planning', die: 'dying', lie: 'lying', win: 'winning', hit: 'hitting', continue: 'continuing',
+  let: 'letting', cut: 'cutting', rid: 'ridding', scan: 'scanning', step: 'stepping', control: 'controlling', ship: 'shipping' };
 /** 語形を作る（t：s＝3単現・複数／ed＝過去／ing） */
 function inflect(b, t) {
   if (t === 's' && S_IRREG[b]) return S_IRREG[b];
@@ -6705,21 +6765,21 @@ function makeChoices(w, fmt) {
   return shuffle([{ label: w[key], ok: true }, ...out.map(x => ({ label: x[key], ok: false }))]);
 }
 /** 語群（大問2問1型）：答えと同じ形にそろえた4語 */
-const NO_PLURAL = new Set(['eighth', 'fifteen', 'eighteen', 'least', 'education', 'friday', 'saturday', 'tofu', 'salt', 'powder', 'medicine', 'stationery', 'traffic', 'nobody', 'worse', 'feeding', 'noon', 'joy', 'manga', 'cutting', 'smoke', 'electricity', 'eve', 'ice', 'flour', 'milk', 'jam', 'intelligence', 'hunting', 'population', 'extinction', 'politics', 'economy', 'clothing', 'sunlight', 'heat', 'usage', 'spanish', 'chinese', 'soup', 'themselves', 'evening', 'baggage', 'nutrition', 'economics', 'geography', 'warmth', 'compost', 'judo', 'shrimp', 'sheep', 'deforestation', 'fuel', 'bacon', 'kanji', 'ourselves', 'fiber', 'information', 'today', 'tomorrow', 'home', 'rain', 'homework', 'music', 'advice', 'news', 'money', 'english', 'japanese', 'japan', 'one', 'two', 'three', 'lot', 'future', 'people',
+const NO_PLURAL = new Set(['thanks', 'clothes', 'sales', 'garbage', 'trash', 'math', 'north', 'left', 'beef', 'rugby', 'past', 'percent', 'buying', 'confidence', 'eighth', 'fifteen', 'eighteen', 'least', 'education', 'friday', 'saturday', 'tofu', 'salt', 'powder', 'medicine', 'stationery', 'traffic', 'nobody', 'worse', 'feeding', 'noon', 'joy', 'manga', 'cutting', 'smoke', 'electricity', 'eve', 'ice', 'flour', 'milk', 'jam', 'intelligence', 'hunting', 'population', 'extinction', 'politics', 'economy', 'clothing', 'sunlight', 'heat', 'usage', 'spanish', 'chinese', 'soup', 'themselves', 'evening', 'baggage', 'nutrition', 'economics', 'geography', 'warmth', 'compost', 'judo', 'shrimp', 'sheep', 'deforestation', 'fuel', 'bacon', 'kanji', 'ourselves', 'fiber', 'information', 'today', 'tomorrow', 'home', 'rain', 'homework', 'music', 'advice', 'news', 'money', 'english', 'japanese', 'japan', 'one', 'two', 'three', 'lot', 'future', 'people',
   'six', 'four', 'breakfast', 'lunch', 'food', 'soccer', 'basketball', 'tennis', 'internet', 'yesterday', 'everyone', 'something',
   'thirty', 'twenty', 'five', 'science', 'health', 'weather', 'water', 'bread', 'living', 'snow', 'corn', 'history', 'badminton', 'someone', 'anything',
   'ten', 'eleven', 'seven', 'eight', 'nature', 'juice', 'environment', 'plastic', 'earth', 'mail', 'anime', 'volleyball', 'fishing', 'tea', 'nothing', 'someday', 'yen', 'art', 'fish',
   'rice', 'air', 'cash', 'tax', 'knowledge', 'brass', 'curry', 'luck', 'autumn', 'anytime', 'wednesday', 'thousand', 'hundred',
   'tonight', 'chocolate', 'protein', 'soy', 'broadcasting', 'twelve', 'calligraphy', 'march', 'sunday', 'flooding', 'infrastructure', 'construction', 'energy', 'data', 'greenhouse', 'trade', 'diversity', 'fire', 'danger', 'access', 'trouble']);
 /** 過去形そのものが見出しの語（felt・thought）。s・ed・ing の語群には並べない（felted のような形を作らない） */
-const PAST_HEAD = new Set(['felt', 'thought', 'born', 'means']);   // born（生まれた）・means（mean の三単現）も、形の変わった見出し
+const PAST_HEAD = new Set(['felt', 'thought', 'born', 'means', 'broke']);   // born（生まれた）・means（mean の三単現）も、形の変わった見出し
 function pickGroup(w) {
   const ft = formType(w), form = exForm(w).toLowerCase();
   const out = [/^[A-Z]/.test(w.en) ? exForm(w) : form], seen = new Set([form]);   // Japan などは大文字のまま見せる
   // 過去形・ing の語群は動詞からだけ作る（名詞に ed を付けた語を並べない）。複数形にしない語（数えられない名詞・Japan など）は s を付けない
   let pool = ft === 'ed' || ft === 'ing' ? distractors(w).filter(x => x.pos === '動') : distractors(w);
   if (ft === 's' || ft === 'ed' || ft === 'ing') pool = pool.filter(x => !PAST_HEAD.has(x.id));
-  if (ft === 's') pool = pool.filter(x => !/^[A-Z]/.test(x.en) && !NO_PLURAL.has(x.id));
+  if (ft === 's') { const k = w.pos[0]; pool = pool.filter(x => x.pos === k && !/^[A-Z]/.test(x.en) && (k !== '名' || !NO_PLURAL.has(x.id))); }   // 名詞は名詞、動詞は動詞だけ（slowlies のような形を作らない）
   for (const x of pool) {
     if (out.length >= 4) break;
     const f = inflect(x.en, ft === 'other' ? 'same' : ft);
@@ -6727,7 +6787,23 @@ function pickGroup(w) {
   }
   return shuffle(out);
 }
-const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.。]$/, '');
+/** 形が変わる語の手がかり（「書く」問題）。過去形でない ed の形だけ、ここに書く（lint が書き忘れを見つける） */
+const FORM_NOTE = { cheap: '比べる形で', praise: '過去分詞で', wash: '過去分詞で', lose: '過去分詞で', increase: '過去分詞で', happen: '過去分詞で', recommend: '過去分詞で', train: '過去分詞で', perform: '過去分詞で', paint: '過去分詞で', design: '過去分詞で', establish: '過去分詞で', ski: '過去分詞で',
+  interest: 'ed の付く形で', excite: 'ed の付く形で', tire: 'ed の付く形で', satisfy: 'ed の付く形で', relieve: 'ed の付く形で' };
+const formHint = w => FORM_NOTE[w.id] || { same: '', s: 's の付く形で', ed: '過去形で', ing: 'ing の形で', other: '形を変えて' }[formType(w)];
+/** 「書く」問題で、その例文に入れても正しい別の語（形も文に合わせて書く）。文に合わない組は入れない（an mail など） */
+const ALT = {
+  shop: ['store'], store: ['shop'], garbage: ['trash'], trash: ['garbage'], sick: ['ill'], ill: ['sick'], bicycle: ['bike'], bike: ['bicycle'],
+  choose: ['picked', 'selected'], select: ['chose', 'picked'], start: ['began'], begin: ['started'], picture: ['photo'], photo: ['picture'], big: ['large'], large: ['big'],
+  talk: ['speaking'], difficult: ['hard'], street: ['road'], clothing: ['clothes'], gift: ['present'], present: ['gift'], college: ['university'], university: ['college'],
+  glad: ['happy'], happy: ['glad'], great: ['wonderful', 'fantastic'], wonderful: ['great', 'fantastic'], amazing: ['great', 'wonderful', 'fantastic'], fantastic: ['great', 'wonderful', 'amazing'],
+  plane: ['airplanes'], chance: ['opportunity'], opportunity: ['chance'], useful: ['helpful'], helpful: ['useful'], ample: ['enough'], dad: ['father'], father: ['dad'], mom: ['mother'], mother: ['mom'],
+  small: ['little'], spot: ['place'], place: ['spot'], autumn: ['fall'], sea: ['ocean'], ocean: ['sea'], newspaper: ['paper'], right: ['correct'], correct: ['right'], role: ['part'], job: ['work'],
+  smartphone: ['phone'], phone: ['smartphone'], leg: ['feet'], type: ['kind'], create: ['made'], lesson: ['class'], collect: ['gathered'], outside: ['out'], basic: ['simple'], issue: ['problems'],
+};
+/** 全角の英字を半角にそろえる（日本語入力のまま打っても、つづりで見る） */
+const han = s => String(s || '').normalize('NFKC').split(String.fromCharCode(0x2019)).join("'").trim();
+const norm = s => han(s).toLowerCase().replace(/\s+/g, ' ').replace(/[.。]$/, '');
 const blankOf = s => esc(s).replace(/\[[^\]]+\]/, '<span class="blank">　</span>');
 const ansOf = s => s.match(/\[([^\]|]+)/)[1];
 const maskJa = w => esc(w.exJa).replace(/\{[^}]+\}/, '<span class="blank sm">　</span>');
@@ -6746,7 +6822,7 @@ function qSpec(it, Q) {
       return { type: 'choice', ask: `空らんに入る単語は？${base ? '' : '（もとの形で選ぼう）'}`, body: `<p class="q-ex en">${blankOf(w.ex)}</p><p class="exja">${exJaHTML(w)}</p>`, en: true };
     }
     case 'listen': return { type: 'choice', ask: once ? '聞こえた単語の意味は？（1回だけ）' : '聞こえた単語の意味は？', body: '', audio: w.en, who: '', plays: once ? 1 : 9 };
-    case 'write': return { type: 'write', ask: '文に合うように、□に入る英語1語を書こう', body: `<p class="q-ex en">${blankOf(w.ex)}</p><p class="exja">${maskJa(w)}</p>${meaning}`, ans: [exForm(w)], meaningBtn: !it.showMeaning };
+    case 'write': return { type: 'write', ask: `文に合うように、□に入る英語1語を書こう${formHint(w) ? `（${formHint(w)}）` : ''}`, body: `<p class="q-ex en">${blankOf(w.ex)}</p><p class="exja">${maskJa(w)}</p>${meaning}`, ans: [exForm(w), ...(ALT[w.id] || [])], base: formType(w) === 'same' ? '' : w.en, meaningBtn: !it.showMeaning };
     case 'pick': return { type: 'write', ask: '□に入る最も適当な英語1語を、語群から選んで書こう', body: `<p class="q-ex en">${blankOf(w.ex)}</p><p class="exja">${maskJa(w)}</p>${groupHTML(it.group)}`, ans: [exForm(w)] };
     case 'dictate': return { type: 'write', ask: '英文を聞いて、□に入る英語1語を書こう（2回まで）', body: `<p class="q-ex en">${blankOf(w.ex)}</p>`, ans: [exForm(w)], audio: plain(w.ex), who: 'toru', plays: 2 };
     default: {
@@ -6754,6 +6830,7 @@ function qSpec(it, Q) {
       if (n.t === 'gform') return { type: 'write', ask: '英文の□に入る最も適当な英語1語を、語群から選んで書こう', body: `<p class="q-ex en">${blankOf(n.q)}</p>${groupHTML(it.group)}`, ans: [ansOf(n.q)] };
       if (n.t === 'shiryo') return { type: 'write', ask: '資料に合うように、□に入る英語1語を書こう', body: `<div class="doc"><p class="doc-t">${esc(n.title)}</p>${n.html}</div><p class="q-ex en">${blankOf(n.q)}</p>`, ans: [ansOf(n.q), ...(n.acc || [])] };
       if (n.t === 'read') return { type: 'write', ask: '本文の内容から考えて、メモの□に入る英語1語を書こう', body: `<div class="doc"><p class="doc-t">${esc(n.title)}</p>${n.passage.map(p => `<p class="en">${esc(p)}</p>`).join('')}</div><div class="memo"><p class="doc-t">メモ</p><p class="en">${blankOf(n.q)}</p></div>`, ans: [ansOf(n.q), ...(n.acc || [])] };
+      if (n.t === 'lmemo' && !TTS.can()) return { type: 'write', ask: '話の内容から考えて、メモの□に入る英語1語を書こう', body: `<p class="scene">${esc(n.scene)}</p><p class="q-ex en">${esc(n.audio).replace(new RegExp(`\\b${ansOf(n.q)}\\b`, 'gi'), '<span class="blank">　</span>')}</p><div class="memo"><p class="doc-t">メモ</p><p class="en">${blankOf(n.q)}</p></div><p class="note">上の文とメモの□には、同じ単語が入る。意味：${esc(w.ja)}</p>`, ans: [ansOf(n.q), ...(n.acc || [])], script: n.audio };
       if (n.t === 'lmemo') return { type: 'write', ask: '放送を聞いて、メモの□に入る英語1語を書こう（2回まで）', body: `<p class="scene">${esc(n.scene)}</p><div class="memo"><p class="doc-t">メモ</p><p class="en">${blankOf(n.q)}</p></div>`, ans: [ansOf(n.q), ...(n.acc || [])], audio: n.audio, who: n.who, plays: 2 };
       return { type: 'choice', ask: '対話を聞いて、最後の発言への応答として最も適当なものを選ぼう（1回だけ）', body: `<p class="scene">${esc(n.scene)}</p>`, audio: n.audio, who: n.who, plays: 1, en: true };
     }
@@ -6763,8 +6840,9 @@ function grade(Q, it, ok, first) {
   const id = it.id;
   if (Q.kind === 'lesson') { if (first) tally(id, ok); }
   else if (Q.kind === 'review') { if (first) { ok ? SRS.ok(id) : SRS.ng(id); today().r++; } else if (ok) SRS.relearn(id); }
-  else if (Q.kind === 'test' || Q.kind === 'drill') { if (first) { ok ? SRS.ok(id) : SRS.ng(id); if (ok) Q.score++; } }
+  else if (Q.kind === 'test' || Q.kind === 'drill') { if (first) { if (ok) { SRS.ok(id); Q.score++; } else if (Q.kind === 'test') SRS.ng(id); else tally(id, false); } }
   if (first) {
+    if (['test', 'drill', 'practice'].includes(Q.kind)) { const t = today(); t.t = (t.t || 0) + 1; }   // t＝テストと練習で解いた数
     Q.answered++;
     if (!ok) Q.missed.add(id);
     if (Q.kind !== 'practice') { const g = FGROUP[fkey(it)]; const f = S.fs[g] || (S.fs[g] = { ok: 0, ng: 0 }); f[ok ? 'ok' : 'ng']++; }
@@ -6789,8 +6867,8 @@ VIEWS.quiz = Q => {
     if (!sp.audio) return '';
     if (!TTS.can()) return `<p class="note">読み上げが使えないので、文字で読む：</p><p class="q-ex en">${esc(sp.audio)}</p>`;
     const left = sp.plays - it.plays;
-    const label = sp.plays > 2 ? 'もう一度聞く' : left > 0 ? `放送を聞く（あと${left}回）` : '聞き終わった';
-    return `<div class="audio"><button class="btn ghost" data-act="play" id="playBtn" ${left > 0 && !it.done ? '' : 'disabled'}><span class="material-symbols-outlined" aria-hidden="true">volume_up</span> ${label}</button></div>`;
+    const label = sp.plays > 2 ? 'もう一度聞く' : it.playing ? '放送中' : left > 0 ? `放送を聞く（あと${left}回）` : '聞き終わった';
+    return `<div class="audio"><button class="btn ghost" data-act="play" id="playBtn" ${left > 0 && !it.done && !it.playing ? '' : 'disabled'}><span class="material-symbols-outlined" aria-hidden="true">volume_up</span> ${label}</button></div>`;
   }
   function choicesHTML(it, sp) {
     return `<div class="choices">${it.choices.map((c, k) => {
@@ -6804,7 +6882,8 @@ VIEWS.quiz = Q => {
     const boxes = it.hint ? `<div class="letters" aria-hidden="true">${[...ans].map((ch, k) => `<span class="lt">${k < it.hint ? esc(ch) : ''}</span>`).join('')}</div>` : '';
     if (it.done) return boxes;
     let msg = '';
-    if (it.tries > 0) {
+    if (it.say) msg = `<p class="spell-msg">${esc(it.say)}</p>`;
+    else if (it.tries > 0) {
       const att = [...it.last].map((ch, k) => ch.toLowerCase() === (ans[k] || '').toLowerCase() ? `<span class="m">${esc(ch)}</span>` : esc(ch)).join('');
       msg = `<p class="attempt">${att}</p><p class="spell-msg">線のついた文字は合っている。直して、もう一度。</p>`;
     }
@@ -6818,8 +6897,9 @@ VIEWS.quiz = Q => {
   function fbHTML(w, it, sp) {
     const good = it.ok || it.fixed;
     const r = it.fixed ? '直せた。その調子' : it.ok ? (it.react || pick(REACT.ok)) : pick(REACT.ng);
-    const ansLine = sp.type === 'write' ? `<p class="fb-a">答え　<b class="en">${esc(sp.ans[0])}</b></p>` : '';
-    const script = sp.audio && it.fmt !== 'listen' ? `<p class="ex en">${esc(sp.audio)}</p>` : '';
+    const ansLine = sp.type === 'write' ? `<p class="fb-a">答え　<b class="en">${esc(sp.ans[0])}</b></p>${it.alt ? `<p class="note"><span class="en">${esc(it.alt)}</span> でも正しい。この文で覚える単語は <span class="en">${esc(sp.ans[0])}</span>。</p>` : ''}` : '';
+    const heard = sp.audio || sp.script;
+    const script = heard && it.fmt !== 'listen' ? `<p class="ex en">${esc(heard)}</p>` : '';
     const nyJa = it.fmt === 'ny' ? `<p class="exja">${esc(it.ny.ja)}</p>` : '';
     const card = it.fmt === 'ny'
       ? `<hr><p class="fb-w"><span class="en">${esc(w.en)}</span>${spk(w.en)}<span class="pos">${w.pos}</span>${esc(w.ja)}</p>`
@@ -6862,22 +6942,35 @@ VIEWS.quiz = Q => {
     const it = cur(); if (it.done) return;
     const sp = qSpec(it, Q), v = norm(val);
     if (!v) return;
+    it.last = han(val);
+    if (/[^\x20-\x7e]/.test(v)) { it.say = '英語の文字で書こう（日本語入力を切ると打てる）。'; render(); return; }   // ひらがななどは、採点しない
+    // もとの形を書いたときは、1回だけ採点せずに知らせる（単語は分かっている）
+    if (sp.base && !it.nudged && it.tries === 0 && Q.kind !== 'test' && v === norm(sp.base)) { it.nudged = true; it.say = `単語は合っている。${formHint(WMAP[it.id])}、もう一度。`; render(); return; }
+    it.say = '';
     const first = !it.retry && it.tries === 0;
     const right = sp.ans.some(a => norm(a) === v);
-    it.tries++; it.last = String(val).trim();
+    if (right && norm(sp.ans[0]) !== v && ALT[it.id] && it.fmt === 'write') it.alt = it.last;
+    it.tries++;
     grade(Q, it, right, first);
     if (right) { it.done = true; it.ok = first; it.fixed = !first; if (first) cheer(it); }
     render();
   }
   function play() {
     const it = cur(), sp = qSpec(it, Q);
-    if (!sp.audio || it.plays >= sp.plays) return;
+    if (!sp.audio || it.plays >= sp.plays || it.playing) return;
     it.plays++;
-    const upd = () => { const b = $('#playBtn'); if (b) { const left = sp.plays - it.plays; b.disabled = left <= 0; b.lastChild.textContent = sp.plays > 2 ? ' もう一度聞く' : left > 0 ? ` 放送を聞く（あと${left}回）` : ' 聞き終わった'; } };
+    const limited = sp.plays <= 2, token = it.plays;
+    const upd = () => { const b = $('#playBtn'); if (b && cur() === it) { const left = sp.plays - it.plays; b.disabled = left <= 0 || !!it.playing || it.done; b.lastChild.textContent = sp.plays > 2 ? ' もう一度聞く' : it.playing ? ' 放送中' : left > 0 ? ` 放送を聞く（あと${left}回）` : ' 聞き終わった'; } };
+    const end = () => { if (it.playing !== token) return; it.playing = 0; clearTimeout(it.playT); if (VIEW && VIEW.Q === Q) upd(); };
+    // 回数の決まった放送は、鳴っている間は押せない（続けて押すと、1回目が途中で切れて2回とも使い切っていた）。終わりの合図が来ない端末のために、長めの時間で必ず戻す
+    if (limited) { it.playing = token; it.playT = setTimeout(end, 5000 + sp.audio.split(' ').length * 900 / (Number(S.set.rate) || 0.9)); }
     // 鳴らなかった1回は数えない（回数の決まった放送で、聞けないまま「聞き終わった」にならないように）
-    TTS.say(sp.audio, sp.who, () => { if (cur() === it && it.plays > 0) { it.plays--; upd(); } });
+    TTS.say(sp.audio, sp.who, () => { if (cur() === it && it.plays > 0) { it.plays--; it.playing = 0; clearTimeout(it.playT); upd(); } }, end);
     upd();
   }
+  /** 途中でやめると最初からになるもの（関門の練習・章末テスト）だけ、1回聞く。復習は1問ごとに残るので聞かない */
+  const quitHTML = () => `<div class="win quit" role="alertdialog" aria-label="やめる前に"><p>${Q.kind === 'test' ? 'ここでやめると、このテストは最初から。いまの点は残らない。' : `ここでやめると、この${Q.kind === 'drill' ? '回の点は残らない。' : '練習は1問目からになる。'}`}（あと${Q.items.length - Q.i - (cur().done ? 1 : 0)}問）</p>
+      <div class="quit-b"><button class="btn vn main" data-act="stay">つづける</button><button class="btn vn" data-act="quit">やめる</button></div></div>`;
   const v = {
     focus: true, Q, scene: 'day',
     spec: () => qSpec(cur(), Q),
@@ -6888,9 +6981,10 @@ VIEWS.quiz = Q => {
       const label = Q.kind === 'lesson' ? (it.round === 1 ? '練習1　意味を選ぶ' : '練習2　例文で選ぶ') : it.sec ? `${Q.title}　${it.sec}` : Q.title;
       let body = `<section class="panel"><p class="q-ask">${esc(sp.ask)}</p>${audioHTML(it, sp)}${sp.body}${sp.type === 'write' ? writeHTML(it, sp) : ''}</section>${sp.type === 'choice' ? choicesHTML(it, sp) : ''}`;
       if (it.done) body += fbHTML(w, it, sp);
-      return qHead(label, Q.i + 1, Q.items.length) + body;
+      return qHead(label, Q.i + 1, Q.items.length) + (Q.asking ? quitHTML() : '') + body;
     },
     after() {
+      if (Q.asking) { window.scrollTo(0, 0); return; }
       const it = cur(), sp = qSpec(it, Q);
       // 何度でも聞ける単語だけ自動で流す。回数が決まった放送は、問いを読んでから本人が押す（本番の下読みと同じ）
       if (sp.audio && sp.plays > 2 && TTS.can() && !it.autoplayed && !it.done) { it.autoplayed = true; play(); }
@@ -6899,6 +6993,9 @@ VIEWS.quiz = Q => {
     },
     act: {
       choose, next, play,
+      home() { if (Q.answered > 0 && ['lesson', 'test', 'drill'].includes(Q.kind)) { Q.asking = true; render(); } else go('home'); },
+      stay() { Q.asking = false; render(); },
+      quit() { go('home'); },
       hint() { const it = cur(); it.hint++; render(); },
       showall() { const it = cur(); it.hint = qSpec(it, Q).ans[0].length; render(); },
       meaning() { cur().showMeaning = true; render(); },
@@ -6907,7 +7004,7 @@ VIEWS.quiz = Q => {
     submit() { const inp = $('#sp'); if (inp) write(inp.value); },
     key(e) {
       const it = cur();
-      if (e.target && e.target.id === 'sp') return;
+      if (Q.asking || (e.target && e.target.id === 'sp')) return;
       if (!it.done && /^[1-4]$/.test(e.key) && it.choices) { e.preventDefault(); choose(Number(e.key) - 1); }
       else if (it.done && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); next(); }
     },
@@ -6923,7 +7020,7 @@ VIEWS.result = R => ({
   },
   act: { rb(k) { R.btns[Number(k)].fn(); } },
   key(e) { if (e.key === 'Enter') { e.preventDefault(); R.btns[0].fn(); } },
-  after() { cardCheck(); cardRevealSoon(900); },
+  after() { cardCheck(); const f = foilCheck(); if (f.length) foilToast(f, true); cardRevealSoon(900); },
 });
 function startReview() {
   const due = SRS.due().slice(0, REVIEW_MAX);
@@ -7046,7 +7143,7 @@ VIEWS.words = () => {
     if (f === 'weak') list = list.filter(w => S.words[w.id].ng > 0).sort((a, b) => S.words[b.id].ng - S.words[a.id].ng);
     if (f === 'new') list = list.filter(w => S.words[w.id].s <= 3);
     const qq = q.trim().toLowerCase();
-    if (qq) list = list.filter(w => w.en.includes(qq) || w.ja.includes(q.trim()));
+    if (qq) list = list.filter(w => w.en.toLowerCase().includes(qq) || w.ja.includes(q.trim()));
     if (!list.length) return '<p class="note">ここに出る単語はまだない。</p>';
     return list.map(w => {
       const st = S.words[w.id];
@@ -7066,7 +7163,7 @@ VIEWS.words = () => {
       const weak = WORDS.some(w => (S.words[w.id] || {}).ng > 0 && (S.words[w.id] || {}).s >= 1);
       const tabs = [['all', 'すべて'], ['fade', '霞んでいる'], ['weak', '苦手'], ['new', '覚えたて']]
         .map(([k, l]) => `<button class="${f === k ? 'on' : ''}" data-act="filter" data-arg="${k}">${l}</button>`).join('');
-      return `<section class="panel"><p class="note">出会った単語 ${met}語 ／ 収録 ${WORDS.length}語（全体設計 ${PLANNED_TOTAL.toLocaleString()}語）</p>
+      return `<section class="panel"><p class="note">出会った単語 ${met}語 ／ 全部で ${WORDS.length.toLocaleString()}語</p>
         <div class="subtabs">${tabs}</div>
         <input class="search" type="search" placeholder="英語か意味でさがす" value="${esc(q)}" aria-label="さがす">
         <div id="wlist">${listHTML()}</div>
@@ -7099,7 +7196,7 @@ VIEWS.record = () => ({
       else cnt.s7++;
     });
     const days = [...Array(14)].map((_, k) => dayStart(now()) - (13 - k) * DAY);
-    const vals = days.map(d => { const l = S.log[ymd(d)]; return l ? l.n + l.r : 0; });
+    const vals = days.map(d => { const l = S.log[ymd(d)]; return l ? l.n + l.r + (l.t || 0) : 0; });
     const max = Math.max(10, ...vals);
     let ok = 0, ng = 0; WORDS.forEach(w => { const st = S.words[w.id]; if (st) { ok += st.ok; ng += st.ng; } });
     const weak = WORDS.filter(w => (S.words[w.id] || {}).ng > 0).sort((a, b) => S.words[b.id].ng - S.words[a.id].ng).slice(0, 5);
@@ -7109,12 +7206,11 @@ VIEWS.record = () => ({
     }).join('');
     return `<section class="box"><h3>入試までの計画</h3>
         <table class="kv">
-          <tr><td>入試の日</td><td>${esc(S.set.exam)}${left >= 0 ? `（あと${left}日）` : ''}</td></tr>
-          <tr><td>覚えた単語</td><td>${learned}語</td></tr>
-          <tr><td>収録 ／ 全体設計</td><td>${WORDS.length}語 ／ ${PLANNED_TOTAL.toLocaleString()}語</td></tr>
-          <tr><td>全体設計に届く1日のペース</td><td>${left > 0 ? `${pace}語（${(pace / 10).toFixed(1)}話）` : '―'}</td></tr>
+          <tr><td>入試の日</td><td>${esc(S.set.exam) || '「設定」で入れる'}${left >= 0 ? `（あと${left}日）` : ''}</td></tr>
+          <tr><td>覚えた単語</td><td>${learned}語 ／ ${PLANNED_TOTAL.toLocaleString()}語</td></tr>
+          <tr><td>全部覚えるペース（1日）</td><td>${left > 0 ? `${pace}語（${(pace / 10).toFixed(1)}話）` : '―'}</td></tr>
         </table>
-        <p class="note">全12章を収録。単語は入試の出る順（data/出る順.tsv）。</p></section>
+        <p class="note">単語は、北海道の入試によく出る順に並んでいる。途中まででも、よく出る単語から覚えられている。</p></section>
       <section class="box"><h3>記憶の段階</h3>
         <table class="kv">
           <tr><td>殿堂入り（60日あけても言える）</td><td>${cnt.s7}</td></tr>
@@ -7124,8 +7220,8 @@ VIEWS.record = () => ({
           <tr><td>うろ覚え</td><td>${cnt.s1}</td></tr>
           <tr><td>まだ出会っていない</td><td>${cnt.unk}</td></tr>
         </table></section>
-      <section class="box"><h3>この2週間（覚えた＋復習した語数）</h3>
-        <div class="bars">${vals.map(v => `<i class="${v ? '' : 'zero'}" style="height:${Math.max(2, v / max * 100)}%" title="${v}語"></i>`).join('')}</div>
+      <section class="box"><h3>この2週間（覚えた・復習した・テストと練習で解いた数）</h3>
+        <div class="bars">${vals.map(v => `<i class="${v ? '' : 'zero'}" style="height:${Math.max(2, v / max * 100)}%" title="${v}"></i>`).join('')}</div>
         <div class="bar-lbl">${days.map(d => `<span>${new Date(d).getDate()}</span>`).join('')}</div>
         <p class="note">連続 ${streak()}日　はじめの答えの正答率 ${ok + ng ? Math.round(ok / (ok + ng) * 100) : 0}%</p></section>
       <section class="box"><h3>入試の英語（北海道の公立・R6〜R8）と、尊単で練習する形</h3>
@@ -7133,7 +7229,7 @@ VIEWS.record = () => ({
           <tr><td>大問1 聞く（35点）</td><td>聞いて意味・応答（1回だけ）／聞いてメモに書く（2回）</td></tr>
           <tr><td>大問2 語と文（16点）</td><td>語群から選んで書く／資料を見て書く</td></tr>
           <tr><td>大問3 読む（37点）</td><td>英文を読んでメモに1語</td></tr>
-          <tr><td>大問4 英作文（12点）</td><td>書ける語を増やす（24語の英作文は次の段階）</td></tr>
+          <tr><td>大問4 英作文（12点）</td><td>「陽太のノート」で、覚えた単語から英文を組み立てる</td></tr>
         </table>
         <p class="note">本番の書く問題は頭文字のヒントがなく、綴りが完全に合わないと点にならない。道内の受験生は「書く」の正答率が 38.5％（R8・道教委の分析）。</p>
         <table class="kv">${['選ぶ', '聞く', '書く', '読む'].map(g => { const f = S.fs[g] || { ok: 0, ng: 0 }, n = f.ok + f.ng; return `<tr><td>${g}の正答率</td><td>${n ? `${Math.round(f.ok / n * 100)}％（${n}問）` : '―'}</td></tr>`; }).join('')}</table></section>
@@ -7175,7 +7271,8 @@ function cardEarned(c) {
 }
 /** 手に入れられるのにまだ持っていないカードを、今日の日付で記録に足す。足した枚数を返す */
 function cardCheck() {
-  S.bestStreak = Math.max(S.bestStreak || 0, streak());
+  const st = streak();
+  if (st > (S.bestStreak || 0)) { S.bestStreak = st; save(); }   // 新しいカードが無い日も、伸びたらすぐ残す
   const got = CARDS.filter(c => !S.cards[c.id] && cardEarned(c)).map(c => c.id);
   if (!got.length) return 0;
   got.forEach(id => { S.cards[id] = ymd(now()); });
@@ -7416,7 +7513,7 @@ VIEWS.cards = () => {
     groups.push({ title: 'がんばりカード', note: 'つづけて学んだ日数と、覚えた単語の数で手に入る。', list: CARDS.filter(c => cardKind(c) === 'effort') });
     return `<section class="panel"><h2 class="cards-h">場面カード　${has(CARDS)} / ${CARDS.length}枚</h2>
         <p class="note">話を読み終える・章末テストに合格する・おまけを読む・つづけて学ぶと、ふたりの場面がカードになる。くじ引きではないので、がんばった分だけ必ず手に入る。</p>
-        <p class="foil-sum"><b>箔 ${CARDS.filter(c => cardHas(c.id) && foilHas(c.id)).length}</b> / ${CARDS.length}　<span>話の語が全部「定着」（段階4以上）になると、そのカードが箔押しに変わり、裏に一言が増える。一度光ったら、忘れても取り上げない。</span></p></section>
+        <p class="foil-sum"><b>箔 ${CARDS.filter(c => cardHas(c.id) && foilHas(c.id)).length}</b> / ${CARDS.length}　<span>その話の単語が全部「定着」になる（日をあけた復習で正解を続ける）と、カードが箔押しに変わり、裏に一言が増える。章・おまけ・がんばりのカードは条件がちがうので、カードの下を見てね。一度光ったら、忘れても取り上げない。</span></p></section>
       ${groups.map(g => `<section class="panel cards-sec"><h3>${esc(g.title)}<span class="sub">${has(g.list)} / ${g.list.length}</span></h3>${g.note ? `<p class="note">${g.note}</p>` : ''}
         <div class="cards-grid">${g.list.map(cell).join('')}</div></section>`).join('')}`;
   },
@@ -7637,10 +7734,11 @@ VIEWS.settings = () => {
           <p class="note">記録はこの端末のブラウザだけに残る。別の端末へ移すときは、書き出した文字を向こうで読みこむ。</p>
           <button class="btn ghost" data-act="exp">書き出す</button>
           <button class="btn ghost" data-act="imp">${armedImp ? '上書きして読みこむ（もう一度押す）' : '読みこむ'}</button>
-          <textarea id="io" rows="4" placeholder="ここに書き出される／ここに貼って読みこむ" aria-label="記録の文字"></textarea></section>
+          <textarea id="io" rows="4" placeholder="ここに書き出される／ここに貼って読みこむ" aria-label="記録の文字"></textarea>
+          ${badRec() ? '<p class="note">前に読めなかった記録が、この端末に残っている。下のボタンで上の欄に出して、先生に見せてね。</p><button class="btn ghost" data-act="expBad">読めなかった記録を出す</button>' : ''}</section>
         ${DEMO ? `<section class="box"><h3>体験版</h3>
-          <p class="note">note を読んでくださった方向けの体験版（${APP_VERSION}）。いまは第2章（160語）まで。記録はこの端末のこのブラウザだけに残り、どこにも送らない。英語の読み上げは、端末の声を使う。</p></section>` : `<section class="box"><h3>テストプレイ</h3>
-          <p class="note">いまはテスト版（${APP_VERSION}）。読みにくい・分かりにくい・動かない・もっとこうしてほしい・尊かった……なんでも送ってね。<b>名前は書かないでね。</b></p>
+          <p class="note">note を読んでくださった方向けの体験版（${APP_VERSION}）。いまは第2章（160語）まで。記録はこの端末のこのブラウザだけに残り、どこにも送らない。英語の読み上げは、端末の声を使う。</p></section>` : `<section class="box"><h3>気づいたことを送る</h3>
+          <p class="note">読みにくい・分かりにくい・動かない・もっとこうしてほしい・尊かった……なんでも送ってね。<b>名前は書かないでね。</b></p>
           <button class="btn ghost" data-act="fb">気づいたことを送る</button>
           <p class="note">記録はこの端末のこのブラウザだけに残る。新しい版になっても、記録はそのまま続く。</p></section>`}
         <section class="box"><h3>最初から</h3>
@@ -7660,17 +7758,18 @@ VIEWS.settings = () => {
     },
     act: {
       exp() { const io = $('#io'); io.value = JSON.stringify(S); io.select(); try { navigator.clipboard.writeText(io.value).then(() => toast('コピーした'), () => {}); } catch (e) { /* 手でコピーしてもらう */ } },
+      expBad() { const io = $('#io'); io.value = badRec(); io.select(); },
       imp() {
         const raw = $('#io').value.trim();
         if (!raw) return toast('先に、書き出した文字を貼る');
         let d; try { d = JSON.parse(raw); } catch (e) { return toast('文字が正しくない（全部貼れているか確かめる）'); }
-        if (!d || typeof d.words !== 'object' || typeof d.set !== 'object') return toast('尊単の記録ではないみたい');
+        if (!isObj(d) || !isObj(d.words) || !isObj(d.set)) return toast('尊単の記録ではないみたい');
         if (!armedImp) { armedImp = true; const keep = raw; render(); $('#io').value = keep; return; }
-        S = Object.assign(DEFAULT(), d); S.set = Object.assign(DEFAULT().set, d.set); tidy(); save(); toast('読みこんだ'); go('home');
+        S = fitRec(d).s; save(true); recBroken = false; toast('読みこんだ'); go('home');
       },
       reset() {
         if (!armed) { armed = true; render(); return; }
-        S = DEFAULT(); save(); toast('最初からになった'); go('home');
+        S = DEFAULT(); save(true); toast('最初からになった'); go('home');
       },
       ttsFile() { const out = m => { const r = $('#ttsResult'); if (r) r.textContent = `音声ファイル：${m}`; S.audioTest = `テスト：音声ファイル ${m}`; save(); }; const f = TTS.files(); const k = f && (f['us|library'] ? 'us|library' : Object.keys(f)[0]); if (!k) return out('入っていない'); out('鳴らしている……'); TTS.play('audio/' + f[k], out); },
       ttsDevice() { const out = m => { const r = $('#ttsResult'); if (r) r.textContent = `端末の読み上げ：${m}`; S.audioTest = `テスト：端末の読み上げ ${m}`; save(); }; out(`試している……（英語の声 ${TTS.voices.filter(v => /^en/i.test(v.lang)).length}個）`); TTS.speak('Hello. This is a test.', '', out); },
@@ -7694,6 +7793,18 @@ function lint() {
     if (!exForm(w).toLowerCase().startsWith(w.en.slice(0, 2).toLowerCase()) && formType(w) === 'other') errs.push(`${w.id}: 例文の [${exForm(w)}] が単語と合わない？`);
     if (epIndex(w.ep) < 0) errs.push(`${w.id}: 話 ${w.ep} が無い`);
   });
+  // 語形の表の漏れ（v0.19 まで drawed・flied が語群に出ていた）：不規則な動詞と、子音を重ねる動詞
+  const IRR = 'be bear beat become begin bite blow break bring build buy catch choose come cost cut dig do draw drink drive eat fall feed feel fight find fly forget forgive freeze get give go grow hang have hear hide hit hold hurt keep know lead leave lend let lie lose make mean meet misunderstand pay put read rid ride ring rise run say see sell send set shake shine shoot shut sing sink sit sleep slide speak spend spread stand steal stick swim take teach tear tell think throw understand wake wear win write'.split(' ');
+  WORDS.forEach(w => {
+    if (w.ex.includes('|') || w.exJa.includes('|')) errs.push(`${w.id}: 例文に | がある（答えが2つつながる）`);
+    if (w.pos.includes('動') && !PAST_HEAD.has(w.id)) {
+      if (IRR.includes(w.id) && !IRREG[w.id]) errs.push(`${w.id}: 過去形が表（IRREG）に無い`);
+      if (/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(w.id) && (inflect(w.id, 'ing') === w.id + 'ing' || inflect(w.id, 'ed') === w.id + 'ed')) errs.push(`${w.id}: 子音を重ねる形が表に無い`);
+    }
+    if (formType(w) === 'ed' && /\b(have|has|haven't|is|are|was|were|I'm)\b/.test(w.ex.split('[')[0]) && !FORM_NOTE[w.id]) errs.push(`${w.id}: 過去形でない形の手がかり（FORM_NOTE）が無い`);
+    if (formType(w) === 'other' && !FORM_NOTE[w.id]) errs.push(`${w.id}: 形の手がかり（FORM_NOTE）が無い`);
+  });
+  Object.entries(ALT).forEach(([id, list]) => { if (!WMAP[id]) errs.push(`ALT ${id}: 単語に無い`); list.forEach(x => { if (!lemmaOf(x)) errs.push(`ALT ${id}: ${x} は単語帳に無い`); }); });
   const check = (lines, where, upto) => lines.forEach((L, i) => {
     if (L.k !== 'e') return;
     const en = [...L.en.matchAll(/\[([^\]|]+)(?:\|([^\]]+))?\]/g)].map(m => (m[2] || m[1]).toLowerCase());
