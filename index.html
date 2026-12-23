@@ -22,7 +22,7 @@
   --win:rgba(38,30,58,.88); --win-line:rgba(255,214,170,.6); --win-ink:#fff8f0; --win-sub:rgba(255,248,240,.66);
   --gold:#ffd9a8; --peach:#ffecd6; --plum:#4f2c45;
   --toru:#2f5f9e; --yota:#c96a1f; --voice:#c4577a; --voice-ink:#ffd3df; --note:#7d6a58;
-  --ok:#2c7a53; --fade:#9b97a3;
+  --ok:#2c7a53; --fade:#9b97a3; --dim:#6b6575;
   --r:6px;
   --shade:0 1px 6px rgba(70,35,60,.55);
 }
@@ -65,7 +65,6 @@ header.top{display:flex;justify-content:space-between;align-items:baseline;gap:1
 .brand{font-weight:700;font-size:20px;letter-spacing:.14em}
 .brand small{font-weight:500;font-size:12px;letter-spacing:.1em;margin-left:10px;opacity:.9}
 body.titled .brand{visibility:hidden}
-body.titled header.top,body.titled nav.tabs{background:transparent}
 .exam{font-size:13px;white-space:nowrap}
 .exam b{font-size:17px}
 nav.tabs{display:flex;gap:2px;max-width:820px;margin:0 auto;padding:0 16px;border-bottom:1px solid rgba(255,214,170,.6);overflow-x:auto;background:rgba(38,30,58,.55);border-radius:0 0 6px 6px}
@@ -83,7 +82,7 @@ h3{font-size:16px;margin:0 0 8px}
 .note{margin:6px 0;font-size:13px;color:var(--sub)}
 .sc-note{margin:8px 0;font-size:13px;color:var(--plum);text-align:center}
 .tag{display:inline-block;font-size:11px;line-height:1.6;padding:0 6px;border:1px solid currentColor;border-radius:3px;color:var(--sub);white-space:nowrap;font-weight:700}
-.tag.ok{color:var(--ok)} .tag.fade{color:var(--fade);border-style:dashed} .tag.toru{color:var(--toru)} .tag.lock{border:0;padding:0}
+.tag.ok{color:var(--ok)} .tag.fade{color:var(--dim);border-style:dashed} .tag.toru{color:var(--toru)} .tag.lock{border:0;padding:0}
 .link{background:none;border:0;padding:8px 0;min-height:44px;color:var(--sub);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .spk{background:none;border:0;padding:4px;margin:0 0 0 2px;cursor:pointer;color:var(--sub);vertical-align:middle;min-width:32px;min-height:32px}
 
@@ -129,30 +128,51 @@ h3{font-size:16px;margin:0 0 8px}
 /* ---------- タイトル画面（ホーム） ---------- */
 .title{text-align:center;color:#fff;text-shadow:0 2px 14px rgba(90,40,70,.5);margin:3vh 0 2vh}
 .title h1{font-size:68px;letter-spacing:.24em;margin:0 0 0 .24em;line-height:1.2;font-weight:700}
-.title p{margin:2px 0 0;letter-spacing:.32em;font-size:13px}
-.gauge{display:flex;align-items:center;gap:10px;max-width:560px;margin:10px auto 0;color:#fff;font-size:12px;font-weight:700;text-shadow:var(--shade)}
+.title p{display:inline-block;margin:4px 0 0;padding:3px 10px 3px 14px;letter-spacing:.3em;font-size:14px;background:rgba(38,30,58,.6);border-radius:4px;text-shadow:none}
+.gauge{display:flex;align-items:center;gap:10px;max-width:560px;margin:10px auto 0;padding:12px 16px 4px;color:#fff;font-size:13px;font-weight:700;background:rgba(38,30,58,.6);border-radius:6px 6px 0 0}
 .g-bar{flex:1;height:8px;background:rgba(255,255,255,.35);position:relative;border-radius:1px}
 .g-bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#86a9e6,#ffb47a);transition:width .9s}
 .g-heart{position:absolute;top:50%;transform:translate(-50%,-58%);font-size:20px;color:#fff;transition:left .9s}
-.dist-num{text-align:center;margin:6px 0 0;font-size:12px;color:#fff;text-shadow:var(--shade)}
+.dist-num{text-align:center;max-width:560px;margin:0 auto 14px;padding:0 12px 10px;font-size:13px;color:#fff;background:rgba(38,30,58,.6);border-radius:0 0 6px 6px}
 .dist-num b{font-size:22px;margin:0 3px}
-.dist-num span{display:block;opacity:.9}
+.dist-num span{display:block}
 .stats{display:grid;grid-template-columns:repeat(4,1fr)}
 .stats div{padding:4px 0;text-align:center}
 .stats div+div{border-left:1px solid var(--line)}
 .stats .k{display:block;font-size:12px;color:var(--sub)}
 .stats b{font-size:22px}
 .plan{font-size:13px;color:var(--sub);margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.plan p{margin:4px 0}
+.day-q{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--ink)}
+.day-q b{font-size:20px}
+.day-q select{font:inherit;font-size:16px;min-height:44px;padding:4px 8px;border:1px solid var(--panel-line);border-radius:var(--r);background:#fff;color:inherit}
+.day-bar{height:6px;background:rgba(79,44,69,.14);border-radius:2px;overflow:hidden}
+.day-bar i{display:block;height:100%;background:var(--ok)}
+.know{margin-top:10px;background:var(--panel)}
+#ioBox .btn{display:flex;width:100%;max-width:360px;margin:0 0 8px}
+.know.on{border-color:var(--ok);color:var(--ok)}
+.snd h2{font-size:19px;margin:0 0 4px}
+.audio .link{margin-left:12px}
+label.file{display:inline-block;cursor:pointer;position:relative;overflow:hidden}
+label.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+label.file:focus-within{outline:2px solid var(--plum);outline-offset:2px}
 
 /* ---------- 物語の一覧（チャプター選択） ---------- */
 .ch h3{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--plum);padding-bottom:4px;margin-bottom:0}
 .ch h3 .no{font-size:12px;letter-spacing:.14em;color:var(--sub)}
-.ch.off{opacity:.78}
-.ch.off h3{color:var(--fade);border-bottom-color:var(--line)}
+details.ch>summary{list-style:none;cursor:pointer;min-height:44px}
+details.ch>summary::-webkit-details-marker{display:none}
+details.ch>summary h3{align-items:center;flex-wrap:wrap}
+details.ch>summary h3 .no::before{content:'▸';display:inline-block;width:1.1em;font-size:18px;line-height:1;vertical-align:-1px;color:var(--plum)}
+details.ch[open]>summary h3 .no::before{content:'▾'}
+details.ch>summary .tag{margin-left:auto;font-size:12px}
+details.ch:not([open]){padding-bottom:12px}
+details.ch:not([open])>summary h3{border-bottom:0}
+.ch.off h3{color:var(--dim);border-bottom-color:var(--line)}
 .ch .meta{font-size:12px;color:var(--sub);margin:4px 0 0}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 2px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer}
 .row:hover:not(:disabled){background:rgba(255,236,214,.6)}
-.row:disabled{color:var(--fade);cursor:default}
+.row:disabled{color:var(--dim);cursor:default}
 .row .sub{font-size:12px;color:var(--sub)}
 .warn{font-size:14px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--voice);border-radius:var(--r);color:var(--voice);background:var(--panel)}
 
@@ -206,7 +226,7 @@ h3{font-size:16px;margin:0 0 8px}
 @keyframes opin{from{opacity:0;transform:translateY(8px)}}
 .log-at{font-size:13px;color:var(--win-sub);margin:-6px 0 14px}
 /* 物語の一覧・おわり・LOG のキュン */
-.kyn{font-size:12px;color:var(--voice);margin-left:6px;white-space:nowrap}
+.kyn{font-size:12px;color:#a33c5d;margin-left:6px;white-space:nowrap}
 .ky-row{color:var(--voice);margin:0 0 12px;font-size:14px}
 .log-ky{color:#ff9fc0;font-size:14px;width:14px;height:14px;vertical-align:-2px;margin-right:4px}
 .log-big{font-size:18px;font-weight:600}
@@ -343,8 +363,8 @@ details pre{white-space:pre-wrap;font:11px/1.5 ui-monospace,Menlo,monospace;max-
 .tc-holo{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.5) 42%,rgba(190,225,255,.38) 50%,rgba(255,200,235,.38) 58%,transparent 75%);background-size:260% 100%;mix-blend-mode:screen;animation:holo 3.6s ease-in-out infinite}
 @keyframes holo{0%{background-position:120% 0}100%{background-position:-60% 0}}
 .k-effort .tc-front{outline:.28em solid #d8b56d;outline-offset:-.28em}
-.k-effort .tc-kind{background:#b8913e}
-.k-chapter .tc-kind{background:#c4577a}
+.k-effort .tc-kind{background:#86671f}
+.k-chapter .tc-kind{background:#a33c5d}
 /* 尊い絵（v0.9）：逆光・玉ぼけ・光の粒・うすい桃色のにじみ。アルバムでは止め、大きく見るときだけ粒がまたたく */
 .tc-glow{width:80%;aspect-ratio:1;margin:-40% 0 0 -40%;border-radius:50%;background:radial-gradient(circle,rgba(255,252,240,.95) 0,rgba(255,238,215,.6) 22%,rgba(255,222,205,0) 68%)}
 .bg-dusk .tc-glow{background:radial-gradient(circle,rgba(255,240,230,.9) 0,rgba(255,206,220,.5) 25%,transparent 68%)}
@@ -371,7 +391,7 @@ details pre{white-space:pre-wrap;font:11px/1.5 ui-monospace,Menlo,monospace;max-
 /* うら */
 .tc-back{transform:rotateY(180deg);background:#fbf6ee;border:1px solid #e3d6c3;padding:1.2em 1.1em;display:flex;flex-direction:column;gap:.45em;font-size:1em}
 .tc-back p{margin:0}
-.tb-k{font-size:.8em;letter-spacing:.25em;color:var(--voice)}
+.tb-k{font-size:.8em;letter-spacing:.25em;color:#a33c5d}
 .tb-t{font-size:1.35em;font-weight:700}
 .tb-from{font-size:.85em;color:var(--sub);border-bottom:1px solid #e3d6c3;padding-bottom:.5em}
 .tb-en{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15em;font-weight:600;line-height:1.3}
@@ -383,14 +403,14 @@ details pre{white-space:pre-wrap;font:11px/1.5 ui-monospace,Menlo,monospace;max-
 .tc-sleeve b{font-size:2.6em;letter-spacing:.2em}
 .tc-sleeve small{font-size:.95em;line-height:1.5;margin-top:.6em}
 .tc.locked{cursor:default}
-.tc-new{position:absolute;top:-.7em;left:-.4em;z-index:4;background:#c4577a;color:#fff;font-size:1em;padding:.1em .5em;border-radius:.2em;letter-spacing:.1em}
+.tc-new{position:absolute;top:-.7em;left:-.4em;z-index:4;background:#a33c5d;color:#fff;font-size:1em;padding:.1em .5em;border-radius:.2em;letter-spacing:.1em}
 /* b チェキ：白いふちの写真に、手書きの一言 */
 .tc-b .tc-front{background:#fffdf8;border:1px solid #e6ddcf;display:flex;flex-direction:column;padding:.7em .7em 0}
 .tc-b .tc-art{aspect-ratio:1/1;border-radius:.1em}
 .tc-b .tc-date,.tc-b .tc-en{display:none}
 .tc-b .tc-txt{flex:1;display:flex;align-items:center;justify-content:center;padding:.3em .2em 1.75em}
 .tc-b .tc-q{font-family:'Klee One',cursive;font-weight:600;color:#3b3142;font-size:1.1em;line-height:1.45;margin:0;text-align:center;text-wrap:balance}
-.tc-b .tc-t{position:absolute;right:.9em;bottom:.45em;margin:0;font-family:'Klee One',cursive;font-size:.8em;color:#9a8a96}
+.tc-b .tc-t{position:absolute;right:.9em;bottom:.45em;margin:0;font-family:'Klee One',cursive;font-size:.8em;color:#6f606b}
 .cards-grid .tc-b:nth-child(odd){transform:rotate(-1.4deg)}
 .cards-grid .tc-b:nth-child(even){transform:rotate(1.1deg)}
 /* アルバム・手に入れたときの画面 */
@@ -429,7 +449,7 @@ details pre{white-space:pre-wrap;font:11px/1.5 ui-monospace,Menlo,monospace;max-
 /* うらに一言の行が増えるので、字と間を少し詰める（スマホ幅 375 で第3・4章の長い英文が下にあふれていた）。それでも入らないときは、うらの中で縦に送れる */
 .tc-back{padding:.9em .95em;gap:.25em;font-size:.86em;overflow-y:auto}
 .tb-foil{font-family:'Klee One',cursive;font-weight:600;font-size:.95em;line-height:1.55;color:#8a6a2e;border-top:1px solid rgba(184,145,62,.45);padding-top:.45em}
-.tb-foil-lock{font-size:.75em;color:var(--fade)}
+.tb-foil-lock{font-size:.75em;color:var(--dim)}
 .tc.foil-new .tc-in{animation:foilPop 1.6s ease-out}
 @keyframes foilPop{30%{transform:scale(1.06)}}
 .foil-sum{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
@@ -453,7 +473,7 @@ details pre{white-space:pre-wrap;font:11px/1.5 ui-monospace,Menlo,monospace;max-
 .yn-lead,.yn-count{margin:0;font-size:13px;color:var(--sub)}
 .yn-count b{font-size:18px;color:var(--yota);margin:0 2px}
 .yn-ch{margin:16px 0 6px;font-size:13px;font-weight:500;color:var(--sub);letter-spacing:.1em;scroll-margin-top:12px}
-.yn-off{margin:0;font-size:13px;color:var(--fade)}
+.yn-off{margin:0;font-size:13px;color:var(--dim)}
 .yn-off .material-symbols-outlined{font-size:16px;width:16px;height:16px;vertical-align:-3px}
 .yn-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:8px}
 .yn-item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;min-height:56px;cursor:pointer;line-height:1.5}
@@ -463,7 +483,7 @@ details pre{white-space:pre-wrap;font:11px/1.5 ui-monospace,Menlo,monospace;max-
 .yn-ja{font-size:14px}
 .yn-en{display:block;font-size:17px;font-weight:600;line-height:1.3;color:var(--yota)}
 .yn-need{display:block;font-size:12px;color:var(--sub)}
-.yn-item.words,.yn-item.ch{color:var(--fade);background:rgba(255,255,255,.45)}
+.yn-item.words,.yn-item.ch{color:var(--dim);background:rgba(255,255,255,.6)}
 .yn-item.done .yn-st{color:var(--ok)}
 .yn-item.open .yn-st{color:var(--yota)}
 .yn-puz{margin-top:14px}
@@ -620,8 +640,8 @@ const CAST = {
   oji: { short: 'おじさん', name: 'おじさん（陽太のおじ）' },   // 第9章から。お母さんの弟・札幌で外国のスキー客の案内。英語を話す（声は Rocko）
 };
 /* ---- 版と公開の設定（tools/build_public.mjs が公開版を作るときに BUILD と FEEDBACK_FORM を書き換える） ---- */
-const APP_VERSION = 'v0.20';
-const BUILD = '2026-12-23 11:59';
+const APP_VERSION = 'v0.21';
+const BUILD = '2026-12-23 12:35';
 /** 気づいたことを送る Google フォームの「事前入力した URL」。値が WHERE / DEVICE / AUDIO / VERSION の欄を、その場の情報に置きかえて開く */
 const FEEDBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfI5iIsAUPtzHno8PDTKSUTl5X9gB5AbGxWDWe3zrfrN5w2UQ/viewform?usp=pp_url&entry.925617537=WHERE&entry.1949203390=DEVICE&entry.339169821=AUDIO&entry.1757535120=VERSION";
 /** 体験版（note を読んだ方向け・GitHub Pages の sontan-demo）。tools/build_public.mjs demo が true にする。
@@ -633,6 +653,11 @@ const PLANNED_TOTAL = 1350;      // 全体設計の語数＝入試に出た 1,34
 const LOCK_DUE = 10;             // 復習がこの数たまると、新しい話が読めない
 const REVIEW_MAX = 20;           // 1回の復習の最大語数
 const TEST_N = 20;               // 章末テストの問題数
+const TEST_OPEN = 3;             // 章末テストをこの回数受けたら、合格していなくても次の章が開く（章のカードとおまけは合格してから）
+const BACK_REST = 3;             // 続けてこの日数休むと、休み明けの決まりになる
+const BACK_DAYS = 3;             // 休み明けの決まりが続く日数（計算：3日だけなら、覚える量は減らずに次の話が1日目から読める。片づくまで続けると復習が400語残る）
+const BACK_REVIEW = 20;          // 休み明けの日は、この数を復習したら新しい話が1つ読める
+const DAY_Q = [40, 60, 100, 0];  // 1日の目安（問題数）。0＝全部の単語を目指す
 const PASS_RATE = 0.75;          // 章末テストの合格ライン（入試の形の「書く」問題が入るので 8割→7.5割）
 
 function W(ep, en, pos, ja, ex, exJa, tk) { return { id: en.toLowerCase(), ep, en, pos, ja, ex, exJa, tk }; }   // Japan のような大文字の語も、id は小文字
@@ -5999,7 +6024,7 @@ const NYUSHI = {
    [S3] Store：記録はこの端末の localStorage だけ（個人情報は持たない）
    ========================================================= */
 const KEY = 'sontan.v1';
-const DEFAULT = () => ({ v: 1, words: {}, eps: {}, chs: {}, log: {}, fs: {}, ky: {}, cards: {}, cardNew: [], cardSeen: {}, bonusDone: {}, bestStreak: 0, noteDone: {}, foil: {}, foilNew: [], set: { exam: Date.now() < new Date(2027, 2, 4).getTime() ? '2027-03-03' : '', tts: true, rate: 0.9, tk: true, voice: false } });
+const DEFAULT = () => ({ v: 1, words: {}, eps: {}, chs: {}, log: {}, fs: {}, ky: {}, cards: {}, cardNew: [], cardSeen: {}, bonusDone: {}, bestStreak: 0, back: {}, noteDone: {}, foil: {}, foilNew: [], set: { exam: Date.now() < new Date(2027, 2, 4).getTime() ? '2027-03-03' : '', tts: true, rate: 0.9, tk: true, voice: false, day: 60, snd: false } });
 let S = DEFAULT();
 let canSave = true;
 let lastRaw = null;        // この画面が最後に読んだ・書いた記録の文字。保存の前に今の中身と比べ、別のタブの変更に気づく
@@ -6038,6 +6063,8 @@ function mergeRec(a, b) {
   s.cardNew = [...new Set([...a.cardNew, ...b.cardNew])].filter(id => !s.cardSeen[id]);
   s.foilNew = [...new Set([...a.foilNew, ...b.foilNew])];
   s.bestStreak = Math.max(a.bestStreak || 0, b.bestStreak || 0);
+  const ba = a.back, bb = b.back, later = (x, y) => ((x || '') > (y || '') ? x : y) || '';   // 休み明け：新しいほうの戻った日と、読み終えた日
+  s.back = later(ba.d, bb.d) ? { d: later(ba.d, bb.d), used: later(ba.used, bb.used) } : {};
   return s;
 }
 /** 別のタブで進めた記録を取りこむ。ふつうは、向こうが保存した瞬間と、この画面に戻ったときに追いつく */
@@ -6070,7 +6097,8 @@ const epSt = ep => S.eps[ep.id] || { pos: 0, learned: false, done: false };
 const epW = ep => S.eps[ep.id] || (S.eps[ep.id] = { pos: 0, learned: false, done: false });
 const today = () => S.log[ymd(now())] || (S.log[ymd(now())] = { n: 0, r: 0, ok: 0, ng: 0 });
 const chCleared = c => !!(S.chs[c.id] && S.chs[c.id].cleared);
-function chUnlocked(c) { if (DEV) return !!c.eps; const i = CHAPTERS.indexOf(c); if (i === 0) return true; const p = CHAPTERS[i - 1]; return !!p.eps && chCleared(p); }
+function chUnlocked(c) { if (DEV) return !!c.eps; const i = CHAPTERS.indexOf(c); if (i === 0) return true; const p = CHAPTERS[i - 1]; return !!p.eps && chPassable(p); }
+const chPassable = c => chCleared(c) || ((S.chs[c.id] || {}).tries || 0) >= TEST_OPEN;
 function epUnlocked(ep) { if (DEV) return true; const c = ep.ch; if (!chUnlocked(c)) return false; const i = c.eps.indexOf(ep); return i === 0 || epSt(c.eps[i - 1]).done; }
 const chTestReady = c => !!c.eps && c.eps.every(ep => epSt(ep).done);
 const chName = c => `第${c.no}章`;
@@ -6098,11 +6126,30 @@ const SRS = {
   vis(id) { if (DEV) return 'ok'; const st = S.words[id]; if (!st || st.s < 2) return 'unk'; return isDue(st) ? 'fade' : 'ok'; },
   due() { return WORDS.filter(w => S.words[w.id] && isDue(S.words[w.id])).sort((a, b) => S.words[a.id].due - S.words[b.id].due); },
 };
-const lockedNow = () => SRS.due().length >= LOCK_DUE;
+const studied = k => { const l = S.log[k]; return !!l && (l.n + l.r + l.ok + l.ng + (l.t || 0)) > 0; };   // 章末テストや練習だけの日も、学んだ日（v0.20）
+/** 休み明けか。3日以上続けて休んで戻った日から BACK_DAYS 日のあいだ。S.back＝{ d: 戻った日, used: その決まりで話を読み終えた日 } */
+function backCheck() {
+  const t0 = dayStart(now()), b = S.back;
+  if (b.d) { const past = Math.round((t0 - new Date(b.d + 'T00:00:00').getTime()) / DAY); if (past >= 0 && past < BACK_DAYS) return true; }
+  const days = Object.keys(S.log).filter(k => k < ymd(now()) && studied(k)).sort();
+  if (!days.length || SRS.due().length < LOCK_DUE) return false;
+  const gap = Math.round((t0 - new Date(days[days.length - 1] + 'T00:00:00').getTime()) / DAY) - 1;   // あいだの、何もしなかった日の数
+  if (gap < BACK_REST) return false;
+  S.back = { d: ymd(now()) }; save(); return true;
+}
+const backLeft = () => Math.max(0, BACK_REVIEW - today().r);   // あと何語復習すると開くか
+const backTomorrow = () => !!S.back.d && Math.round((dayStart(now()) - new Date(S.back.d + 'T00:00:00').getTime()) / DAY) + 1 < BACK_DAYS;   // 明日も、休み明けの決まりの日か
+const backUsed = () => S.back.used === ymd(now());
+const backOpen = () => backCheck() && !backUsed() && backLeft() === 0;
+/** 新しい話が読めないか：復習が10語以上たまっている（休み明けの3日は、20語復習したら1日1話だけ開く） */
+const lockedNow = () => SRS.due().length >= LOCK_DUE && !backOpen();
 const learnedCount = () => WORDS.filter(w => (S.words[w.id] || {}).s >= 2).length;
 const clearCount = () => WORDS.filter(w => SRS.vis(w.id) === 'ok').length;
 /** ふたりの距離（m）：読める語が増えるほど縮み、霞むと開く */
 const distance = () => 10 * (1 - clearCount() / WORDS.length);
+/** 距離の書き方：10 m／9 m 96 cm。6語の復習でも動きが見えるように cm まで出す */
+const cmOf = d => Math.round(d * 100);
+const distText = d => { const c = cmOf(d), m = Math.floor(c / 100), r = c % 100; return m && r ? `${m} m ${r} cm` : m || !r ? `${m} m` : `${r} cm`; };
 function stageTag(id) {
   const st = S.words[id]; if (!st || st.s < 1) return '';
   if (st.s >= 2 && isDue(st)) return '<span class="tag fade">霞んでいる</span>';
@@ -6112,7 +6159,7 @@ function stageTag(id) {
   return '<span class="tag ok">殿堂入り</span>';
 }
 function streak() {
-  const active = k => { const l = S.log[k]; return !!l && (l.n + l.r + l.ok + l.ng + (l.t || 0)) > 0; };   // 章末テストや練習だけの日も、学んだ日（v0.20）
+  const active = studied;
   let d = dayStart(now()); if (!active(ymd(d))) d -= DAY;
   let n = 0; while (active(ymd(d))) { n++; d -= DAY; }
   return n;
@@ -6120,6 +6167,51 @@ function streak() {
 function daysLeft() {
   const t = new Date(S.set.exam + 'T00:00:00').getTime();
   return isNaN(t) ? -1 : Math.round((t - dayStart(now())) / DAY);
+}
+
+/** 1日 cap 問で、入試の日までに何語まで覚えられるかの見積もり。段階・日数・鍵はアプリと同じ決まりで、いまの記録から1日ずつ進める。
+ *  正答率は本人のはじめの答え（50問より少ないうちは 8割）。1話＝約24問（練習20問＋やり直し） */
+const fcMemo = new Map();
+function forecast(cap, left) {
+  let ok = 0, ng = 0; WORDS.forEach(w => { const st = S.words[w.id]; if (st) { ok += st.ok; ng += st.ng; } });
+  const acc = ok + ng < 50 ? 0.8 : Math.min(0.95, Math.max(0.5, ok / (ok + ng)));
+  const days = Math.min(left, 400);
+  const t0 = dayStart(now());
+  const W = WORDS.map(w => S.words[w.id]).filter(st => st && st.s >= 2).map(st => ({ s: st.s, due: Math.max(0, Math.round((dayStart(st.due) - t0) / DAY)) }));
+  const key = [cap, days, acc.toFixed(2), ymd(now()), W.map(w => w.s * 1000 + w.due).join()].join('|');   // 段階か日が変わったら計算し直す
+  if (fcMemo.has(key)) return fcMemo.get(key);
+  let k = 0;   // まちがいは、acc の割合に合わせて同じ間隔で入れる（開くたびに数が変わらないように）
+  const good = () => { k += 1 - acc; if (k >= 1) { k -= 1; return false; } return true; };
+  for (let d = 0; d < days; d++) {
+    let q = 0, D = W.filter(w => w.due <= d).sort((a, b) => a.due - b.due);
+    for (let g = 0; g < 400 && q < cap; g++) {
+      if (D.length < LOCK_DUE && W.length < WORDS.length && q + 12 <= cap) { for (let i = 0; i < 10 && W.length < WORDS.length; i++) W.push({ s: 2, due: d + 1 }); q += 24; continue; }
+      const w = D.shift(); if (!w) break;
+      q++; if (good()) { w.s = Math.min(7, w.s + 1); w.due = d + IVL[w.s]; } else { w.s = Math.max(2, w.s - 2); w.due = d + 1; q++; }
+    }
+  }
+  if (fcMemo.size > 60) fcMemo.clear();
+  fcMemo.set(key, W.length); return W.length;
+}
+/** 全部の単語を入試までに覚えるには、1日に何問か（20問きざみ。400問でも届かなければ 0） */
+function capForAll(left) { for (let c = 40; c <= 400; c += 20) if (forecast(c, left) >= WORDS.length) return c; return 0; }
+const dayQ = () => (DAY_Q.includes(Number(S.set.day)) ? Number(S.set.day) : 60);
+/** 今日の進みと、このペースで届く所（ホームと記録） */
+function planHTML() {
+  const left = daysLeft(), got = learnedCount(), t = S.log[ymd(now())] || {}, q = t.q || 0;
+  if (left > 0 && got >= PLANNED_TOTAL) return `<p class="plan">入試まで${left}日。全${PLANNED_TOTAL.toLocaleString()}語、覚えた。あとは復習で守る。</p>`;
+  const all = dayQ() === 0 && left > 0 ? capForAll(left) : 0, cap = dayQ() || all;
+  const sel = `<select data-set="day" aria-label="1日の目安">${DAY_Q.map(v => `<option value="${v}" ${dayQ() === v ? 'selected' : ''}>${v ? `${v}問` : '全部の単語'}</option>`).join('')}</select>`;
+  const bar = cap ? `<div class="day-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.round(q / cap * 100))}%"></i></div>` : '';
+  let msg = '入試の日を「設定」で入れると、どこまで届くかが出る。';
+  if (left > 0) {
+    if (dayQ() === 0) msg = all ? `入試まで${left}日。全${PLANNED_TOTAL.toLocaleString()}語を覚えるには、復習も入れて1日 約${all}問。` : `入試まで${left}日。全部を覚えるのは、1日400問でも間に合わない。よく出る単語から順に並んでいるので、行ける所まで行こう。`;
+    else {
+      const n = forecast(cap, left), w = WORDS[Math.min(WORDS.length, n) - 1], ep = w && EPS.find(e => e.id === w.ep);
+      msg = n >= WORDS.length ? `入試まで${left}日。このペースなら、最後の話まで読める（全${PLANNED_TOTAL.toLocaleString()}語）。` : ep ? `入試まで${left}日。このペースなら、${chName(ep.ch)} 第${epNo(ep)}話のあたりまで（約${Math.round(n / 10) * 10}語）。入試によく出る単語から順に並んでいる。` : '';
+    }
+  }
+  return `<div class="plan"><p class="day-q"><span>きょう <b>${q}</b>${cap ? ` / ${cap}問` : '問'}${cap && q >= cap ? '　<span class="tag ok">達成</span>' : ''}</span><label>1日の目安 ${sel}</label></p>${bar}<p>${msg}</p></div>`;
 }
 
 /* =========================================================
@@ -6318,14 +6410,21 @@ function nextTarget() {
   for (const c of CHAPTERS) {
     if (!c.eps || !chUnlocked(c)) break;
     for (const ep of c.eps) if (!epSt(ep).done) return { type: 'ep', ep };
-    if (c.test && !chCleared(c)) return { type: 'test', ch: c };
+    if (c.test && !chPassable(c)) return { type: 'test', ch: c };
   }
+  const left = CHAPTERS.find(c => c.eps && c.test && chTestReady(c) && !chCleared(c));   // 合格しないまま先へ進んだ章末テスト
+  if (left) return { type: 'test', ch: left };
   return { type: 'end' };
 }
 function lockHTML(due) {
+  if (backCheck() && !backUsed()) return `<div class="win"><span class="name voice">心の声</span>
+      <p class="v">おかえり。……待ってた。単語はだいぶ霞んでる。でも、少し取り戻したら、続きを読もう。</p>
+      <p class="cant">久しぶりの日は、${BACK_REVIEW}語復習すると、次の話が1つ読める。あと ${backLeft()}語（たまっている復習 ${due}語）</p>
+    </div>
+    <div class="menu"><button class="btn vn main" data-act="review"><span class="m-k">復習</span>霞んだ単語を取り戻す</button></div>`;
   return `<div class="win"><span class="name voice">心の声</span>
       <p class="v">待って。覚えたはずの単語が霞んでる。このままだと、あの名ゼリフがまた ■■ になる……！</p>
-      <p class="cant"><span class="material-symbols-outlined" aria-hidden="true">lock</span> 続きが読めない。たまっている復習 ${due}語（${LOCK_DUE}語より少なくなると読める）</p>
+      <p class="cant"><span class="material-symbols-outlined" aria-hidden="true">lock</span> 続きが読めない。たまっている復習 ${due}語（${LOCK_DUE}語より少なくなると読める${backCheck() && backUsed() && backTomorrow() ? `。明日も、${BACK_REVIEW}語復習すると1つ読める` : ''}）</p>
     </div>
     <div class="menu"><button class="btn vn main" data-act="review"><span class="m-k">復習</span>霞んだ単語を取り戻す</button></div>`;
 }
@@ -6333,7 +6432,7 @@ function lockHTML(due) {
 function gaugeHTML() {
   const d = distance(), pct = Math.round((1 - d / 10) * 100);
   return `<div class="gauge" aria-label="ふたりの距離"><span>透</span><span class="g-bar"><i style="width:${pct}%"></i><b class="g-heart" style="left:${pct}%">♡</b></span><span>陽太</span></div>
-    <p class="dist-num">ふたりの距離<b>${d.toFixed(1)}</b>m<span>覚えた単語で縮まる。霞むと、また開く。</span></p>`;
+    <p class="dist-num">ふたりの距離<b>${distText(d)}</b><span>覚えた単語で縮まる。霞むと、また開く。</span></p>`;
 }
 VIEWS.home = () => ({
   tab: 'home', scene: 'eve', titled: true,
@@ -6341,7 +6440,7 @@ VIEWS.home = () => ({
     const due = SRS.due().length, nt = nextTarget();
     const dueBtn = due ? `<button class="btn vn" data-act="review">復習する（${due}語）</button>` : '';
     let main;
-    if (nt.type === 'ep' && due >= LOCK_DUE) main = lockHTML(due);
+    if (nt.type === 'ep' && lockedNow()) main = lockHTML(due);
     else if (nt.type === 'ep') {
       const st = epSt(nt.ep);
       const first = !Object.keys(S.eps).length;
@@ -6359,15 +6458,14 @@ VIEWS.home = () => ({
           ${WORDS.some(w => (S.words[w.id] || {}).ng > 0) ? '<button class="btn vn" data-act="practice">苦手な単語を練習する</button>' : ''}</div>`;
     }
     const t = S.log[ymd(now())] || { n: 0, r: 0 };
-    const left = daysLeft();
-    const pace = left > 0 ? Math.ceil(Math.max(0, PLANNED_TOTAL - learnedCount()) / left) : 0;
     return `<div class="title"><h1>尊単</h1><p>君の英語が、読めるまで</p></div>
-      ${recBroken ? '<div class="win"><span class="name voice">お知らせ</span><p class="v">前の記録が、うまく読めなかった。読めた分から続けている。元の記録は消していない（「設定」の「記録の引っ越し」にある）。先生に知らせてね。</p></div>' : ''}
+      ${recBroken ? '<div class="win"><span class="name voice">お知らせ</span><p class="v">前の記録が、うまく読めなかった。読めた分から続けている。元の記録は消していない（「設定」の「記録の控えと引っ越し」にある）。先生に知らせてね。</p></div>' : ''}
       ${gaugeHTML()}${main}
       ${DEMO ? '' : '<div class="menu"><button class="btn vn" data-act="fb">気づいたことを送る</button></div>'}
       <section class="panel"><div class="stats"><div><span class="k">今日 覚えた</span><b>${t.n}</b>語</div><div><span class="k">今日 復習</span><b>${t.r}</b>語</div><div><span class="k">連続</span><b>${streak()}</b>日</div><div><button class="home-cards" data-act="cards"><span class="k">カード</span><b>${CARDS.filter(c => cardHas(c.id)).length}</b>/${CARDS.length}</button></div></div>
-      <p class="plan">${left > 0 && learnedCount() >= PLANNED_TOTAL ? `入試まで${left}日。全${PLANNED_TOTAL.toLocaleString()}語、覚えた。あとは復習で守る。` : left > 0 ? `入試まで${left}日。全${PLANNED_TOTAL.toLocaleString()}語を覚えるなら、1日${pace}語（${(pace / 10).toFixed(1)}話）のペース。` : '入試の日を「設定」で入れると、1日のペースが出る。'}</p></section>`;
+      ${planHTML()}</section>`;
   },
+  change(e) { if (e.target.dataset.set === 'day') { S.set.day = Number(e.target.value); save(); render(); } },
   // 前の版で読み終えた話・つづけた日数のぶんも、ここでカードになる。箔押しもここで見直して記録する（下がる前に取っておく）
   after() { cardCheck(); const f = foilCheck(); if (f.length) foilToast(f, true); cardRevealSoon(); },
 });
@@ -6378,6 +6476,7 @@ VIEWS.home = () => ({
 function openEp(id) {
   const ep = EPS.find(e => e.id === id);
   if (!ep || !epUnlocked(ep)) return toast('前の話を読むと開く');
+  storyCh = ep.ch.id;
   if (!DEV && !epSt(ep).done && lockedNow()) return go('lock');
   go('reader', { ep });
 }
@@ -6387,11 +6486,13 @@ function openBonus(cid) {
   go('reader', { bonus: c.bonus });
 }
 VIEWS.lock = () => ({ focus: true, scene: 'eve', html() { return qHead('', 0, 0) + '<div class="title"><p>続きが読めない</p></div>' + lockHTML(SRS.due().length); } });
+let storyCh = '';   // 物語の一覧で開いておく章（さいごに読んだ話の章。無ければ、次に読む章）
 VIEWS.story = () => ({
   tab: 'story', scene: 'eve',
   html() {
     const due = SRS.due().length;
-    const warn = due >= LOCK_DUE ? `<p class="warn">復習がたまっている（${due}語）。新しい話は、復習してから。 <button class="link" data-act="review">復習する</button></p>` : '';
+    const warn = lockedNow() ? `<p class="warn">復習がたまっている（${due}語）。新しい話は、${backCheck() && !backUsed() ? `あと${backLeft()}語` : ''}復習してから。 <button class="link" data-act="review">復習する</button></p>` : '';
+    const nt = nextTarget(), cur = storyCh || (nt.ep ? nt.ep.ch.id : nt.ch ? nt.ch.id : CHAPTERS[0].id);
     return warn + CHAPTERS.map(c => {
       const head = `<h3><span class="no">CHAPTER ${c.no}　${c.month}</span>${esc(c.title)}</h3>`;
       if (!c.eps) return `<section class="ch off">${head}<p class="meta">準備中　文法：${esc(c.grammar)}　約${c.plan}語</p></section>`;
@@ -6414,9 +6515,13 @@ VIEWS.story = () => ({
       const note = nl ? `<button class="row" data-act="note" data-arg="${c.id}" ${nOpen ? '' : 'disabled'}><span>陽太のノート <span class="sub">いつか透に、英語で言いたいこと</span></span>${nOpen ? `<span class="tag ${nDone === nl.length ? 'ok' : 'toru'}">${nDone}/${nl.length}</span>` : '<span class="tag">全部の話を読むと</span>'}</button>` : '';
       const kyAll = c.eps.reduce((n, ep) => n + kyLines(ep.lines).length, 0) + (c.bonus ? kyLines(c.bonus.lines).length : 0);
       const kyGotN = c.eps.reduce((n, ep) => n + kyCount(ep.id, ep.lines), 0) + (c.bonus ? kyCount(c.id + '-bonus', c.bonus.lines) : 0);
-      return `<section class="ch">${head}<p class="meta">文法：${esc(c.grammar)}${kyAll ? `<span class="kyn">${kyHeart()} この章のキュン ${kyGotN}/${kyAll}</span>` : ''}</p>${rows}${drill}${test}${bonus}${note}${more}</section>`;
+      const nRead = c.eps.filter(ep => epSt(ep).done).length;
+      const sum = !chUnlocked(c) ? '<span class="tag lock"><span class="material-symbols-outlined" aria-label="まだ読めない">lock</span></span>' : `<span class="tag ${nRead === c.eps.length ? 'ok' : 'toru'}">${nRead}/${c.eps.length}話${chCleared(c) ? '・合格' : ''}</span>`;
+      return `<details class="ch" id="ch-${c.id}" ${c.id === cur ? 'open' : ''}><summary>${head.replace('</h3>', `${sum}</h3>`)}</summary><p class="meta">文法：${esc(c.grammar)}${kyAll ? `<span class="kyn">${kyHeart()} この章のキュン ${kyGotN}/${kyAll}</span>` : ''}</p>${rows}${drill}${test}${bonus}${note}${more}</details>`;
     }).join('');
   },
+  // 開いている章が下のほうにあるときは、そこまで送る（第12章まで毎回めくらなくてすむように）
+  after() { const d = app.querySelector('details.ch[open]'); if (d && d.getBoundingClientRect().top > window.innerHeight * 0.45) d.scrollIntoView({ block: 'start' }); },
 });
 /** 訳の枠 {id|訳} を、いまの記憶で描く（読める＝金・霞む・■■） */
 function jaSlots(ja, fresh) {
@@ -6549,7 +6654,7 @@ VIEWS.reader = ({ ep, bonus, fresh }) => {
       <p class="lbl">この先は、英語が分からないと進めない</p>
       <p>■■ のところを訳すには、この${list.length}語を覚えよう。</p>
       <p class="en gate-words">${list.map(w => esc(w.en)).join(' · ')}</p>
-      ${due >= LOCK_DUE ? `<p class="note">……の前に。復習がたまっている（${due}語）。</p><button class="btn wide" data-act="review">復習する</button>` : `<button class="btn wide" data-act="learn">${list.length}語を覚える</button>`}
+      ${lockedNow() ? `<p class="note">……の前に。復習がたまっている（${due}語）。</p><button class="btn wide" data-act="review">復習する</button>` : `<button class="btn wide" data-act="learn">${list.length}語を覚える</button>`}
     </section>`;
   }
   /** 話のはじめの札：第◯話・題・いつ・どこ・前回まで（ひとつ前の話の sum。第1話には無い） */
@@ -6568,6 +6673,7 @@ VIEWS.reader = ({ ep, bonus, fresh }) => {
   }
   /** 話（おまけ）を読み終えた：手に入れたカードを記録する。窓は自分からは出さず、おわりの画面のボタンで受け取る（v0.19 までは次の話に重なった） */
   function finish() {
+    if (ep && !done0 && backOpen() && SRS.due().length >= LOCK_DUE) { S.back.used = ymd(now()); save(); }   // 休み明けの「1日1話」を使った
     if (bonus && !S.bonusDone[bonus.ch.id]) { S.bonusDone[bonus.ch.id] = true; save(); }
     cardCheck();
   }
@@ -6653,45 +6759,58 @@ function cardBody(w) {
       ${S.set.tk ? `<p class="tk">（${esc(w.tk)}）</p>` : ''}</div>`;
 }
 VIEWS.lesson = ({ ep }) => {
-  const list = epWords(ep);
+  const list = epWords(ep), known = new Set();   // known＝「もう知っている」を押した語。書く問題1問で確かめる
   let i = 0;
+  const askSnd = () => !S.set.snd && TTS.available();   // 初めてのときだけ、音を出してよい場所かを聞く（教室で急に鳴らないように）
   const v = {
     focus: true, tab: 'story', scene: 'day',
     html() {
+      if (askSnd()) return `${qHead(`第${epNo(ep)}話の単語`, 0, list.length)}
+        <section class="panel snd"><h2>ここから、英語の音が出る。</h2><p>いま、音を出してもだいじょうぶ？</p>
+          <button class="btn wide" data-act="snd" data-arg="on">音を出す</button><button class="btn ghost wide" data-act="snd" data-arg="off">音を出さない</button>
+          <p class="note">あとから「設定」の「読み上げ」で変えられる。音を出さないと、聞く問題は読む・書く問題に変わる。</p></section>`;
+      const w = list[i], k = known.has(w.id);
       return `${qHead(`第${epNo(ep)}話の単語`, i + 1, list.length)}
-        ${cardBody(list[i])}
+        ${cardBody(w)}
         <div class="row2"><button class="btn vn" data-act="prev" ${i ? '' : 'disabled'}>前へ</button><button class="btn vn main" data-act="cnext">${i < list.length - 1 ? '次へ' : '練習する'}</button></div>
-        <p class="sc-note">このあと、意味と例文で${list.length}語を確かめる。</p>`;
+        <button class="btn ghost wide know${k ? ' on' : ''}" data-act="know" aria-pressed="${k}">${k ? '<span class="material-symbols-outlined" aria-hidden="true">check</span> 知っている（押すと取り消す）' : 'もう知っている'}</button>
+        <p class="sc-note">${known.size ? `知っている${known.size}語は、書く問題1問で確かめる。` : ''}${known.size < list.length ? `${known.size ? 'ほか' : 'このあと、意味と例文で'}${list.length - known.size}語${known.size ? 'は、意味と例文で確かめる。' : 'を確かめる。'}` : ''}</p>`;
     },
     where() { return `第${epNo(ep)}話の単語 ${i + 1}/${list.length}（${list[i].en}）`; },
-    after() { TTS.say(list[i].en); },
+    after() { if (!askSnd()) TTS.say(list[i].en); },
     act: {
+      snd(a) { S.set.snd = true; S.set.tts = a === 'on'; save(); render(); },
       prev() { if (i > 0) { i--; render(); } },
-      cnext() { if (i < list.length - 1) { i++; render(); } else startLessonQuiz(ep, list); },
+      cnext() { if (i < list.length - 1) { i++; render(); } else startLessonQuiz(ep, list, known); },
+      know() { const id = list[i].id; if (known.has(id)) { known.delete(id); render(); } else { known.add(id); if (i < list.length - 1) i++; render(); } },
     },
     key(e) {
+      if (askSnd()) return;
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); v.act.cnext(); }
       else if (e.key === 'ArrowLeft') v.act.prev();
     },
   };
   return v;
 };
-function startLessonQuiz(ep, list) {
+function startLessonQuiz(ep, list, known = new Set()) {
+  const rest = list.filter(w => !known.has(w.id));
   const items = [
-    ...shuffle(list).map(w => ({ id: w.id, fmt: 'en2ja', round: 1 })),
-    ...shuffle(list).map(w => ({ id: w.id, fmt: 'cloze', round: 2 })),
+    ...shuffle(list.filter(w => known.has(w.id))).map(w => ({ id: w.id, fmt: 'write', round: 0, known: true })),   // まちがえたら、下の2問が足される（write の中）
+    ...shuffle(rest).map(w => ({ id: w.id, fmt: 'en2ja', round: 1 })),
+    ...shuffle(rest).map(w => ({ id: w.id, fmt: 'cloze', round: 2 })),
   ];
   go('quiz', {
     kind: 'lesson', title: '練習', requeue: true, items,
-    onDone() {
-      list.forEach(w => SRS.learned(w.id));
+    onDone(Q) {
+      const knew = new Set(Q.items.filter(it => it.known && it.ok).map(it => it.id));   // 1回で書けた語は、次の復習が3日後
+      list.forEach(w => (knew.has(w.id) ? setStage(w.id, 3) : SRS.learned(w.id)));
       today().n += list.length;
       epW(ep).learned = true;
       save();
       go('result', {
         title: `${list.length}語、覚えた。`,
         voice: 'あのセリフが、読める……！',
-        body: `<p class="en gate-words">${list.map(w => esc(w.en)).join(' · ')}</p><p class="note">明日、復習に出てくる。忘れると、訳がまた霞む。</p>`,
+        body: `<p class="en gate-words">${list.map(w => esc(w.en)).join(' · ')}</p><p class="note">${knew.size < list.length ? '明日、復習に出てくる。' : ''}${knew.size ? `知っていた${knew.size}語は、3日後に確かめる。` : ''}忘れると、訳がまた霞む。</p>`,
         btns: [{ label: 'つづきを読む', fn: () => go('reader', { ep, fresh: list.map(w => w.id) }) }],
       });
     },
@@ -6838,8 +6957,11 @@ function qSpec(it, Q) {
 }
 function grade(Q, it, ok, first) {
   const id = it.id;
+  if (ok || it.done) { const t = today(); t.q = (t.q || 0) + 1; }   // q＝今日 解き終えた問題の数（1日の目安）
   if (Q.kind === 'lesson') { if (first) tally(id, ok); }
-  else if (Q.kind === 'review') { if (first) { ok ? SRS.ok(id) : SRS.ng(id); today().r++; } else if (ok) SRS.relearn(id); }
+  else if (Q.kind === 'review') { if (first) { ok ? SRS.ok(id) : SRS.ng(id);
+    const st = S.words[id], d = ymd(now()); if (st.rd !== d) { st.rd = d; today().r++; } }   // rd＝さいごに復習した日。同じ語は1日1回だけ数える
+   else if (ok) SRS.relearn(id); }
   else if (Q.kind === 'test' || Q.kind === 'drill') { if (first) { if (ok) { SRS.ok(id); Q.score++; } else if (Q.kind === 'test') SRS.ng(id); else tally(id, false); } }
   if (first) {
     if (['test', 'drill', 'practice'].includes(Q.kind)) { const t = today(); t.t = (t.t || 0) + 1; }   // t＝テストと練習で解いた数
@@ -6868,7 +6990,7 @@ VIEWS.quiz = Q => {
     if (!TTS.can()) return `<p class="note">読み上げが使えないので、文字で読む：</p><p class="q-ex en">${esc(sp.audio)}</p>`;
     const left = sp.plays - it.plays;
     const label = sp.plays > 2 ? 'もう一度聞く' : it.playing ? '放送中' : left > 0 ? `放送を聞く（あと${left}回）` : '聞き終わった';
-    return `<div class="audio"><button class="btn ghost" data-act="play" id="playBtn" ${left > 0 && !it.done && !it.playing ? '' : 'disabled'}><span class="material-symbols-outlined" aria-hidden="true">volume_up</span> ${label}</button></div>`;
+    return `<div class="audio"><button class="btn ghost" data-act="play" id="playBtn" ${left > 0 && !it.done && !it.playing ? '' : 'disabled'}><span class="material-symbols-outlined" aria-hidden="true">volume_up</span> ${label}</button><button class="link" data-act="mute">音を切る</button></div>`;
   }
   function choicesHTML(it, sp) {
     return `<div class="choices">${it.choices.map((c, k) => {
@@ -6952,6 +7074,7 @@ VIEWS.quiz = Q => {
     if (right && norm(sp.ans[0]) !== v && ALT[it.id] && it.fmt === 'write') it.alt = it.last;
     it.tries++;
     grade(Q, it, right, first);
+    if (it.known && first && !right) Q.items.push({ id: it.id, fmt: 'en2ja', round: 1 }, { id: it.id, fmt: 'cloze', round: 2 });   // 「もう知っている」をまちがえた語は、ふつうの練習に戻す
     if (right) { it.done = true; it.ok = first; it.fixed = !first; if (first) cheer(it); }
     render();
   }
@@ -6978,7 +7101,7 @@ VIEWS.quiz = Q => {
     html() {
       const it = cur(); prepare(it);
       const w = WMAP[it.id], sp = qSpec(it, Q);
-      const label = Q.kind === 'lesson' ? (it.round === 1 ? '練習1　意味を選ぶ' : '練習2　例文で選ぶ') : it.sec ? `${Q.title}　${it.sec}` : Q.title;
+      const label = Q.kind === 'lesson' ? ['たしかめ　書けるか', '練習1　意味を選ぶ', '練習2　例文で選ぶ'][it.round] : it.sec ? `${Q.title}　${it.sec}` : Q.title;
       let body = `<section class="panel"><p class="q-ask">${esc(sp.ask)}</p>${audioHTML(it, sp)}${sp.body}${sp.type === 'write' ? writeHTML(it, sp) : ''}</section>${sp.type === 'choice' ? choicesHTML(it, sp) : ''}`;
       if (it.done) body += fbHTML(w, it, sp);
       return qHead(label, Q.i + 1, Q.items.length) + (Q.asking ? quitHTML() : '') + body;
@@ -6993,6 +7116,12 @@ VIEWS.quiz = Q => {
     },
     act: {
       choose, next, play,
+      mute() {
+        S.set.tts = false; S.set.snd = true; TTS.stop(); const it = cur(); it.playing = 0; clearTimeout(it.playT);
+        // 書き取り・聞き取りは、文字で出すと答えが見える。まだ答えていなければ、書く・読む問題に替える
+        if (!it.done && resolveFmt(it.fmt) !== it.fmt) { const n = it.tries; it.ready = false; prepare(it); it.tries = n; it.say = ''; }
+        save(); toast('音を切った（「設定」の「読み上げ」で戻せる）'); render();
+      },
       home() { if (Q.answered > 0 && ['lesson', 'test', 'drill'].includes(Q.kind)) { Q.asking = true; render(); } else go('home'); },
       stay() { Q.asking = false; render(); },
       quit() { go('home'); },
@@ -7030,15 +7159,16 @@ function startReview() {
     kind: 'review', title: '復習', requeue: true,
     items: shuffle(due).map(w => ({ id: w.id, fmt: fmtFor(w.id) })),
     onDone(Q) {
-      const rest = SRS.due().length, d1 = distance();
+      const rest = SRS.due().length, d1 = distance(), nt = nextTarget();
+      const opens = rest >= LOCK_DUE && nt.type === 'ep' && backOpen();   // 休み明け：20語復習したので、1話だけ開いた
       const missed = [...Q.missed].map(id => WMAP[id].en);
       go('result', {
         title: `${Q.answered}語、復習した。`,
         voice: '霞んでいた言葉が、戻ってきた。',
-        body: `<p>ふたりの距離　${d0.toFixed(1)} m → <b>${d1.toFixed(1)} m</b></p>
+        body: `<p>ふたりの距離　${distText(d0)} → <b>${distText(d1)}</b>${cmOf(d0) > cmOf(d1) ? `（${distText((cmOf(d0) - cmOf(d1)) / 100)} 縮まった）` : ''}</p>
           ${missed.length ? `<p class="note">一度まちがえた単語：${missed.join('、')}（明日また出る）</p>` : ''}
-          ${rest ? `<p class="note">まだ ${rest}語 残っている。</p>` : ''}`,
-        btns: rest ? [{ label: `つづけて復習（${rest}語）`, fn: startReview }, { label: 'ホームへ', fn: () => go('home'), ghost: true }]
+          ${rest ? `<p class="note">まだ ${rest}語 残っている。${opens ? `今日は${BACK_REVIEW}語復習したので、次の話が1つ読める。` : ''}</p>` : ''}`,
+        btns: rest ? [...(opens ? [{ label: '次の話を読む', fn: () => openEp(nt.ep.id) }] : []), { label: `つづけて復習（${rest}語）`, fn: startReview, ghost: opens }, { label: 'ホームへ', fn: () => go('home'), ghost: true }]
                    : [{ label: 'ホームへ', fn: () => go('home') }],
       });
     },
@@ -7084,14 +7214,17 @@ function startTest(cid) {
       const btns = [];
       if (pass && c.bonus) btns.push({ label: `${c.bonus.title}を読む`, fn: () => go('reader', { bonus: c.bonus }) });
       if (pass && nc && nc.eps) btns.push({ label: `${chName(nc)}へ`, fn: () => openEp(nc.eps[0].id), ghost: btns.length > 0 });
-      if (!pass) btns.push({ label: '復習する', fn: startReview });
+      const opened = !pass && nc && nc.eps && chPassable(c);
+      if (opened) btns.push({ label: `${chName(nc)}へ進む`, fn: () => openEp(nc.eps[0].id) });
+      if (!pass) btns.push({ label: '復習する', fn: startReview, ghost: opened });
+      if (pass) btns.push({ label: '記録を控えておく', fn: () => go('settings', { io: true }), ghost: true });
       btns.push({ label: 'ホームへ', fn: () => go('home'), ghost: true });
       go('result', {
         title: pass ? `合格。${Q.score} / ${n}` : `${Q.score} / ${n}。合格は${need}問`,
         voice: pass ? (nc ? '合格……！ 次の章が、読める。' : '合格……！ ……これで、全部、読めるようになった。') : '解釈違い……じゃなくて、あと少し。',
         body: `${secTable(Q)}
           ${missed.length ? `<p class="note">まちがえた単語：${missed.join('、')}（復習に回った）</p>` : '<p class="note">全問正解。殿堂入りへの道。</p>'}
-          ${!pass ? '<p class="note">まちがえた単語を復習してから、もう一度受けよう。</p>' : ''}`,
+          ${!pass ? `<p class="note">まちがえた単語を復習してから、もう一度受けよう。${opened ? `${TEST_OPEN}回受けたので、次の章が読めるようになった。章のカードとおまけは、合格したときに。` : nc && rec.tries === TEST_OPEN - 1 ? '次も受けると、合格でなくても次の章が読める。' : ''}</p>` : '<p class="note">ここまでの記録は、この端末だけにある。ときどき控えておくと、端末が変わっても続けられる。</p>'}`,
         btns,
       });
     },
@@ -7182,9 +7315,9 @@ VIEWS.words = () => {
    ========================================================= */
 VIEWS.record = () => ({
   tab: 'record', scene: 'day',
+  change(e) { if (e.target.dataset.set === 'day') { S.set.day = Number(e.target.value); save(); render(); } },
   html() {
     const left = daysLeft(), learned = learnedCount();
-    const pace = left > 0 ? Math.ceil(Math.max(0, PLANNED_TOTAL - learned) / left) : 0;
     const cnt = { unk: 0, s1: 0, s2: 0, s4: 0, s7: 0, fade: 0 };
     WORDS.forEach(w => {
       const st = S.words[w.id];
@@ -7208,9 +7341,8 @@ VIEWS.record = () => ({
         <table class="kv">
           <tr><td>入試の日</td><td>${esc(S.set.exam) || '「設定」で入れる'}${left >= 0 ? `（あと${left}日）` : ''}</td></tr>
           <tr><td>覚えた単語</td><td>${learned}語 ／ ${PLANNED_TOTAL.toLocaleString()}語</td></tr>
-          <tr><td>全部覚えるペース（1日）</td><td>${left > 0 ? `${pace}語（${(pace / 10).toFixed(1)}話）` : '―'}</td></tr>
         </table>
-        <p class="note">単語は、北海道の入試によく出る順に並んでいる。途中まででも、よく出る単語から覚えられている。</p></section>
+        ${planHTML()}</section>
       <section class="box"><h3>記憶の段階</h3>
         <table class="kv">
           <tr><td>殿堂入り（60日あけても言える）</td><td>${cnt.s7}</td></tr>
@@ -7709,8 +7841,15 @@ VIEWS.note = (arg = {}) => {
 /* =========================================================
    [S14] 設定
    ========================================================= */
-VIEWS.settings = () => {
-  let armed = false, armedImp = false;
+VIEWS.settings = (arg = {}) => {
+  let armed = false, armedImp = false, fileRec = null;   // fileRec＝選んだファイルの中身（「この記録で上書きする」を押すまでは、いまの記録に触らない）
+  /** 書き出した文字を記録に戻す。尊単の記録でなければ、理由を出して null */
+  const parseRec = raw => {
+    let d; try { d = JSON.parse(raw); } catch (e) { toast('中身が正しくない（途中で切れていないか確かめる）'); return null; }
+    if (!isObj(d) || !isObj(d.words) || !isObj(d.set)) { toast('尊単の記録ではないみたい'); return null; }
+    return fitRec(d).s;
+  };
+  const useRec = d => { S = d; save(true); recBroken = false; toast('読みこんだ'); go('home'); };
   return {
     tab: 'settings', scene: 'day',
     html() {
@@ -7730,10 +7869,14 @@ VIEWS.settings = () => {
           <p class="note" id="ttsResult" aria-live="polite">鳴らないときは、端末の音量・消音のスイッチ・イヤホンを確かめる。結果がここに出る。</p></section>
         <section class="box"><h3>心の声</h3>
           <label><input type="checkbox" data-set="tk" ${S.set.tk ? 'checked' : ''}> 単語カードと答えのあとに、心の声（ツッコミ）を出す</label></section>
-        <section class="box"><h3>記録の引っ越し</h3>
-          <p class="note">記録はこの端末のブラウザだけに残る。別の端末へ移すときは、書き出した文字を向こうで読みこむ。</p>
-          <button class="btn ghost" data-act="exp">書き出す</button>
-          <button class="btn ghost" data-act="imp">${armedImp ? '上書きして読みこむ（もう一度押す）' : '読みこむ'}</button>
+        <section class="box" id="ioBox"><h3>記録の控えと引っ越し</h3>
+          <p class="note">記録はこの端末のブラウザだけに残る。章が終わるたびに、ファイルに控えておくと安心。別の端末へ移すときは、向こうでこの画面を開いて、控えたファイルを選ぶ。</p>
+          <button class="btn ghost" data-act="expFile">ファイルに控える</button>
+          <label class="btn ghost file">控えたファイルを選ぶ<input type="file" id="ioFile" accept=".txt,.json,text/plain"></label>
+          ${fileRec ? `<p class="note"><b>${Object.keys(fileRec.words).length}語・${Object.values(fileRec.eps).filter(e => e.done).length}話ぶんの記録</b>を読んだ。上書きすると、いまの記録（${Object.keys(S.words).length}語）は消える。</p><button class="btn" data-act="impFile">この記録で上書きする</button>` : ''}
+          <p class="note">ファイルが使えないときは、文字で写す。</p>
+          <button class="btn ghost" data-act="exp">文字で書き出す</button>
+          <button class="btn ghost" data-act="imp">${armedImp ? '上書きして読みこむ（もう一度押す）' : '下の文字を読みこむ'}</button>
           <textarea id="io" rows="4" placeholder="ここに書き出される／ここに貼って読みこむ" aria-label="記録の文字"></textarea>
           ${badRec() ? '<p class="note">前に読めなかった記録が、この端末に残っている。下のボタンで上の欄に出して、先生に見せてね。</p><button class="btn ghost" data-act="expBad">読めなかった記録を出す</button>' : ''}</section>
         ${DEMO ? `<section class="box"><h3>体験版</h3>
@@ -7749,7 +7892,13 @@ VIEWS.settings = () => {
         <p class="ver">尊単 ${APP_VERSION}（${BUILD}）　収録 ${WORDS.length}語${DEV ? '　確認モード' : ''}</p>
       </div>`;
     },
+    after() { if (arg.io) { arg.io = false; const b = $('#ioBox'); if (b) b.scrollIntoView({ block: 'start' }); } },
     change(e) {
+      if (e.target.id === 'ioFile') {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        f.text().then(tx => { fileRec = parseRec(tx.trim()); render(); if (fileRec) toast('ファイルを読んだ'); }, () => toast('ファイルを読めなかった'));
+        return;
+      }
       const k = e.target.dataset.set; if (!k) return;
       if (k === 'exam') S.set.exam = e.target.value;
       else if (k === 'rate') S.set.rate = Number(e.target.value);
@@ -7757,16 +7906,23 @@ VIEWS.settings = () => {
       save(); updateHeader(); toast('保存した');
     },
     act: {
+      expFile() {
+        try {
+          const a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'text/plain' }));
+          a.href = url; a.download = `尊単の記録_${ymd(now())}.txt`; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 5000); toast('ファイルに控えた（ダウンロードにある）');
+        } catch (e) { console.warn('ファイルに控えられない', e); toast('ファイルに控えられない。文字で書き出してね'); }
+      },
       exp() { const io = $('#io'); io.value = JSON.stringify(S); io.select(); try { navigator.clipboard.writeText(io.value).then(() => toast('コピーした'), () => {}); } catch (e) { /* 手でコピーしてもらう */ } },
       expBad() { const io = $('#io'); io.value = badRec(); io.select(); },
       imp() {
         const raw = $('#io').value.trim();
         if (!raw) return toast('先に、書き出した文字を貼る');
-        let d; try { d = JSON.parse(raw); } catch (e) { return toast('文字が正しくない（全部貼れているか確かめる）'); }
-        if (!isObj(d) || !isObj(d.words) || !isObj(d.set)) return toast('尊単の記録ではないみたい');
+        const d = parseRec(raw); if (!d) return;
         if (!armedImp) { armedImp = true; const keep = raw; render(); $('#io').value = keep; return; }
-        S = fitRec(d).s; save(true); recBroken = false; toast('読みこんだ'); go('home');
+        useRec(d);
       },
+      impFile() { if (fileRec) useRec(fileRec); },
       reset() {
         if (!armed) { armed = true; render(); return; }
         S = DEFAULT(); save(true); toast('最初からになった'); go('home');
