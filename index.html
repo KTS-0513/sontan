@@ -648,8 +648,8 @@ const CAST = {
   oji: { short: 'おじさん', name: 'おじさん（陽太のおじ）' },   // 第9章から。お母さんの弟・札幌で外国のスキー客の案内。英語を話す（声は Rocko）
 };
 /* ---- 版と公開の設定（tools/build_public.mjs が公開版を作るときに BUILD と FEEDBACK_FORM を書き換える） ---- */
-const APP_VERSION = 'v0.22';
-const BUILD = '2026-12-27 23:01';
+const APP_VERSION = 'v0.22.1';
+const BUILD = '2026-12-27 23:04';
 /** 気づいたことを送る Google フォームの「事前入力した URL」。値が WHERE / DEVICE / AUDIO / VERSION の欄を、その場の情報に置きかえて開く */
 const FEEDBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfI5iIsAUPtzHno8PDTKSUTl5X9gB5AbGxWDWe3zrfrN5w2UQ/viewform?usp=pp_url&entry.925617537=WHERE&entry.1949203390=DEVICE&entry.339169821=AUDIO&entry.1757535120=VERSION";
 /** 体験版（note を読んだ方向け・GitHub Pages の sontan-demo）。tools/build_public.mjs demo が true にする。
@@ -7450,14 +7450,15 @@ function cardCheck() {
 let sceneSeq = 0;
 /** 場面カードの絵。手元・Pages・体験版は img/cards/<id>.jpg のファイルを直接読む。
  *  GAS 版はファイルを配れないので、見るときに Code.gs の getCardImgs から絵の中身（base64）を取りに行く
- *  （最初に読みこむ画面を、絵の枚数によらず軽く保つため）。取りに行くのは画面に入ったカードだけ・1人1本ずつ・1本に4枚まで
- *  （絵は全員分が先生のアカウントで読まれ、同時に動けるのは30本まで。1クラスで一斉に開いても詰まりにくいように。v0.22 で3本→1本）。
+ *  （最初に読みこむ画面を、絵の枚数によらず軽く保つため）。取りに行くのは画面に入ったカードだけ・1人2本まで・1本に4枚まで
+ *  （絵は全員分が先生のアカウントで読まれ、同時に動けるのは30本まで。1クラスで一斉に開いて届かないことがあったら、その端末は1本に減らす。
+ *   はじめから1本にすると、8枚そろうまで約5秒→約10秒に延びた。2026-12-27 に本物の GAS で測った）。
  *  取ってきた絵はこの画面を開いている間だけ覚え、同じ絵は2回取りに行かない。来るまでは「絵を取りに行っている」と出す。
  *  届かなかったら（失敗・30秒）4〜9秒あけて1回だけやり直す。それでもだめなら CSS の絵のまま（カードの画面を開き直すと、また取りに行く） */
 const CARD_GAS = (() => { try { return !!(typeof google !== 'undefined' && google.script && google.script.run); } catch (e) { return false; } })();
 const cardImgMem = new Map();   // id → data URI（GAS 版で取ってきた絵）
 const cardImg = c => !c.img ? '' : CARD_GAS ? (cardImgMem.get(c.id) || '') : `img/cards/${c.id}.jpg`;
-const CIMG = { want: [], busy: 0, asked: new Set(), fails: {}, io: null, seen: new Set(), soon: 0, pump: 0, MAX: 1, PER: 4, WAIT: 30000 };
+const CIMG = { want: [], busy: 0, asked: new Set(), fails: {}, io: null, seen: new Set(), soon: 0, pump: 0, MAX: 2, PER: 4, WAIT: 30000 };
 /** まだ絵の来ていないカード（data-cimg）を探し、画面に入ったら取りに行く */
 function cardImgScan() {
   CIMG.soon = 0;
@@ -7491,7 +7492,7 @@ function cardImgPump() {
         if (typeof b === 'string' && b.length > 100 && /^[A-Za-z0-9+/=]+$/.test(b)) {
           if (!cardImgMem.has(id)) { cardImgMem.set(id, 'data:image/jpeg;base64,' + b); cardImgPaint(id); }
         } else if (first) {
-          CIMG.fails[id] = (CIMG.fails[id] || 0) + 1;
+          CIMG.fails[id] = (CIMG.fails[id] || 0) + 1; CIMG.MAX = 1;   // 混んでいるらしいので、ここからは1本ずつ
           // 混んでいて届かなかったときに、みんなが同じ瞬間にやり直さないよう、間をばらす
           setTimeout(() => cardImgAgain(id), CIMG.fails[id] < 2 ? 4000 + Math.random() * 5000 : 0);
         }
