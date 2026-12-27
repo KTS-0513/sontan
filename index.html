@@ -384,6 +384,7 @@ details pre{white-space:pre-wrap;font:11px/1.5 ui-monospace,Menlo,monospace;max-
 .has-scene .tc-bk{opacity:.18!important}
 .tc-art.has-img{background:#fffdf8}
 .tc-art .tc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tc-art[data-cimg]:not([data-cx])::after{content:'絵を取りに行っている';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;padding:.25em .7em;border-radius:.3em;background:rgba(38,30,58,.72);color:#fff;font-size:11px;line-height:1.5;white-space:nowrap}
 .tc-art .tc-img-in{animation:tcImgIn .35s ease-out}   /* GAS 版：あとから届いた絵は、ふわっと出す */
 @keyframes tcImgIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.tc-art .tc-img-in{animation:none}}
@@ -414,11 +415,12 @@ details pre{white-space:pre-wrap;font:11px/1.5 ui-monospace,Menlo,monospace;max-
 .cards-grid .tc-b:nth-child(odd){transform:rotate(-1.4deg)}
 .cards-grid .tc-b:nth-child(even){transform:rotate(1.1deg)}
 /* アルバム・手に入れたときの画面 */
-.cards-sec h3{display:flex;justify-content:space-between;align-items:baseline}
-.cards-grid{display:flex;flex-wrap:wrap;gap:1.4em 1em;padding:.4em 0 .6em}
+.cards-grid{display:flex;flex-wrap:wrap;gap:1.4em 1em;padding:1em 0 .6em}
 .tcm{position:fixed;inset:0;z-index:40;background:rgba(24,18,34,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;overflow:auto}
 .tcm-k{color:var(--gold);letter-spacing:.3em;font-size:14px;margin:0}
 .tcm-n,.tcm-hint{color:rgba(255,248,240,.6);font-size:12px;margin:0}
+.tcm-hint .kbd{display:none}
+@media (hover:hover) and (pointer:fine){.tcm-hint .kbd{display:inline}}
 .tcm-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .tcm-btns .btn{min-width:9em}
 .tcm .btn.ghost{color:#fff;border-color:rgba(255,248,240,.55);background:transparent}
@@ -537,6 +539,12 @@ details pre{white-space:pre-wrap;font:11px/1.5 ui-monospace,Menlo,monospace;max-
   #scene .sash{width:56vw;height:38vh;right:-10vw}
   #scene .shelf{bottom:26vh}
 }
+/* 端末の「動きを減らす」設定（v0.22）：どの動きも、終わりの形をすぐ出す。舞い上がる粒は出さない。上の知らせは消さずに、そのまま2.5秒出す */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .pop{animation:none!important}
+  .spark span,.hearts span{display:none}
+}
 </style>
 </head>
 <body>
@@ -640,8 +648,8 @@ const CAST = {
   oji: { short: 'おじさん', name: 'おじさん（陽太のおじ）' },   // 第9章から。お母さんの弟・札幌で外国のスキー客の案内。英語を話す（声は Rocko）
 };
 /* ---- 版と公開の設定（tools/build_public.mjs が公開版を作るときに BUILD と FEEDBACK_FORM を書き換える） ---- */
-const APP_VERSION = 'v0.21.1';
-const BUILD = '2026-12-23 16:17';
+const APP_VERSION = 'v0.22';
+const BUILD = '2026-12-27 23:01';
 /** 気づいたことを送る Google フォームの「事前入力した URL」。値が WHERE / DEVICE / AUDIO / VERSION の欄を、その場の情報に置きかえて開く */
 const FEEDBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfI5iIsAUPtzHno8PDTKSUTl5X9gB5AbGxWDWe3zrfrN5w2UQ/viewform?usp=pp_url&entry.925617537=WHERE&entry.1949203390=DEVICE&entry.339169821=AUDIO&entry.1757535120=VERSION";
 /** 体験版（note を読んだ方向け・GitHub Pages の sontan-demo）。tools/build_public.mjs demo が true にする。
@@ -6347,6 +6355,8 @@ function openFeedback() {
    [S7] ルーティング（画面の出し分けはここだけが行う）
    ========================================================= */
 const app = $('#app');
+/** 指で使う端末（スマホ・タブレット）。タッチできる Chromebook は、マウスが主なので入らない */
+const TOUCH = !!(window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches);
 const VIEWS = {};
 let VIEW = null;
 function go(name, arg) {
@@ -6397,8 +6407,25 @@ app.addEventListener('click', e => {
 app.addEventListener('input', e => { if (VIEW.input) VIEW.input(e); });
 app.addEventListener('change', e => { if (VIEW.change) VIEW.change(e); });
 app.addEventListener('submit', e => { e.preventDefault(); if (VIEW.submit) VIEW.submit(e); });
+let tabNav = false;   // Tab キーで選んでいる途中か（マウスや指で押したら終わり）
+document.addEventListener('pointerdown', () => { tabNav = false; }, true);
+/** カードの窓のキー操作：Enter・スペースで裏返す／Tab は窓の中だけを回る／Esc でとじる */
+function tcmKey(e, m) {
+  if (e.key === 'Escape') { const b = m.querySelector('[data-tcm="close"]'); if (b) b.click(); return; }
+  const at = document.activeElement;
+  if (e.key === 'Tab') {
+    const f = [...m.querySelectorAll('.tc[data-card],button')]; e.preventDefault(); if (!f.length) return;
+    const i = f.indexOf(at); f[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  } else if (e.key === 'Enter' || e.key === ' ') {
+    if (at && at.tagName === 'BUTTON' && m.contains(at)) return;   // 選んでいるボタンは、そのボタンが動く
+    e.preventDefault(); const c = m.querySelector('.tc[data-card]'); if (c && !e.repeat) c.classList.toggle('flip');
+  }
+}
 document.addEventListener('keydown', e => {
-  const m = $('#tcm'); if (m) { if (e.key === 'Escape') { const b = m.querySelector('[data-tcm="close"]'); if (b) b.click(); } return; }
+  if (e.key === 'Tab') tabNav = true;
+  const m = $('#tcm'); if (m) { tcmKey(e, m); return; }
+  // Tab で選んだボタンの上の Enter・スペースは、そのボタンを押したことにする（画面の「次へ」に取られないように）
+  if (tabNav && (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('button,a[href],summary,select,input,textarea')) return;
   if (VIEW && VIEW.key && !e.metaKey && !e.ctrlKey && !e.altKey) VIEW.key(e);
 });
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (b) go(b.dataset.view); });
@@ -7007,7 +7034,7 @@ VIEWS.quiz = Q => {
     if (it.say) msg = `<p class="spell-msg">${esc(it.say)}</p>`;
     else if (it.tries > 0) {
       const att = [...it.last].map((ch, k) => ch.toLowerCase() === (ans[k] || '').toLowerCase() ? `<span class="m">${esc(ch)}</span>` : esc(ch)).join('');
-      msg = `<p class="attempt">${att}</p><p class="spell-msg">線のついた文字は合っている。直して、もう一度。</p>`;
+      msg = `<p class="attempt">${att}</p><p class="spell-msg">${att.includes('class="m"') ? '線のついた文字は合っている。直して、もう一度。' : 'まだ、合っている文字がない。「ヒント」を押すと、1文字ずつ見られる。'}</p>`;
     }
     const hints = [];
     if (it.tries > 0 && it.hint < ans.length) hints.push('<button class="link" data-act="hint">ヒント（1文字見る）</button>');
@@ -7112,7 +7139,11 @@ VIEWS.quiz = Q => {
       // 何度でも聞ける単語だけ自動で流す。回数が決まった放送は、問いを読んでから本人が押す（本番の下読みと同じ）
       if (sp.audio && sp.plays > 2 && TTS.can() && !it.autoplayed && !it.done) { it.autoplayed = true; play(); }
       if (it.done) { const b = $('#nextBtn'); if (b) b.scrollIntoView({ block: 'nearest' }); }
-      else if (sp.type === 'write') { const inp = $('#sp'); if (inp) inp.focus(); }
+      else if (sp.type === 'write') {
+        // スマホ・タブレットでは、入力欄が画面の下のほうにあるとき（読む文が長いとき）は選ばない。キーボードが出て、読む文が隠れるため
+        const inp = $('#sp');
+        if (inp && (!TOUCH || it.tries > 0 || it.hint || inp.getBoundingClientRect().bottom < window.innerHeight * 0.5)) inp.focus();
+      }
     },
     act: {
       choose, next, play,
@@ -7363,6 +7394,8 @@ VIEWS.record = () => ({
           <tr><td>大問3 読む（37点）</td><td>英文を読んでメモに1語</td></tr>
           <tr><td>大問4 英作文（12点）</td><td>「陽太のノート」で、覚えた単語から英文を組み立てる</td></tr>
         </table>
+        <p><button class="btn ghost" data-act="note" data-arg="">陽太のノートを開く</button></p>
+        <p class="note">本番の英作文は、自分で考えた文を書く。陽太のノートは、その手前の「文を組み立てる」練習になる。</p>
         <p class="note">本番の書く問題は頭文字のヒントがなく、綴りが完全に合わないと点にならない。道内の受験生は「書く」の正答率が 38.5％（R8・道教委の分析）。</p>
         <table class="kv">${['選ぶ', '聞く', '書く', '読む'].map(g => { const f = S.fs[g] || { ok: 0, ng: 0 }, n = f.ok + f.ng; return `<tr><td>${g}の正答率</td><td>${n ? `${Math.round(f.ok / n * 100)}％（${n}問）` : '―'}</td></tr>`; }).join('')}</table></section>
       <section class="box"><h3>苦手な単語</h3>
@@ -7417,12 +7450,14 @@ function cardCheck() {
 let sceneSeq = 0;
 /** 場面カードの絵。手元・Pages・体験版は img/cards/<id>.jpg のファイルを直接読む。
  *  GAS 版はファイルを配れないので、見るときに Code.gs の getCardImgs から絵の中身（base64）を取りに行く
- *  （最初に読みこむ画面を、絵の枚数によらず軽く保つため）。取りに行くのは画面に入ったカードだけ・同時に3本まで・1本に4枚まで。
- *  取ってきた絵はこの画面を開いている間だけ覚え、同じ絵は2回取りに行かない。来るまで・来なかったら（失敗・10秒）CSS の絵のまま */
+ *  （最初に読みこむ画面を、絵の枚数によらず軽く保つため）。取りに行くのは画面に入ったカードだけ・1人1本ずつ・1本に4枚まで
+ *  （絵は全員分が先生のアカウントで読まれ、同時に動けるのは30本まで。1クラスで一斉に開いても詰まりにくいように。v0.22 で3本→1本）。
+ *  取ってきた絵はこの画面を開いている間だけ覚え、同じ絵は2回取りに行かない。来るまでは「絵を取りに行っている」と出す。
+ *  届かなかったら（失敗・30秒）4〜9秒あけて1回だけやり直す。それでもだめなら CSS の絵のまま（カードの画面を開き直すと、また取りに行く） */
 const CARD_GAS = (() => { try { return !!(typeof google !== 'undefined' && google.script && google.script.run); } catch (e) { return false; } })();
 const cardImgMem = new Map();   // id → data URI（GAS 版で取ってきた絵）
 const cardImg = c => !c.img ? '' : CARD_GAS ? (cardImgMem.get(c.id) || '') : `img/cards/${c.id}.jpg`;
-const CIMG = { want: [], busy: 0, asked: new Set(), fails: {}, io: null, seen: new Set(), soon: 0, pump: 0, MAX: 3, PER: 4, WAIT: 10000 };
+const CIMG = { want: [], busy: 0, asked: new Set(), fails: {}, io: null, seen: new Set(), soon: 0, pump: 0, MAX: 1, PER: 4, WAIT: 30000 };
 /** まだ絵の来ていないカード（data-cimg）を探し、画面に入ったら取りに行く */
 function cardImgScan() {
   CIMG.soon = 0;
@@ -7434,9 +7469,13 @@ function cardImgScan() {
     else cardImgWant(a.dataset.cimg);
   });
 }
+const cardImgArts = id => [...document.querySelectorAll('.tc-art[data-cimg]')].filter(a => a.dataset.cimg === id);
+/** 届かなかった絵を、もう一度見張りに戻す（まだ画面に見えていれば、すぐ取りに行く） */
+function cardImgAgain(id) { cardImgArts(id).forEach(a => a.removeAttribute('data-cw')); cardImgScan(); }
 function cardImgWant(id) {
   if (cardImgMem.has(id)) { cardImgPaint(id); return; }
-  if (CIMG.asked.has(id) || (CIMG.fails[id] || 0) >= 2) return;   // 2回だめだった絵は、この画面では CSS の絵のまま
+  if (CIMG.asked.has(id)) return;
+  if ((CIMG.fails[id] || 0) >= 2) { cardImgArts(id).forEach(a => a.setAttribute('data-cx', '1')); return; }   // 2回だめだった絵は CSS の絵のまま（待っている印も消す）
   CIMG.asked.add(id); CIMG.want.push(id);
   if (!CIMG.pump) CIMG.pump = setTimeout(() => { CIMG.pump = 0; cardImgPump(); }, 0);   // 同じときに見えたカードを1本にまとめてから送る
 }
@@ -7451,10 +7490,14 @@ function cardImgPump() {
         const b = res && typeof res === 'object' ? res[id] : '';
         if (typeof b === 'string' && b.length > 100 && /^[A-Za-z0-9+/=]+$/.test(b)) {
           if (!cardImgMem.has(id)) { cardImgMem.set(id, 'data:image/jpeg;base64,' + b); cardImgPaint(id); }
-        } else if (first) CIMG.fails[id] = (CIMG.fails[id] || 0) + 1;
+        } else if (first) {
+          CIMG.fails[id] = (CIMG.fails[id] || 0) + 1;
+          // 混んでいて届かなかったときに、みんなが同じ瞬間にやり直さないよう、間をばらす
+          setTimeout(() => cardImgAgain(id), CIMG.fails[id] < 2 ? 4000 + Math.random() * 5000 : 0);
+        }
         if (first) CIMG.asked.delete(id);
       });
-      if (first) cardImgPump();   // 10秒を過ぎて届いた絵も、来たら差す（空いた口は先に次へ回す）
+      if (first) cardImgPump();   // 時間を過ぎて届いた絵も、来たら差す（空いた口は先に次へ回す）
     };
     CIMG.busy++;
     timer = setTimeout(() => finish(null), CIMG.WAIT);
@@ -7465,11 +7508,10 @@ function cardImgPump() {
 /** 届いた絵を、いま画面にあるそのカードに差す（CSS の絵を外し、またたく粒だけ残す） */
 function cardImgPaint(id) {
   const src = cardImgMem.get(id);
-  document.querySelectorAll('.tc-art[data-cimg]').forEach(a => {
-    if (a.dataset.cimg !== id) return;
+  cardImgArts(id).forEach(a => {
     if (CIMG.io) { CIMG.io.unobserve(a); CIMG.seen.delete(a); }
     const sp = [...a.querySelectorAll('.tc-sp')].map(x => x.outerHTML).join('');
-    a.removeAttribute('data-cimg'); a.removeAttribute('data-cw');
+    ['data-cimg', 'data-cw', 'data-cx'].forEach(n => a.removeAttribute(n));
     a.className = 'tc-art has-img';
     a.innerHTML = `<img class="tc-img tc-img-in" src="${src}" alt="" decoding="async" onerror="this.remove()">${sp}`;
   });
@@ -7607,7 +7649,8 @@ function cardReveal() {
     box.innerHTML = `<p class="tcm-k">${CARD_KIND[cardKind(c)]}カードを手に入れた</p><div class="rv-in">${cardHTML(c, { big: true })}</div>
       ${queue.length > 1 ? `<p class="tcm-n">${i + 1} / ${queue.length}</p>` : ''}
       <div class="tcm-btns">${i + 1 < queue.length ? '<button class="btn vn main" data-tcm="next">次のカード</button>' : '<button class="btn vn main" data-tcm="album">カードを見る</button>'}<button class="btn ghost" data-tcm="close">とじる</button></div>
-      <p class="tcm-hint">カードを押すと、うらが見られる</p>`;
+      <p class="tcm-hint">カードを押すと、うらが見られる<span class="kbd">（キーボードは Enter、とじるのは Esc）</span></p>`;
+    tcmFocus(box);
   };
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-tcm]');
@@ -7616,41 +7659,56 @@ function cardReveal() {
   });
   document.body.appendChild(box); show();
 }
+/** 窓を開いたら、キー操作の場所を窓のカードに移す */
+function tcmFocus(box) { box.setAttribute('aria-modal', 'true'); const c = box.querySelector('.tc[data-card]'); if (c) c.focus({ preventScroll: true }); }
 /** アルバムで1枚を大きく見る */
 function cardOpen(id) {
   const c = CARDS.find(x => x.id === id); if (!c || $('#tcm')) return;
   if (S.cards[id] && !S.cardSeen[id]) { S.cardSeen[id] = true; save(); }
   const box = document.createElement('div'); box.id = 'tcm'; box.className = 'tcm';
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', c.t);
-  box.innerHTML = `${cardHTML(c, { big: true })}<div class="tcm-btns"><button class="btn ghost" data-tcm="close">とじる</button></div><p class="tcm-hint">カードを押すと、うらが見られる</p>`;
+  box.innerHTML = `${cardHTML(c, { big: true })}<div class="tcm-btns"><button class="btn ghost" data-tcm="close">とじる</button></div><p class="tcm-hint">カードを押すと、うらが見られる<span class="kbd">（キーボードは Enter、とじるのは Esc）</span></p>`;
   box.addEventListener('click', e => {
-    if (e.target.closest('[data-tcm]') || e.target === box) { box.remove(); render(); return; }
+    if (e.target.closest('[data-tcm]') || e.target === box) {
+      box.remove(); render();
+      const back = app.querySelector(`.tc[data-card="${id}"]`); if (back) back.focus({ preventScroll: true });   // さっきのカードに戻る
+      return;
+    }
     const card = e.target.closest('.tc'); if (card) card.classList.toggle('flip');
   });
-  document.body.appendChild(box);
+  document.body.appendChild(box); tcmFocus(box);
 }
 VIEWS.cards = () => {
   // 開いたときに条件を見直す（手に入れる → 箔押し）。新しく箔押しになったカードは、光らせて短く知らせる
   cardCheck(); foilCheck();
   const fresh = new Set((S.foilNew || []).filter(id => S.foil[id]));
+  CIMG.fails = {};   // 開き直したら、届かなかった絵をまた取りに行く
+  let first = true;
   return {
   tab: 'cards', scene: 'dusk',
   html() {
     const has = list => list.filter(c => cardHas(c.id)).length;
     const cell = c => (cardHas(c.id) ? `<div class="tc-cell">${cardHTML(c, { mini: true, fresh: fresh.has(c.id) })}${foilBarHTML(c)}</div>` : `<div class="tc-cell">${cardHTML(c, { locked: true })}</div>`);
     const groups = CHAPTERS.filter(ch => ch.eps).map(ch => ({
-      title: `${chName(ch)}　${ch.title}`,
+      id: ch.id, no: chName(ch), title: ch.title,
       list: CARDS.filter(c => (c.ep && ch.eps.some(ep => ep.id === c.ep)) || c.bonus === ch.id || c.ch === ch.id),
     }));
-    groups.push({ title: 'がんばりカード', note: 'つづけて学んだ日数と、覚えた単語の数で手に入る。', list: CARDS.filter(c => cardKind(c) === 'effort') });
+    groups.push({ id: 'effort', no: '', title: 'がんばりカード', note: 'つづけて学んだ日数と、覚えた単語の数で手に入る。', list: CARDS.filter(c => cardKind(c) === 'effort') });
+    // 章ごとにたたむ。はじめに開くのは、NEW のある章（無ければ、さいごに読んだ章）と、いま箔押しになったカードのある章。描き直すときは、いまの開き方のまま
+    const now0 = [...app.querySelectorAll('details[data-cg]')], isNew = c => S.cards[c.id] && !S.cardSeen[c.id];
+    const nt = nextTarget(), last = storyCh || (nt.ep ? nt.ep.ch.id : nt.ch ? nt.ch.id : CHAPTERS[0].id);
+    const cur = ([...groups].reverse().find(g => g.list.some(isNew)) || {}).id || last;
+    const isOpen = g => { const d = now0.find(x => x.dataset.cg === g.id); return d ? d.open : g.id === cur || g.list.some(c => fresh.has(c.id)); };
+    const foils = g => g.list.filter(c => cardHas(c.id) && foilHas(c.id)).length;
     return `<section class="panel"><h2 class="cards-h">場面カード　${has(CARDS)} / ${CARDS.length}枚</h2>
         <p class="note">話を読み終える・章末テストに合格する・おまけを読む・つづけて学ぶと、ふたりの場面がカードになる。くじ引きではないので、がんばった分だけ必ず手に入る。</p>
         <p class="foil-sum"><b>箔 ${CARDS.filter(c => cardHas(c.id) && foilHas(c.id)).length}</b> / ${CARDS.length}　<span>その話の単語が全部「定着」になる（日をあけた復習で正解を続ける）と、カードが箔押しに変わり、裏に一言が増える。章・おまけ・がんばりのカードは条件がちがうので、カードの下を見てね。一度光ったら、忘れても取り上げない。</span></p></section>
-      ${groups.map(g => `<section class="panel cards-sec"><h3>${esc(g.title)}<span class="sub">${has(g.list)} / ${g.list.length}</span></h3>${g.note ? `<p class="note">${g.note}</p>` : ''}
-        <div class="cards-grid">${g.list.map(cell).join('')}</div></section>`).join('')}`;
+      ${groups.map(g => `<details class="ch" data-cg="${g.id}" ${isOpen(g) ? 'open' : ''}><summary><h3><span class="no">${g.no}</span>${esc(g.title)}<span class="tag ${has(g.list) === g.list.length ? 'ok' : has(g.list) ? 'toru' : ''}">${g.list.some(isNew) ? 'NEW・' : ''}${has(g.list)}/${g.list.length}枚${foils(g) ? `・箔 ${foils(g)}` : ''}</span></h3></summary>${g.note ? `<p class="note">${g.note}</p>` : ''}
+        <div class="cards-grid">${g.list.map(cell).join('')}</div></details>`).join('')}`;
   },
   after() {
     cardCheck();
+    if (first) { first = false; const d = app.querySelector('details.ch[open]'); if (d && d.getBoundingClientRect().top > window.innerHeight * 0.6) d.scrollIntoView({ block: 'start' }); }
     if (fresh.size) { foilToast([...fresh]); S.foilNew = (S.foilNew || []).filter(id => !fresh.has(id)); fresh.clear(); save(); }
     cardRevealSoon(300);
   },
